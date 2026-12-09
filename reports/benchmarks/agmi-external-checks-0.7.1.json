@@ -78,7 +78,7 @@
       "cause_code"
     ],
     "notes": "Native values copied from the report without remapping. null means field absent. Full annotations, cause details and evidence remain at the pinned source. Measured-on/date copied only when present in the companion scorecard; do not substitute its aggregate date for individual measurements. Agent Memory label is the historical v1 observation, not the separately reported v6 run in #855.",
-    "validation": "Structural count, unique IDs, roll-up counts, and native status/verdict agreement with pinned scorecard checked during import. Upstream check-set digest carried as declared, not independently recomputed."
+    "validation": "Structural count, unique IDs, roll-up counts, and native status/verdict agreement with pinned scorecard checked during import. Source check-set root and raw scorecard SHA-256 independently recomputed on 2026-12-09; see source_digest_verification. Full reference-reader conformance and runtime reproduction not performed."
   },
   "observed_state_counts": {
     "pass": 109,
@@ -6296,5 +6296,25 @@
         ]
       ]
     }
-  ]
+  ],
+  "source_digest_verification": {
+    "date": "2026-12-09",
+    "method": "Independent narrow SHA-256 + JCS integer-profile implementation: hash each canonical check, concatenate ordered binary hashes, hash concatenation. Raw scorecard bytes hashed separately.",
+    "reference": {
+      "repository": "probityai/agent-evidence-vectors",
+      "ref": "v0.36.3",
+      "path": "packaging/agent_evidence_vectors/w3creport.py",
+      "git_blob": "6efc2f3d18ee19707fb90877b9594f8eb902d7fa"
+    },
+    "checks": 736,
+    "check_set_sha256": "2a40b30321ea170eddd1f2f222f0a74853c95809097632dcb08c48bc195dbc41",
+    "scorecard_sha256": "68f5d26447e4b57c698da1108c9bac7a1fcd80a8c1e06b5223f3e60ed3a37b40",
+    "negative_controls": {
+      "changed_check_state": "digest_changed",
+      "reordered_checks": "digest_changed",
+      "omitted_check": "digest_changed"
+    },
+    "sha256_known_vectors_passed": 2,
+    "limitations": "Validates content consistency with the pinned source declarations, not independent benchmark execution, source authenticity, or all reference-reader conformance rules."
+  }
 }
