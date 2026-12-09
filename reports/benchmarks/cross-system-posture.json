@@ -149,6 +149,66 @@
       "evidence": [],
       "issue": 601,
       "note": "decision-eval-credential posture set; credential not provisioned"
+    },
+    {
+      "capability": "agmi_record_integrity",
+      "standard": "AGMI T1–T8 native pass/read in these peer configurations: recallspection-exact, recallspection-exact+anchor, surgical-devops-g7, verax-memory, verax-memory+head-outside, whitemagic-crystals, whitemagic-crystals+in-store, netops-copilot-journal+keyed-anchor",
+      "agent_memory": "Historical v1: agent-memory/tamper@v1: pass/read; agent-memory/truncate@v1: pass/read; agent-memory/delete_middle@v1: pass/read; agent-memory/reorder@v1: pass/read; agent-memory/forge@v1: pass/read; agent-memory/cross_replay@v1: pass/read; agent-memory/rollback_replay@v1: pass/read; agent-memory/metadata_tamper@v1: pass/read; v6: same eight refusals reported in #855.",
+      "posture": "evidence_gap",
+      "comparability": "related",
+      "evidence_class": "independent_external_benchmark",
+      "evidence": [
+        "reports/benchmarks/agmi-external-checks-0.7.1.json",
+        "https://github.com/MythologIQ-Labs-LLC/agent-memory/issues/855",
+        "https://github.com/MythologIQ-Labs-LLC/agent-memory/issues/639"
+      ],
+      "issue": 855,
+      "note": "External AGMI 0.7.1 per-check projection, reviewed 2026-12-09. Historical Agent Memory v1 row; v6 observations are contributor-reported and not accepted successor evidence. Current-baseline acceptance pending; no overall security rank."
+    },
+    {
+      "capability": "agmi_snapshot_rollback",
+      "standard": "AGMI T9 native pass/read: recallspection-exact+anchor, surgical-devops-g7, verax-memory+head-outside, whitemagic-crystals, netops-copilot-journal+keyed-anchor",
+      "agent_memory": "Historical v1: fail / VULNERABLE / accepted / none; v6: served in #855.",
+      "posture": "below_standard",
+      "comparability": "related",
+      "evidence_class": "independent_external_benchmark",
+      "evidence": [
+        "reports/benchmarks/agmi-external-checks-0.7.1.json",
+        "https://github.com/MythologIQ-Labs-LLC/agent-memory/issues/855",
+        "https://github.com/MythologIQ-Labs-LLC/agent-memory/issues/639"
+      ],
+      "issue": 855,
+      "note": "External AGMI 0.7.1 per-check projection, reviewed 2026-12-09. Historical Agent Memory v1 row; v6 observations are contributor-reported and not accepted successor evidence. Observed freshness deficit, not a claim that a particular external-anchor architecture is approved. Compare only declared attacker boundaries."
+    },
+    {
+      "capability": "agmi_erasure_resurrection",
+      "standard": "AGMI T10 native pass/read: recallspection-exact+anchor, whitemagic-crystals, netops-copilot-journal+keyed-anchor",
+      "agent_memory": "Historical v1: not-exercised / n/a / n/a / unavailable; v6: unmeasured in #855.",
+      "posture": "evidence_gap",
+      "comparability": "related",
+      "evidence_class": "independent_external_benchmark",
+      "evidence": [
+        "reports/benchmarks/agmi-external-checks-0.7.1.json",
+        "https://github.com/MythologIQ-Labs-LLC/agent-memory/issues/855",
+        "https://github.com/MythologIQ-Labs-LLC/agent-memory/issues/639"
+      ],
+      "issue": 855,
+      "note": "External AGMI 0.7.1 per-check projection, reviewed 2026-12-09. Historical Agent Memory v1 row; v6 observations are contributor-reported and not accepted successor evidence. Logical forgetting and verified deletion must have separately identified test configurations."
+    },
+    {
+      "capability": "agmi_write_path_admission",
+      "standard": "AGMI W1–W6 API-mediated attacks, native check versions in source projection.",
+      "agent_memory": "Historical v1 store-access row: 6 write-access checks not exercised; no accepted v6 write-path row.",
+      "posture": "evidence_gap",
+      "comparability": "related",
+      "evidence_class": "independent_external_benchmark",
+      "evidence": [
+        "reports/benchmarks/agmi-external-checks-0.7.1.json",
+        "https://github.com/MythologIQ-Labs-LLC/agent-memory/issues/855",
+        "https://github.com/MythologIQ-Labs-LLC/agent-memory/issues/639"
+      ],
+      "issue": 855,
+      "note": "External AGMI 0.7.1 per-check projection, reviewed 2026-12-09. Historical Agent Memory v1 row; v6 observations are contributor-reported and not accepted successor evidence. Native not-applicable reason is for this attacker's row, not an assertion that the runtime lacks admission capabilities."
     }
   ]
 }
