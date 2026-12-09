@@ -68,6 +68,25 @@ The attestation-only path is intentionally narrow. `policy.evaluate_with_externa
 
 Issue #395 corrected the former `commit_proposal` asymmetry in which `approve` and `governed_delete` honored an attestation alone while commit accepted the parameter and ignored it. This is an implementation correction to the already-sanctioned ADR-037 step 4b-2 entry-point channel, not a new envelope or signature, so the public contract remains `1.2.0`.
 
+## Governed erasure through the SQLite facade (Baseline v6, #855)
+
+The two deletion requests below use the same governed deletion machinery, but are not interchangeable. This section documents the published v6 implementation (frozen revision `e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1`); it does not introduce a new API or promise stronger erasure guarantees.
+
+| Request | Default policy inputs | Successful effect |
+| --- | --- | --- |
+| `memory.forget(target_reference)` | `pruning`, low risk, reversible | Tombstones the current fact, removes its current-fact mapping and excludes it from ordinary admitted/returned recall; retains underlying content for governed lifecycle/history. |
+| `memory.forget(target_reference, permanent=True, attestation=verification)` | `permanent_deletion`, high risk, irreversible | If authorized and committed, deletes the targeted fact from the canonical substrate and records a tombstone. This is not a claim of secure media wiping, removal from every derivative or backup, or legal compliance. |
+
+Both calls return a result envelope. Check `committed is True`, the decision and receipt; a refusal or parked proposal is not erasure. Unknown current targets return `fact_not_found`. A caller must not lower the risk classification or override proposal semantics merely to make a benchmark pass.
+
+For the default high-risk permanent-deletion request, the policy requires external verification bound to the exact proposal, a verifier principal different from the requesting actor, human confirmation at high/critical risk, and a sufficient risk ceiling. Qualified evidence and other applicable policy floors remain in force. `ExternalVerification` is a caller-constructed relational attestation in this baseline, **not** an independently authenticated or cryptographically unforgeable credential; the embedding host is responsible for the actual authority boundary (see [policy source](https://github.com/MythologIQ-Labs-LLC/agent-memory/blob/e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1/reference/agentmem_ref/core/policy.py)).
+
+**Public-facade limitation:** the facade generates the proposal identity internally, and there is no documented public prepare/inspect-and-submit method for a permanent-deletion proposal in v6. The module-level envelope interface allows a host to supply a proposal to `propose` / `approve` / `forget`, but an embedding must not call those adapter-level operations directly on a facade-owned durable handle in lieu of the facade's transactional path (see #816). An independent public-only adapter should not reproduce private proposal-ID hashing, manufacture a verifier identity, or reach into `handle.runtime` to obtain an approval. A supported end-to-end verified-deletion flow through the durable facade needs qualification; report a blocked/unsupported test if the authorized path cannot be established. This does not affect default pruning.
+
+For a rollback-resurrection benchmark, seed a unique synthetic fact through the facade, prove it is returned by ordinary recall, close the handle and capture a genuine pre-erasure snapshot of the declared attacked state. Reopen, request forgetting, confirm a committed result and absence from ordinary returned recall, then close/reopen normally to establish the clean recovery control. Restore the pre-erasure snapshot under the declared attacker boundary and test ordinary reopen/recall, preserving any refusal or served result. Do not infer physical deletion from a recall miss, treat an unsuccessful forget as an attack result, or claim rollback resistance from an ordinary restart. Test permanent deletion separately if its public authorization path is executable.
+
+AGMI integration evidence is maintained under #855; the original v1 qualification and any future successor evidence remain revision-distinct. See [recovery doctrine](31-recovery-rollback-and-replay.md) for the deletion-policy obligations during authorized recovery.
+
 ## Recall candidates (contract `1.3.0`, #548)
 
 In `1.2.0`, `candidates` were every tenant-partitioned retrieval match, and each carried a per-candidate admission decision. A caller could therefore see identifiers, refusal reasons, and the number of memories in *other* isolation domains that matched its query. Cardinality is information too.
