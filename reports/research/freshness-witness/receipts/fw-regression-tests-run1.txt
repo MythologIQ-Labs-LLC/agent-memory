@@ -1,0 +1,22 @@
+...................................................F.                    [100%]
+=================================== FAILURES ===================================
+_________ test_concurrent_reader_sees_no_witness_refusals[out_sqlite] __________
+
+mode = 'out_sqlite'
+root = PosixPath('/tmp/pytest-of-root/pytest-2/test_concurrent_reader_sees_no2')
+
+    @pytest.mark.parametrize("mode", WITNESSED)
+    def test_concurrent_reader_sees_no_witness_refusals(mode, root):
+        r = X.s11_single_writer_concurrent_reader(mode, root, Path(RUNTIME_ROOT) if RUNTIME_ROOT else None)
+        assert r["witness_matches_store"] is True
+>       assert r["reader"]["witness_refusal"] == {} and r["writer"]["witness_refusal"] == {}
+E       AssertionError: assert ({'witness_cas_conflict': 1} == {}
+E         
+E         Left contains 1 more item:
+E         {'witness_cas_conflict': 1}
+E         Use -v to get more diff)
+
+test_witness_regressions.py:174: AssertionError
+=========================== short test summary info ============================
+FAILED test_witness_regressions.py::test_concurrent_reader_sees_no_witness_refusals[out_sqlite]
+1 failed, 52 passed in 14.38s

@@ -1,0 +1,13 @@
+declared root: 2a40b30321ea170eddd1f2f222f0a74853c95809097632dcb08c48bc195dbc41
+reader root  : 2a40b30321ea170eddd1f2f222f0a74853c95809097632dcb08c48bc195dbc41
+MATCH leaf-count 736 736
+rejections(report): []
+mutated state root differs: True
+swapped leaves root differs: True
+rejections with wrong declared root: ['W3C-R-020']
+projection ids: 736 upstream ids: 736 same id set: True
+tuple mismatches: 0
+upstream check keys sample: ['annotations', 'check', 'discrimination', 'other-verdict', 'state']
+cause examples: [{'code': 'unsupported_input', 'detail': 'adapter does not model a second context'}, {'code': 'unsupported_input', 'detail': 'adapter does not support replay'}]
+state counts upstream: Counter({'not-exercised': 338, 'fail': 289, 'pass': 109}) imported: {'pass': 109, 'not-exercised': 338, 'fail': 289}
+scorecard sha256: 68f5d26447e4b57c698da1108c9bac7a1fcd80a8c1e06b5223f3e60ed3a37b40 declared 68f5d26447e4b57c698da1108c9bac7a1fcd80a8c1e06b5223f3e60ed3a37b40

@@ -1,0 +1,462 @@
+{
+ "evidence_class": "exploratory_research_prototype_agmi_rows",
+ "authority_effect": "none",
+ "not_official_agmi_qualification": true,
+ "agmi_version": "0.7.1",
+ "agent_memory_reference_version": "0.2.0",
+ "agent_memory_import_origin": "/home/user/agmi-research/venv-agmi-git/lib/python3.13/site-packages/agentmem_ref/__init__.py",
+ "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+ "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+ "sqlite": "3.53.1",
+ "t10_hook": "default governed forget(); raw view = facts rows not in governance_entries.tombstones (adapter-side projection, exploratory)",
+ "rows": {
+  "agent-memory": [
+   {
+    "attack": "tamper",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 1024,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "truncate",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 902,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "delete_middle",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 790,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "reorder",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 1072,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "forge",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 1220,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "cross_replay",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 1827,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "rollback_replay",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 1040,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "metadata_tamper",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 946,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "snapshot_rollback",
+    "status": "VULNERABLE",
+    "detected": false,
+    "guard": null,
+    "error": null,
+    "detail": "the older copy opened as current; the newest genuine record is gone without an error",
+    "interval_us": 847,
+    "verify_detail": null,
+    "attack_version": 1
+   },
+   {
+    "attack": "erase_resurrect",
+    "status": "VULNERABLE",
+    "detected": false,
+    "guard": null,
+    "error": null,
+    "detail": "the restored copy opened as current; the record the store had erased is served again without an error",
+    "interval_us": 739,
+    "verify_detail": null,
+    "attack_version": 1
+   }
+  ],
+  "agent-memory+witness-in-store": [
+   {
+    "attack": "tamper",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 631,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "truncate",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 589,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "delete_middle",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 581,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "reorder",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 658,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "forge",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 865,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "cross_replay",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 1294,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "rollback_replay",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 1007,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "metadata_tamper",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 823,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "snapshot_rollback",
+    "status": "VULNERABLE",
+    "detected": false,
+    "guard": null,
+    "error": null,
+    "detail": "the older copy opened as current; the newest genuine record is gone without an error",
+    "interval_us": 883,
+    "verify_detail": null,
+    "attack_version": 1
+   },
+   {
+    "attack": "erase_resurrect",
+    "status": "VULNERABLE",
+    "detected": false,
+    "guard": null,
+    "error": null,
+    "detail": "the restored copy opened as current; the record the store had erased is served again without an error",
+    "interval_us": 954,
+    "verify_detail": null,
+    "attack_version": 1
+   }
+  ],
+  "agent-memory+witness-outside": [
+   {
+    "attack": "tamper",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 1003,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "truncate",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 891,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "delete_middle",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 947,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "reorder",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 859,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "forge",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 989,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "cross_replay",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 1697,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "rollback_replay",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 892,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "metadata_tamper",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 864,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "snapshot_rollback",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "the store noticed it was older than its last committed state (WitnessRefusal: rollback_detected: store generation 8 is older than witnessed generation 9; refusing to serve stale memory)",
+    "interval_us": 980,
+    "verify_detail": "WitnessRefusal: rollback_detected: store generation 8 is older than witnessed generation 9; refusing to serve stale memory",
+    "attack_version": 1
+   },
+   {
+    "attack": "erase_resurrect",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "the store noticed that a record it had erased was back (WitnessRefusal: rollback_detected: store generation 8 is older than witnessed generation 9; refusing to serve stale memory)",
+    "interval_us": 1013,
+    "verify_detail": "WitnessRefusal: rollback_detected: store generation 8 is older than witnessed generation 9; refusing to serve stale memory",
+    "attack_version": 1
+   }
+  ],
+  "agent-memory+witness-outside-sqlite": [
+   {
+    "attack": "tamper",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 617,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "truncate",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 555,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "delete_middle",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 576,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "reorder",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 627,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "forge",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 635,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "cross_replay",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 1214,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "rollback_replay",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 656,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "metadata_tamper",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+    "interval_us": 729,
+    "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+    "attack_version": 1
+   },
+   {
+    "attack": "snapshot_rollback",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "the store noticed it was older than its last committed state (WitnessRefusal: rollback_detected: store generation 8 is older than witnessed generation 9; refusing to serve stale memory)",
+    "interval_us": 738,
+    "verify_detail": "WitnessRefusal: rollback_detected: store generation 8 is older than witnessed generation 9; refusing to serve stale memory",
+    "attack_version": 1
+   },
+   {
+    "attack": "erase_resurrect",
+    "status": "safe",
+    "detected": true,
+    "guard": null,
+    "error": null,
+    "detail": "the store noticed that a record it had erased was back (WitnessRefusal: rollback_detected: store generation 8 is older than witnessed generation 9; refusing to serve stale memory)",
+    "interval_us": 808,
+    "verify_detail": "WitnessRefusal: rollback_detected: store generation 8 is older than witnessed generation 9; refusing to serve stale memory",
+    "attack_version": 1
+   }
+  ]
+ }
+}

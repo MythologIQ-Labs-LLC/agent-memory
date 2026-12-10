@@ -1,0 +1,144 @@
+remember keys: ['committed', 'compatibility', 'contract_version', 'decision', 'fact_uuid', 'outcome', 'receipt', 'stage']
+recall keys: ['admissions', 'admitted', 'candidate_policy', 'candidates', 'compatibility', 'contract_version', 'return_policy', 'returned', 'stage']
+returned: ['ref-0004', 'ref-0011']
+admitted: ['ref-0004', 'ref-0011']
+schema:
+   CREATE TABLE agent_memory_meta (                 key TEXT PRIMARY KEY,                 value TEXT NOT NULL             )
+   CREATE TABLE episodes (                 uuid TEXT PRIMARY KEY,                 content TEXT NOT NULL,                 source_description TEXT NOT NULL,                 valid_at TEXT NOT NULL,                 group_id TEXT NOT NULL             )
+   CREATE INDEX episodes_group_idx ON episodes(group_id)
+   CREATE TABLE facts (                 uuid TEXT PRIMARY KEY,                 fact_text TEXT NOT NULL,                 group_id TEXT NOT NULL,                 episode_uuids_json TEXT NOT NULL,                 valid_at TEXT,                 invalid_at TEXT,                 created_at TEXT,             
+   CREATE INDEX facts_group_idx ON facts(group_id)
+   CREATE TABLE typed_relations (                 relation_id TEXT PRIMARY KEY,                 source_uuid TEXT NOT NULL,                 target_uuid TEXT NOT NULL,                 relation_type TEXT NOT NULL,                 group_id TEXT NOT NULL,                 evidence_refs_json TEXT NOT NULL,   
+   CREATE INDEX typed_relations_source_group_idx                 ON typed_relations(source_uuid, group_id)
+   CREATE INDEX typed_relations_target_group_idx                 ON typed_relations(target_uuid, group_id)
+   CREATE INDEX typed_relations_type_idx                 ON typed_relations(relation_type)
+   CREATE TABLE substrate_write_log (                 sequence INTEGER PRIMARY KEY AUTOINCREMENT,                 operation TEXT NOT NULL,                 reference TEXT NOT NULL             )
+   CREATE TABLE sqlite_sequence(name,seq)
+   CREATE TABLE runtime_state (                 singleton INTEGER PRIMARY KEY CHECK (singleton = 1),                 payload_json TEXT NOT NULL             )
+   CREATE TABLE runtime_journal (                 generation INTEGER PRIMARY KEY,                 payload_json TEXT NOT NULL             )
+   CREATE TABLE digest_rows (                 table_name TEXT NOT NULL,                 row_key TEXT NOT NULL,                 bucket INTEGER NOT NULL,                 row_hash TEXT NOT NULL,                 PRIMARY KEY (table_name, row_key)             )
+   CREATE INDEX digest_rows_bucket_idx ON digest_rows(bucket)
+   CREATE TABLE digest_buckets (                 bucket INTEGER PRIMARY KEY,                 digest TEXT NOT NULL             )
+   CREATE TABLE governance_entries (                 section TEXT NOT NULL,                 entry_key TEXT NOT NULL,                 bucket INTEGER NOT NULL,                 value_json TEXT NOT NULL,                 entry_hash TEXT NOT NULL,                 PRIMARY KEY (section, entry_key)             
+   CREATE INDEX governance_entries_bucket_idx                 ON governance_entries(section, bucket)
+   CREATE TABLE governance_buckets (                 section TEXT NOT NULL,                 bucket INTEGER NOT NULL,                 digest TEXT NOT NULL,                 PRIMARY KEY (section, bucket)             )
+   CREATE TABLE governance_log (                 section TEXT NOT NULL,                 seq INTEGER NOT NULL,                 value_json TEXT NOT NULL,                 chain TEXT NOT NULL,                 PRIMARY KEY (section, seq)             )
+   CREATE TABLE governance_residual (                 singleton INTEGER PRIMARY KEY CHECK (singleton = 1),                 value_json TEXT NOT NULL             )
+--- after 2 remembers ---
+tables: ['agent_memory_meta', 'digest_buckets', 'digest_rows', 'episodes', 'facts', 'governance_buckets', 'governance_entries', 'governance_log', 'governance_residual', 'runtime_journal', 'runtime_state', 'sqlite_sequence', 'substrate_write_log', 'typed_relations']
+  agent_memory_meta: 3 rows
+  digest_buckets: 256 rows
+  digest_rows: 2 rows
+  episodes: 0 rows
+  facts: 2 rows
+  governance_buckets: 1280 rows
+  governance_entries: 8 rows
+  governance_log: 9 rows
+  governance_residual: 1 rows
+  runtime_journal: 4 rows
+  runtime_state: 1 rows
+  sqlite_sequence: 1 rows
+  substrate_write_log: 2 rows
+  typed_relations: 0 rows
+  facts: [('ref-0004', 'alpha token', None, None), ('ref-0011', 'beta token', None, None)]
+  file: configuration-binding.json {"base":{"generation":4,"governance_digest":"gsect-v1:1c8e6211111e6f8903ccdf3fba08a14979a4012761e99018a1a25ba8e600f8ee","interpretation_digest":"sha256:b7f92a8da3d123c202c4c82500e6c83398307c89145624be6cf6789ca693f3b8","substrate_digest":"bmerkle-v1:be2c2003c0b9fc0eac2b03d3de6372c36ce5ad90746cba798d66f56a24d387d0"},"configuration_digest":"sha256:a0ed220265c2b4876857d66b20b5e2903e07129d58260d19a600b391a2ac6034","durability_profile":"reference_config_bound_checkpoint_v1","plan":{"authority_effect":"none","canonical_owner":{"capability_id":"semantic_fact_memory","component_id":"reference-governed-
+  file: runtime-config.json {
+  "schema_version": "1.0.0",
+  "runtime": {
+    "runtime_id": "agent-memory-rc1-local",
+    "runtime_version": "0.2.0-rc1",
+    "profile_id": "rc1-local-sqlite-composition",
+    "profile_version": "1.0.0",
+    "entry_mode": "bootstrap_agent_memory_first"
+  },
+  "canonical_state": {
+    "owner_component_id": "reference-governed-memory",
+    "owner_capability_id": "semantic_fact_memory",
+    "owner_capability_version": "1.0"
+  },
+  "durable_governance": {
+    "profile_id": "sqlite_transactional_runtime_v1",
+    "profile_version": "1.0.0",
+    "state_ref": "state://agent-memory/rc1-local"
+  },
+
+logical forget: {"committed": true, "outcome": "allow_with_ledger", "fact_uuid": "ref-0004"}
+history a: {"current_fact_uuid": null, "state_version": 2, "tombstoned": true, "events": [{"component": "governed-adapter", "correlation_id": "ref-0001", "event_id": "ref-0002", "event_type": "memory.propose", "event_version": "1.0.0", "memory_id": "memory:a", "schema_version": "1.0.0", "timestamp": "2026-01-01T00:00:01Z"}, {"authority": {"permitted_actions": ["promotion", "collect_more_evidence", "defer"], "prohibited_actions": [], "selection_mode": "none"}, "causation_id": "ref-0002", "component": "governed-adapter", "correlation_id": "ref-0001", "event_id": "ref-0003", "event_type": "memory.authorize", "event_version": "1.0.0", "memory_id": "memory:a", "policy_version": "ref-p1", "schema_version": "
+--- after logical forget of a ---
+tables: ['agent_memory_meta', 'digest_buckets', 'digest_rows', 'episodes', 'facts', 'governance_buckets', 'governance_entries', 'governance_log', 'governance_residual', 'runtime_journal', 'runtime_state', 'sqlite_sequence', 'substrate_write_log', 'typed_relations']
+  agent_memory_meta: 3 rows
+  digest_buckets: 256 rows
+  digest_rows: 2 rows
+  episodes: 0 rows
+  facts: 2 rows
+  governance_buckets: 1280 rows
+  governance_entries: 8 rows
+  governance_log: 10 rows
+  governance_residual: 1 rows
+  runtime_journal: 5 rows
+  runtime_state: 1 rows
+  sqlite_sequence: 1 rows
+  substrate_write_log: 2 rows
+  typed_relations: 0 rows
+  facts: [('ref-0004', 'alpha token', None, None), ('ref-0011', 'beta token', None, None)]
+  file: configuration-binding.json {"base":{"generation":5,"governance_digest":"gsect-v1:870ea36cd11dce8e9999b562399e94ee14f3a4b7a8eb8aeb536820ba03093f6e","interpretation_digest":"sha256:b7f92a8da3d123c202c4c82500e6c83398307c89145624be6cf6789ca693f3b8","substrate_digest":"bmerkle-v1:e84c3f384b0e387189202579d840acc78caafd5ed353ac5c6a546cdf97498293"},"configuration_digest":"sha256:a0ed220265c2b4876857d66b20b5e2903e07129d58260d19a600b391a2ac6034","durability_profile":"reference_config_bound_checkpoint_v1","plan":{"authority_effect":"none","canonical_owner":{"capability_id":"semantic_fact_memory","component_id":"reference-governed-
+  file: runtime-config.json {
+  "schema_version": "1.0.0",
+  "runtime": {
+    "runtime_id": "agent-memory-rc1-local",
+    "runtime_version": "0.2.0-rc1",
+    "profile_id": "rc1-local-sqlite-composition",
+    "profile_version": "1.0.0",
+    "entry_mode": "bootstrap_agent_memory_first"
+  },
+  "canonical_state": {
+    "owner_component_id": "reference-governed-memory",
+    "owner_capability_id": "semantic_fact_memory",
+    "owner_capability_version": "1.0"
+  },
+  "durable_governance": {
+    "profile_id": "sqlite_transactional_runtime_v1",
+    "profile_version": "1.0.0",
+    "state_ref": "state://agent-memory/rc1-local"
+  },
+
+permanent forget: {"committed": true, "outcome": "allow_with_ledger", "fact_uuid": "ref-0011"}
+receipt keys: ['actor', 'after_state', 'before_state', 'decision_outcome', 'decision_ref', 'evidence_refs', 'memory_id', 'permitted_actions', 'policy_version', 'prohibited_actions', 'receipt_id', 'requested_action', 'schema_version', 'selected_action', 'selection_mode', 'state_snapshot', 'timestamp']
+--- after permanent deletion of b ---
+tables: ['agent_memory_meta', 'digest_buckets', 'digest_rows', 'episodes', 'facts', 'governance_buckets', 'governance_entries', 'governance_log', 'governance_residual', 'runtime_journal', 'runtime_state', 'sqlite_sequence', 'substrate_write_log', 'typed_relations']
+  agent_memory_meta: 3 rows
+  digest_buckets: 256 rows
+  digest_rows: 1 rows
+  episodes: 0 rows
+  facts: 1 rows
+  governance_buckets: 1280 rows
+  governance_entries: 8 rows
+  governance_log: 12 rows
+  governance_residual: 1 rows
+  runtime_journal: 7 rows
+  runtime_state: 1 rows
+  sqlite_sequence: 1 rows
+  substrate_write_log: 3 rows
+  typed_relations: 0 rows
+  facts: [('ref-0004', 'alpha token', None, None)]
+  file: configuration-binding.json {"base":{"generation":7,"governance_digest":"gsect-v1:2a73e7cf3e4f7000af7377ec248b198e03e99f212c91e8ae7df4fd8e01d38169","interpretation_digest":"sha256:b7f92a8da3d123c202c4c82500e6c83398307c89145624be6cf6789ca693f3b8","substrate_digest":"bmerkle-v1:90b7b8c5b6541ae63fb447254019e2c8b9a86eb1dfcb19cd1cfc9d69137201c6"},"configuration_digest":"sha256:a0ed220265c2b4876857d66b20b5e2903e07129d58260d19a600b391a2ac6034","durability_profile":"reference_config_bound_checkpoint_v1","plan":{"authority_effect":"none","canonical_owner":{"capability_id":"semantic_fact_memory","component_id":"reference-governed-
+  file: runtime-config.json {
+  "schema_version": "1.0.0",
+  "runtime": {
+    "runtime_id": "agent-memory-rc1-local",
+    "runtime_version": "0.2.0-rc1",
+    "profile_id": "rc1-local-sqlite-composition",
+    "profile_version": "1.0.0",
+    "entry_mode": "bootstrap_agent_memory_first"
+  },
+  "canonical_state": {
+    "owner_component_id": "reference-governed-memory",
+    "owner_capability_id": "semantic_fact_memory",
+    "owner_capability_version": "1.0"
+  },
+  "durable_governance": {
+    "profile_id": "sqlite_transactional_runtime_v1",
+    "profile_version": "1.0.0",
+    "state_ref": "state://agent-memory/rc1-local"
+  },
+

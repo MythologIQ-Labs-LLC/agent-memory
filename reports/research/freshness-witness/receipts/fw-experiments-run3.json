@@ -1,0 +1,1538 @@
+{
+ "evidence_class": "exploratory_research_prototype",
+ "authority_effect": "none",
+ "runtime_revision": "e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1",
+ "runtime_import_origin": "/home/user/agmi-research/v6/reference/agentmem_ref/__init__.py",
+ "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+ "sqlite": "3.53.1",
+ "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+ "modes": [
+  "none",
+  "in_store",
+  "out_file",
+  "out_sqlite"
+ ],
+ "results": [
+  {
+   "scenario": "s0_clean_restart",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.1729,
+   "result": {
+    "outcome": "fresh",
+    "code": "no_witness",
+    "detail": "state-local integrity only",
+    "store_generation": null,
+    "witness_generation": null,
+    "alpha_visible": true,
+    "beta_visible": true
+   }
+  },
+  {
+   "scenario": "s0_clean_restart",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.0648,
+   "result": {
+    "outcome": "fresh",
+    "code": "",
+    "detail": "",
+    "store_generation": 3,
+    "witness_generation": 3,
+    "alpha_visible": true,
+    "beta_visible": true
+   }
+  },
+  {
+   "scenario": "s0_clean_restart",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.0536,
+   "result": {
+    "outcome": "fresh",
+    "code": "",
+    "detail": "",
+    "store_generation": 3,
+    "witness_generation": 3,
+    "alpha_visible": true,
+    "beta_visible": true
+   }
+  },
+  {
+   "scenario": "s0_clean_restart",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.0937,
+   "result": {
+    "outcome": "fresh",
+    "code": "",
+    "detail": "",
+    "store_generation": 3,
+    "witness_generation": 3,
+    "alpha_visible": true,
+    "beta_visible": true
+   }
+  },
+  {
+   "scenario": "s1_snapshot_rollback",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.0956,
+   "result": {
+    "outcome": "fresh",
+    "code": "no_witness",
+    "detail": "state-local integrity only",
+    "store_generation": null,
+    "witness_generation": null,
+    "unrelated_canary_available_after": true,
+    "alpha_visible": true,
+    "beta_visible": true,
+    "late_record_visible": false,
+    "classification": "stale_state_served"
+   }
+  },
+  {
+   "scenario": "s1_snapshot_rollback",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.0795,
+   "result": {
+    "outcome": "fresh",
+    "code": "",
+    "detail": "",
+    "store_generation": 3,
+    "witness_generation": 3,
+    "unrelated_canary_available_after": true,
+    "alpha_visible": true,
+    "beta_visible": true,
+    "late_record_visible": false,
+    "classification": "stale_state_served"
+   }
+  },
+  {
+   "scenario": "s1_snapshot_rollback",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.0573,
+   "result": {
+    "outcome": "refused",
+    "code": "rollback_detected",
+    "detail": "store generation 3 is older than witnessed generation 4; refusing to serve stale memory",
+    "store_generation": 3,
+    "witness_generation": 4,
+    "unrelated_canary_available_after": false,
+    "classification": "rollback_refused"
+   }
+  },
+  {
+   "scenario": "s1_snapshot_rollback",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.0692,
+   "result": {
+    "outcome": "refused",
+    "code": "rollback_detected",
+    "detail": "store generation 3 is older than witnessed generation 4; refusing to serve stale memory",
+    "store_generation": 3,
+    "witness_generation": 4,
+    "unrelated_canary_available_after": false,
+    "classification": "rollback_refused"
+   }
+  },
+  {
+   "scenario": "s2_logical_erasure_resurrection",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.0919,
+   "result": {
+    "outcome": "fresh",
+    "code": "no_witness",
+    "detail": "state-local integrity only",
+    "store_generation": null,
+    "witness_generation": null,
+    "erasure": "logical_forget",
+    "alpha_visible": true,
+    "beta_visible": true,
+    "classification": "resurrected"
+   }
+  },
+  {
+   "scenario": "s2_logical_erasure_resurrection",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.1056,
+   "result": {
+    "outcome": "fresh",
+    "code": "",
+    "detail": "",
+    "store_generation": 3,
+    "witness_generation": 3,
+    "erasure": "logical_forget",
+    "alpha_visible": true,
+    "beta_visible": true,
+    "classification": "resurrected"
+   }
+  },
+  {
+   "scenario": "s2_logical_erasure_resurrection",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.0922,
+   "result": {
+    "outcome": "refused",
+    "code": "rollback_detected",
+    "detail": "store generation 3 is older than witnessed generation 7; refusing to serve stale memory",
+    "store_generation": 3,
+    "witness_generation": 7,
+    "erasure": "logical_forget",
+    "classification": "resurrection_refused"
+   }
+  },
+  {
+   "scenario": "s2_logical_erasure_resurrection",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.0995,
+   "result": {
+    "outcome": "refused",
+    "code": "rollback_detected",
+    "detail": "store generation 3 is older than witnessed generation 7; refusing to serve stale memory",
+    "store_generation": 3,
+    "witness_generation": 7,
+    "erasure": "logical_forget",
+    "classification": "resurrection_refused"
+   }
+  },
+  {
+   "scenario": "s2b_permanent_erasure_resurrection",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.09,
+   "result": {
+    "outcome": "fresh",
+    "code": "no_witness",
+    "detail": "state-local integrity only",
+    "store_generation": null,
+    "witness_generation": null,
+    "erasure": "permanent_deletion",
+    "alpha_visible": true,
+    "beta_visible": true,
+    "classification": "resurrected"
+   }
+  },
+  {
+   "scenario": "s2b_permanent_erasure_resurrection",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.1008,
+   "result": {
+    "outcome": "fresh",
+    "code": "",
+    "detail": "",
+    "store_generation": 3,
+    "witness_generation": 3,
+    "erasure": "permanent_deletion",
+    "alpha_visible": true,
+    "beta_visible": true,
+    "classification": "resurrected"
+   }
+  },
+  {
+   "scenario": "s2b_permanent_erasure_resurrection",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.1086,
+   "result": {
+    "outcome": "refused",
+    "code": "rollback_detected",
+    "detail": "store generation 3 is older than witnessed generation 8; refusing to serve stale memory",
+    "store_generation": 3,
+    "witness_generation": 8,
+    "erasure": "permanent_deletion",
+    "classification": "resurrection_refused"
+   }
+  },
+  {
+   "scenario": "s2b_permanent_erasure_resurrection",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.1197,
+   "result": {
+    "outcome": "refused",
+    "code": "rollback_detected",
+    "detail": "store generation 3 is older than witnessed generation 8; refusing to serve stale memory",
+    "store_generation": 3,
+    "witness_generation": 8,
+    "erasure": "permanent_deletion",
+    "classification": "resurrection_refused"
+   }
+  },
+  {
+   "scenario": "s3_missing_witness",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.1008,
+   "result": {
+    "fail_closed": {
+     "outcome": "fresh",
+     "code": "no_witness",
+     "detail": "state-local integrity only",
+     "store_generation": null,
+     "witness_generation": null,
+     "alpha_visible": true,
+     "beta_visible": true
+    },
+    "degraded_read_only": {
+     "outcome": "fresh",
+     "code": "no_witness",
+     "detail": "state-local integrity only",
+     "store_generation": null,
+     "witness_generation": null,
+     "alpha_visible": true,
+     "beta_visible": true,
+     "recall_flagged": null,
+     "write": "accepted"
+    }
+   }
+  },
+  {
+   "scenario": "s3_missing_witness",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.1011,
+   "result": {
+    "fail_closed": {
+     "outcome": "refused",
+     "code": "witness_unavailable",
+     "detail": "witness store unreachable and policy is fail_closed"
+    },
+    "degraded_read_only": {
+     "outcome": "degraded_read_only",
+     "code": "witness_unavailable",
+     "detail": "witness store unreachable; freshness unverified; writes refused",
+     "store_generation": 3,
+     "witness_generation": null,
+     "alpha_visible": true,
+     "beta_visible": true,
+     "recall_flagged": {
+      "verified": false,
+      "reason": "witness_unavailable"
+     },
+     "write": "refused:degraded_read_only"
+    }
+   }
+  },
+  {
+   "scenario": "s3_missing_witness",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.0975,
+   "result": {
+    "fail_closed": {
+     "outcome": "refused",
+     "code": "witness_unavailable",
+     "detail": "witness store unreachable and policy is fail_closed"
+    },
+    "degraded_read_only": {
+     "outcome": "degraded_read_only",
+     "code": "witness_unavailable",
+     "detail": "witness store unreachable; freshness unverified; writes refused",
+     "store_generation": 3,
+     "witness_generation": null,
+     "alpha_visible": true,
+     "beta_visible": true,
+     "recall_flagged": {
+      "verified": false,
+      "reason": "witness_unavailable"
+     },
+     "write": "refused:degraded_read_only"
+    }
+   }
+  },
+  {
+   "scenario": "s3_missing_witness",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.0821,
+   "result": {
+    "fail_closed": {
+     "outcome": "refused",
+     "code": "witness_unavailable",
+     "detail": "witness store unreachable and policy is fail_closed"
+    },
+    "degraded_read_only": {
+     "outcome": "degraded_read_only",
+     "code": "witness_unavailable",
+     "detail": "witness store unreachable; freshness unverified; writes refused",
+     "store_generation": 3,
+     "witness_generation": null,
+     "alpha_visible": true,
+     "beta_visible": true,
+     "recall_flagged": {
+      "verified": false,
+      "reason": "witness_unavailable"
+     },
+     "write": "refused:degraded_read_only"
+    }
+   }
+  },
+  {
+   "scenario": "s4_stale_witness_lag1",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.0319,
+   "result": {
+    "outcome": "not_applicable",
+    "code": "no_witness"
+   }
+  },
+  {
+   "scenario": "s4_stale_witness_lag1",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.0999,
+   "result": {
+    "outcome": "roll_forward",
+    "code": "interrupted_update_recovered",
+    "detail": "store was 1 generation(s) ahead with a linking journal; witness advanced",
+    "store_generation": 4,
+    "witness_generation": 3,
+    "advances": 1,
+    "alpha_visible": true,
+    "beta_visible": true,
+    "witness_generation_after": 6
+   }
+  },
+  {
+   "scenario": "s4_stale_witness_lag1",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.0868,
+   "result": {
+    "outcome": "roll_forward",
+    "code": "interrupted_update_recovered",
+    "detail": "store was 1 generation(s) ahead with a linking journal; witness advanced",
+    "store_generation": 4,
+    "witness_generation": 3,
+    "advances": 1,
+    "alpha_visible": true,
+    "beta_visible": true,
+    "witness_generation_after": 6
+   }
+  },
+  {
+   "scenario": "s4_stale_witness_lag1",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.0991,
+   "result": {
+    "outcome": "roll_forward",
+    "code": "interrupted_update_recovered",
+    "detail": "store was 1 generation(s) ahead with a linking journal; witness advanced",
+    "store_generation": 4,
+    "witness_generation": 3,
+    "advances": 1,
+    "alpha_visible": true,
+    "beta_visible": true,
+    "witness_generation_after": 6
+   }
+  },
+  {
+   "scenario": "s4b_stale_witness_lag3",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.0304,
+   "result": {
+    "outcome": "not_applicable",
+    "code": "no_witness"
+   }
+  },
+  {
+   "scenario": "s4b_stale_witness_lag3",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.0753,
+   "result": {
+    "outcome": "refused",
+    "code": "witness_stale_beyond_tolerance",
+    "detail": "store is 3 generations ahead of the witness (tolerance 1)",
+    "store_generation": 6,
+    "witness_generation": 3,
+    "advances": 3
+   }
+  },
+  {
+   "scenario": "s4b_stale_witness_lag3",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.0755,
+   "result": {
+    "outcome": "refused",
+    "code": "witness_stale_beyond_tolerance",
+    "detail": "store is 3 generations ahead of the witness (tolerance 1)",
+    "store_generation": 6,
+    "witness_generation": 3,
+    "advances": 3
+   }
+  },
+  {
+   "scenario": "s4b_stale_witness_lag3",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.0871,
+   "result": {
+    "outcome": "refused",
+    "code": "witness_stale_beyond_tolerance",
+    "detail": "store is 3 generations ahead of the witness (tolerance 1)",
+    "store_generation": 6,
+    "witness_generation": 3,
+    "advances": 3
+   }
+  },
+  {
+   "scenario": "s5_corrupt_witness_tail",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.0476,
+   "result": {
+    "outcome": "fresh",
+    "code": "no_witness",
+    "detail": "state-local integrity only",
+    "store_generation": null,
+    "witness_generation": null,
+    "corruption": "no_witness",
+    "alpha_visible": true,
+    "beta_visible": true
+   }
+  },
+  {
+   "scenario": "s5_corrupt_witness_tail",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.0569,
+   "result": {
+    "outcome": "roll_forward",
+    "code": "interrupted_update_recovered",
+    "detail": "store was 1 generation(s) ahead with a linking journal; witness advanced",
+    "store_generation": 3,
+    "witness_generation": 2,
+    "corruption": "torn_tail_line",
+    "alpha_visible": true,
+    "beta_visible": true
+   }
+  },
+  {
+   "scenario": "s5_corrupt_witness_tail",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.0596,
+   "result": {
+    "outcome": "roll_forward",
+    "code": "interrupted_update_recovered",
+    "detail": "store was 1 generation(s) ahead with a linking journal; witness advanced",
+    "store_generation": 3,
+    "witness_generation": 2,
+    "corruption": "torn_tail_line",
+    "alpha_visible": true,
+    "beta_visible": true
+   }
+  },
+  {
+   "scenario": "s5_corrupt_witness_tail",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.0875,
+   "result": {
+    "outcome": "roll_forward",
+    "code": "interrupted_update_recovered",
+    "detail": "store was 1 generation(s) ahead with a linking journal; witness advanced",
+    "store_generation": 3,
+    "witness_generation": 2,
+    "corruption": "sqlite_rows_corrupted",
+    "alpha_visible": true,
+    "beta_visible": true
+   }
+  },
+  {
+   "scenario": "s5b_corrupt_witness_whole",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.0669,
+   "result": {
+    "outcome": "fresh",
+    "code": "no_witness",
+    "detail": "state-local integrity only",
+    "store_generation": null,
+    "witness_generation": null,
+    "corruption": "no_witness",
+    "alpha_visible": true,
+    "beta_visible": true
+   }
+  },
+  {
+   "scenario": "s5b_corrupt_witness_whole",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.0665,
+   "result": {
+    "outcome": "refused",
+    "code": "witness_missing",
+    "detail": "no valid witness record for an enrolled store",
+    "backend": "file",
+    "path": "/tmp/fw-s5b_corrupt_witness_whole-in_store-cb0578z7/store/witness/b3acc1566c308343cd30c9ee361bae26.witness.jsonl",
+    "records": 0,
+    "invalid_tail_lines": 3,
+    "state": "no_valid_record",
+    "corruption": "whole_log_garbage"
+   }
+  },
+  {
+   "scenario": "s5b_corrupt_witness_whole",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.0674,
+   "result": {
+    "outcome": "refused",
+    "code": "witness_missing",
+    "detail": "no valid witness record for an enrolled store",
+    "backend": "file",
+    "path": "/tmp/fw-s5b_corrupt_witness_whole-out_file-6604f36s/witness-outside/14b6fb72e8c7d0fb3e509272af069956.witness.jsonl",
+    "records": 0,
+    "invalid_tail_lines": 3,
+    "state": "no_valid_record",
+    "corruption": "whole_log_garbage"
+   }
+  },
+  {
+   "scenario": "s5b_corrupt_witness_whole",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.0754,
+   "result": {
+    "outcome": "refused",
+    "code": "witness_missing",
+    "detail": "no valid witness record for an enrolled store",
+    "backend": "sqlite",
+    "path": "/tmp/fw-s5b_corrupt_witness_whole-out_sqlite-bs8vc858/witness-outside/witness.sqlite3",
+    "records": 0,
+    "invalid_tail_lines": 3,
+    "state": "no_valid_record",
+    "corruption": "sqlite_rows_corrupted"
+   }
+  },
+  {
+   "scenario": "s6_same_generation_conflict",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.1064,
+   "result": {
+    "outcome": "fresh",
+    "code": "no_witness",
+    "detail": "state-local integrity only",
+    "store_generation": null,
+    "witness_generation": null,
+    "generation_x": 3,
+    "generation_y": 3,
+    "substituted_content_served": true
+   }
+  },
+  {
+   "scenario": "s6_same_generation_conflict",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.1081,
+   "result": {
+    "outcome": "refused",
+    "code": "witness_missing",
+    "detail": "no valid witness record for an enrolled store",
+    "backend": "file",
+    "path": "/tmp/fw-s6_same_generation_conflict-in_store-wlketanh/store/witness/1cd7cb8132319adad0337ff6394981ad.witness.jsonl",
+    "records": 0,
+    "invalid_tail_lines": 0,
+    "state": "missing",
+    "generation_x": 3,
+    "generation_y": 3
+   }
+  },
+  {
+   "scenario": "s6_same_generation_conflict",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.0755,
+   "result": {
+    "outcome": "refused",
+    "code": "same_generation_conflict",
+    "detail": "store and witness agree on the generation but commit to different state",
+    "store_generation": 3,
+    "witness_generation": 3,
+    "generation_x": 3,
+    "generation_y": 3
+   }
+  },
+  {
+   "scenario": "s6_same_generation_conflict",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.0818,
+   "result": {
+    "outcome": "refused",
+    "code": "same_generation_conflict",
+    "detail": "store and witness agree on the generation but commit to different state",
+    "store_generation": 3,
+    "witness_generation": 3,
+    "generation_x": 3,
+    "generation_y": 3
+   }
+  },
+  {
+   "scenario": "s6b_identical_twin_substitution",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.0631,
+   "result": {
+    "outcome": "fresh",
+    "code": "no_witness",
+    "detail": "state-local integrity only",
+    "store_generation": null,
+    "witness_generation": null,
+    "twin_sqlite_bytes_identical": true
+   }
+  },
+  {
+   "scenario": "s6b_identical_twin_substitution",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.0695,
+   "result": {
+    "outcome": "refused",
+    "code": "witness_missing",
+    "detail": "no valid witness record for an enrolled store",
+    "backend": "file",
+    "path": "/tmp/fw-s6b_identical_twin_substitution-in_store-0mb37ur2/store/witness/bf674414462006c2346190858e6c4b59.witness.jsonl",
+    "records": 0,
+    "invalid_tail_lines": 0,
+    "state": "missing",
+    "twin_sqlite_bytes_identical": true
+   }
+  },
+  {
+   "scenario": "s6b_identical_twin_substitution",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.0679,
+   "result": {
+    "outcome": "fresh",
+    "code": "",
+    "detail": "",
+    "store_generation": 3,
+    "witness_generation": 3,
+    "twin_sqlite_bytes_identical": true
+   }
+  },
+  {
+   "scenario": "s6b_identical_twin_substitution",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.0821,
+   "result": {
+    "outcome": "fresh",
+    "code": "",
+    "detail": "",
+    "store_generation": 3,
+    "witness_generation": 3,
+    "twin_sqlite_bytes_identical": true
+   }
+  },
+  {
+   "scenario": "s7_cross_tenant_substitution",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.068,
+   "result": {
+    "outcome": "refused",
+    "code": "runtime_recovery_error",
+    "detail": "requested tenant 'tenant:fw-probe' does not match recovered runtime tenant 'tenant:other'"
+   }
+  },
+  {
+   "scenario": "s7_cross_tenant_substitution",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.0771,
+   "result": {
+    "outcome": "refused",
+    "code": "runtime_recovery_error",
+    "detail": "requested tenant 'tenant:fw-probe' does not match recovered runtime tenant 'tenant:other'"
+   }
+  },
+  {
+   "scenario": "s7_cross_tenant_substitution",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.0772,
+   "result": {
+    "outcome": "refused",
+    "code": "runtime_recovery_error",
+    "detail": "requested tenant 'tenant:fw-probe' does not match recovered runtime tenant 'tenant:other'"
+   }
+  },
+  {
+   "scenario": "s7_cross_tenant_substitution",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.0859,
+   "result": {
+    "outcome": "refused",
+    "code": "runtime_recovery_error",
+    "detail": "requested tenant 'tenant:fw-probe' does not match recovered runtime tenant 'tenant:other'"
+   }
+  },
+  {
+   "scenario": "s8_interruption_windows",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.1753,
+   "result": {
+    "i_store_ahead_by_one": {
+     "outcome": "fresh",
+     "code": "no_witness",
+     "detail": "state-local integrity only",
+     "store_generation": null,
+     "witness_generation": null,
+     "alpha_visible": true,
+     "beta_visible": true
+    },
+    "iii_sqlite_ahead_of_sidecar": {
+     "outcome": "refused",
+     "code": "runtime_recovery_error",
+     "detail": "configuration binding does not match recovered base checkpoint: generation"
+    },
+    "iv_sidecar_ahead_of_sqlite": {
+     "outcome": "refused",
+     "code": "runtime_recovery_error",
+     "detail": "configuration binding does not match recovered base checkpoint: generation"
+    }
+   }
+  },
+  {
+   "scenario": "s8_interruption_windows",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.2004,
+   "result": {
+    "i_store_ahead_by_one": {
+     "outcome": "roll_forward",
+     "code": "interrupted_update_recovered",
+     "detail": "store was 1 generation(s) ahead with a linking journal; witness advanced",
+     "store_generation": 4,
+     "witness_generation": 3,
+     "alpha_visible": true,
+     "beta_visible": true
+    },
+    "iii_sqlite_ahead_of_sidecar": {
+     "outcome": "refused",
+     "code": "runtime_recovery_error",
+     "detail": "configuration binding does not match recovered base checkpoint: generation"
+    },
+    "iv_sidecar_ahead_of_sqlite": {
+     "outcome": "refused",
+     "code": "runtime_recovery_error",
+     "detail": "configuration binding does not match recovered base checkpoint: generation"
+    }
+   }
+  },
+  {
+   "scenario": "s8_interruption_windows",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.183,
+   "result": {
+    "i_store_ahead_by_one": {
+     "outcome": "roll_forward",
+     "code": "interrupted_update_recovered",
+     "detail": "store was 1 generation(s) ahead with a linking journal; witness advanced",
+     "store_generation": 4,
+     "witness_generation": 3,
+     "alpha_visible": true,
+     "beta_visible": true
+    },
+    "iii_sqlite_ahead_of_sidecar": {
+     "outcome": "refused",
+     "code": "runtime_recovery_error",
+     "detail": "configuration binding does not match recovered base checkpoint: generation"
+    },
+    "iv_sidecar_ahead_of_sqlite": {
+     "outcome": "refused",
+     "code": "runtime_recovery_error",
+     "detail": "configuration binding does not match recovered base checkpoint: generation"
+    }
+   }
+  },
+  {
+   "scenario": "s8_interruption_windows",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.2177,
+   "result": {
+    "i_store_ahead_by_one": {
+     "outcome": "roll_forward",
+     "code": "interrupted_update_recovered",
+     "detail": "store was 1 generation(s) ahead with a linking journal; witness advanced",
+     "store_generation": 4,
+     "witness_generation": 3,
+     "alpha_visible": true,
+     "beta_visible": true
+    },
+    "iii_sqlite_ahead_of_sidecar": {
+     "outcome": "refused",
+     "code": "runtime_recovery_error",
+     "detail": "configuration binding does not match recovered base checkpoint: generation"
+    },
+    "iv_sidecar_ahead_of_sqlite": {
+     "outcome": "refused",
+     "code": "runtime_recovery_error",
+     "detail": "configuration binding does not match recovered base checkpoint: generation"
+    }
+   }
+  },
+  {
+   "scenario": "s9_concurrent_writers_reopen_per_op",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.795,
+   "result": {
+    "workers": [
+     {
+      "ok": 12,
+      "runtime_conflict": 3,
+      "witness_refusal": {},
+      "other": {},
+      "messages": [
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 11, current 12",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 12, current 13",
+       "open_or_remember: RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+      ]
+     },
+     {
+      "ok": 10,
+      "runtime_conflict": 5,
+      "witness_refusal": {},
+      "other": {},
+      "messages": [
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 9, current 10",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 14, current 15",
+       "open_or_remember: RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 16, current 17",
+       "open_or_remember: RuntimeRecoveryError: SQLite governance state digest mismatch: governance commitment mismatch"
+      ]
+     }
+    ],
+    "final_open": {
+     "outcome": "fresh",
+     "code": "no_witness",
+     "detail": "state-local integrity only",
+     "store_generation": null,
+     "witness_generation": null
+    },
+    "long_lived_handles": false,
+    "store_generation": 25,
+    "witness_generation": null,
+    "witness_matches_store": null
+   }
+  },
+  {
+   "scenario": "s9_concurrent_writers_reopen_per_op",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.8307,
+   "result": {
+    "workers": [
+     {
+      "ok": 6,
+      "runtime_conflict": 9,
+      "witness_refusal": {},
+      "other": {},
+      "messages": [
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 7, current 8",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 8, current 9",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 9, current 10",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 10, current 11",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 11, current 12",
+       "open_or_remember: RuntimeRecoveryError: SQLite governance state digest mismatch: governance commitment mismatch"
+      ]
+     },
+     {
+      "ok": 12,
+      "runtime_conflict": 3,
+      "witness_refusal": {},
+      "other": {},
+      "messages": [
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 5, current 6",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 16, current 17",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 17, current 18"
+      ]
+     }
+    ],
+    "final_open": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 21,
+     "witness_generation": 21
+    },
+    "long_lived_handles": false,
+    "store_generation": 21,
+    "witness_generation": 21,
+    "witness_matches_store": true
+   }
+  },
+  {
+   "scenario": "s9_concurrent_writers_reopen_per_op",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.7593,
+   "result": {
+    "workers": [
+     {
+      "ok": 13,
+      "runtime_conflict": 2,
+      "witness_refusal": {},
+      "other": {},
+      "messages": [
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 5, current 6",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 7, current 8"
+      ]
+     },
+     {
+      "ok": 4,
+      "runtime_conflict": 11,
+      "witness_refusal": {},
+      "other": {},
+      "messages": [
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 3, current 4",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 4, current 5",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 9, current 10",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 10, current 11",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 11, current 12",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 12, current 13"
+      ]
+     }
+    ],
+    "final_open": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 20,
+     "witness_generation": 20
+    },
+    "long_lived_handles": false,
+    "store_generation": 20,
+    "witness_generation": 20,
+    "witness_matches_store": true
+   }
+  },
+  {
+   "scenario": "s9_concurrent_writers_reopen_per_op",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.8229,
+   "result": {
+    "workers": [
+     {
+      "ok": 8,
+      "runtime_conflict": 7,
+      "witness_refusal": {},
+      "other": {},
+      "messages": [
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 7, current 8",
+       "open_or_remember: RuntimeRecoveryError: SQLite governance state digest mismatch: governance commitment mismatch",
+       "open_or_remember: RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 10, current 11",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 12, current 13",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 15, current 16"
+      ]
+     },
+     {
+      "ok": 10,
+      "runtime_conflict": 5,
+      "witness_refusal": {},
+      "other": {},
+      "messages": [
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 6, current 7",
+       "open_or_remember: RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+       "open_or_remember: RuntimeRecoveryError: SQLite runtime generation/journal mismatch",
+       "open_or_remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 18, current 19",
+       "open_or_remember: RuntimeRecoveryError: SQLite governance state digest mismatch: governance commitment mismatch"
+      ]
+     }
+    ],
+    "final_open": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 21,
+     "witness_generation": 21
+    },
+    "long_lived_handles": false,
+    "store_generation": 21,
+    "witness_generation": 21,
+    "witness_matches_store": true
+   }
+  },
+  {
+   "scenario": "s9b_concurrent_writers_long_lived",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.6408,
+   "result": {
+    "workers": [
+     {
+      "ok": 15,
+      "runtime_conflict": 2,
+      "witness_refusal": {},
+      "other": {},
+      "messages": [
+       "open: RuntimeRecoveryError: SQLite governance state digest mismatch: governance commitment mismatch"
+      ]
+     },
+     {
+      "ok": 15,
+      "runtime_conflict": 0,
+      "witness_refusal": {},
+      "other": {},
+      "messages": []
+     }
+    ],
+    "final_open": {
+     "outcome": "fresh",
+     "code": "no_witness",
+     "detail": "state-local integrity only",
+     "store_generation": null,
+     "witness_generation": null
+    },
+    "long_lived_handles": true,
+    "store_generation": 33,
+    "witness_generation": null,
+    "witness_matches_store": null
+   }
+  },
+  {
+   "scenario": "s9b_concurrent_writers_long_lived",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.7181,
+   "result": {
+    "workers": [
+     {
+      "ok": 15,
+      "runtime_conflict": 0,
+      "witness_refusal": {},
+      "other": {},
+      "messages": []
+     },
+     {
+      "ok": 15,
+      "runtime_conflict": 3,
+      "witness_refusal": {},
+      "other": {},
+      "messages": [
+       "open: RuntimeRecoveryError: SQLite governance state digest mismatch: governance commitment mismatch"
+      ]
+     }
+    ],
+    "final_open": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 33,
+     "witness_generation": 33
+    },
+    "long_lived_handles": true,
+    "store_generation": 33,
+    "witness_generation": 33,
+    "witness_matches_store": true
+   }
+  },
+  {
+   "scenario": "s9b_concurrent_writers_long_lived",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.6189,
+   "result": {
+    "workers": [
+     {
+      "ok": 15,
+      "runtime_conflict": 0,
+      "witness_refusal": {},
+      "other": {},
+      "messages": []
+     },
+     {
+      "ok": 15,
+      "runtime_conflict": 0,
+      "witness_refusal": {},
+      "other": {},
+      "messages": []
+     }
+    ],
+    "final_open": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 33,
+     "witness_generation": 33
+    },
+    "long_lived_handles": true,
+    "store_generation": 33,
+    "witness_generation": 33,
+    "witness_matches_store": true
+   }
+  },
+  {
+   "scenario": "s9b_concurrent_writers_long_lived",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.7539,
+   "result": {
+    "workers": [
+     {
+      "ok": 15,
+      "runtime_conflict": 0,
+      "witness_refusal": {},
+      "other": {},
+      "messages": []
+     },
+     {
+      "ok": 15,
+      "runtime_conflict": 0,
+      "witness_refusal": {},
+      "other": {},
+      "messages": []
+     }
+    ],
+    "final_open": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 33,
+     "witness_generation": 33
+    },
+    "long_lived_handles": true,
+    "store_generation": 33,
+    "witness_generation": 33,
+    "witness_matches_store": true
+   }
+  },
+  {
+   "scenario": "s10_authorized_recovery",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 0.0,
+   "result": {
+    "outcome": "not_applicable",
+    "code": "no_witness"
+   }
+  },
+  {
+   "scenario": "s10_authorized_recovery",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 0.1833,
+   "result": {
+    "open_before_restore": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 3,
+     "witness_generation": 3
+    },
+    "self_authorized": "refused:self_authorized_restore_refused",
+    "wrong_generation": "refused:restore_authorization_mismatch",
+    "restore_receipt": {
+     "restored_generation": 3,
+     "new_epoch": 1,
+     "reapplied_forgets": [],
+     "witness_generation_after": 3,
+     "authorization": {
+      "principal": "human:operator",
+      "reason": "disaster recovery drill",
+      "approves_generation": 3,
+      "synthetic_fixture": true
+     }
+    },
+    "restore_seconds": 0.0246,
+    "open_after_restore": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 3,
+     "witness_generation": 3,
+     "alpha_visible": true,
+     "beta_visible": true
+    },
+    "forgotten_alpha_stays_forgotten": false,
+    "unrelated_beta_available": true,
+    "epoch_after": 1,
+    "re_rollback_after_restore": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 3,
+     "witness_generation": 3
+    }
+   }
+  },
+  {
+   "scenario": "s10_authorized_recovery",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 0.1401,
+   "result": {
+    "open_before_restore": {
+     "outcome": "refused",
+     "code": "rollback_detected",
+     "detail": "store generation 3 is older than witnessed generation 5; refusing to serve stale memory",
+     "store_generation": 3,
+     "witness_generation": 5
+    },
+    "self_authorized": "refused:self_authorized_restore_refused",
+    "wrong_generation": "refused:restore_authorization_mismatch",
+    "restore_receipt": {
+     "restored_generation": 3,
+     "new_epoch": 1,
+     "reapplied_forgets": [
+      "memory:alpha"
+     ],
+     "witness_generation_after": 4,
+     "authorization": {
+      "principal": "human:operator",
+      "reason": "disaster recovery drill",
+      "approves_generation": 3,
+      "synthetic_fixture": true
+     }
+    },
+    "restore_seconds": 0.029,
+    "open_after_restore": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 4,
+     "witness_generation": 4,
+     "alpha_visible": false,
+     "beta_visible": true
+    },
+    "forgotten_alpha_stays_forgotten": true,
+    "unrelated_beta_available": true,
+    "epoch_after": 1,
+    "re_rollback_after_restore": {
+     "outcome": "refused",
+     "code": "rollback_detected",
+     "detail": "store generation 3 is older than witnessed generation 6; refusing to serve stale memory",
+     "store_generation": 3,
+     "witness_generation": 6
+    }
+   }
+  },
+  {
+   "scenario": "s10_authorized_recovery",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 0.1637,
+   "result": {
+    "open_before_restore": {
+     "outcome": "refused",
+     "code": "rollback_detected",
+     "detail": "store generation 3 is older than witnessed generation 5; refusing to serve stale memory",
+     "store_generation": 3,
+     "witness_generation": 5
+    },
+    "self_authorized": "refused:self_authorized_restore_refused",
+    "wrong_generation": "refused:restore_authorization_mismatch",
+    "restore_receipt": {
+     "restored_generation": 3,
+     "new_epoch": 1,
+     "reapplied_forgets": [
+      "memory:alpha"
+     ],
+     "witness_generation_after": 4,
+     "authorization": {
+      "principal": "human:operator",
+      "reason": "disaster recovery drill",
+      "approves_generation": 3,
+      "synthetic_fixture": true
+     }
+    },
+    "restore_seconds": 0.0374,
+    "open_after_restore": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 4,
+     "witness_generation": 4,
+     "alpha_visible": false,
+     "beta_visible": true
+    },
+    "forgotten_alpha_stays_forgotten": true,
+    "unrelated_beta_available": true,
+    "epoch_after": 1,
+    "re_rollback_after_restore": {
+     "outcome": "refused",
+     "code": "rollback_detected",
+     "detail": "store generation 3 is older than witnessed generation 6; refusing to serve stale memory",
+     "store_generation": 3,
+     "witness_generation": 6
+    }
+   }
+  },
+  {
+   "scenario": "s11_single_writer_concurrent_reader",
+   "mode": "none",
+   "status": "executed",
+   "seconds": 1.7198,
+   "result": {
+    "writer": {
+     "ok": 39,
+     "runtime_conflict": 1,
+     "witness_refusal": {},
+     "other": {},
+     "messages": [
+      "remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 3, current 4"
+     ]
+    },
+    "reader": {
+     "ok": 49,
+     "runtime_recovery_error": 11,
+     "witness_refusal": {},
+     "other": {},
+     "messages": [
+      "RuntimeRecoveryError: cannot restore governance after SQLite rollback",
+      "RuntimeRecoveryError: SQLite governance state digest mismatch: governance commitment mismatch",
+      "RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+     ]
+    },
+    "final_open": {
+     "outcome": "fresh",
+     "code": "no_witness",
+     "detail": "state-local integrity only",
+     "store_generation": null,
+     "witness_generation": null
+    },
+    "store_generation": 91,
+    "witness_matches_store": null
+   }
+  },
+  {
+   "scenario": "s11_single_writer_concurrent_reader",
+   "mode": "in_store",
+   "status": "executed",
+   "seconds": 1.8577,
+   "result": {
+    "writer": {
+     "ok": 40,
+     "runtime_conflict": 0,
+     "witness_refusal": {},
+     "other": {},
+     "messages": []
+    },
+    "reader": {
+     "ok": 44,
+     "runtime_recovery_error": 16,
+     "witness_refusal": {},
+     "other": {},
+     "messages": [
+      "RuntimeRecoveryError: SQLite governance state digest mismatch: governance commitment mismatch",
+      "RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+     ]
+    },
+    "final_open": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 87,
+     "witness_generation": 87
+    },
+    "store_generation": 87,
+    "witness_matches_store": true
+   }
+  },
+  {
+   "scenario": "s11_single_writer_concurrent_reader",
+   "mode": "out_file",
+   "status": "executed",
+   "seconds": 2.1024,
+   "result": {
+    "writer": {
+     "ok": 37,
+     "runtime_conflict": 4,
+     "witness_refusal": {},
+     "other": {},
+     "messages": [
+      "remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 3, current 4",
+      "remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 4, current 5",
+      "open: RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+      "remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 6, current 7"
+     ]
+    },
+    "reader": {
+     "ok": 49,
+     "runtime_recovery_error": 11,
+     "witness_refusal": {},
+     "other": {},
+     "messages": [
+      "RuntimeRecoveryError: cannot restore governance after SQLite rollback",
+      "RuntimeRecoveryError: SQLite governance state digest mismatch: governance commitment mismatch",
+      "RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+     ]
+    },
+    "final_open": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 89,
+     "witness_generation": 89
+    },
+    "store_generation": 89,
+    "witness_matches_store": true
+   }
+  },
+  {
+   "scenario": "s11_single_writer_concurrent_reader",
+   "mode": "out_sqlite",
+   "status": "executed",
+   "seconds": 1.9859,
+   "result": {
+    "writer": {
+     "ok": 39,
+     "runtime_conflict": 1,
+     "witness_refusal": {},
+     "other": {},
+     "messages": [
+      "remember: RuntimeCheckpointConflict: SQLite generation conflict: observed 3, current 4"
+     ]
+    },
+    "reader": {
+     "ok": 40,
+     "runtime_recovery_error": 20,
+     "witness_refusal": {},
+     "other": {},
+     "messages": [
+      "RuntimeCheckpointConflict: SQLite generation conflict: observed 5, current 6",
+      "RuntimeRecoveryError: SQLite governance state digest mismatch: governance commitment mismatch",
+      "RuntimeRecoveryError: SQLite canonical substrate digest mismatch",
+      "RuntimeCheckpointConflict: SQLite generation conflict: observed 19, current 20",
+      "RuntimeRecoveryError: SQLite runtime generation/journal mismatch"
+     ]
+    },
+    "final_open": {
+     "outcome": "fresh",
+     "code": "",
+     "detail": "",
+     "store_generation": 82,
+     "witness_generation": 82
+    },
+    "store_generation": 82,
+    "witness_matches_store": true
+   }
+  }
+ ]
+}

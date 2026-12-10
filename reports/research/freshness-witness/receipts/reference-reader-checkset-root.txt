@@ -1,0 +1,12 @@
+(checks: 'list[dict[str, Any]]', shape: 'str', weaken: 'frozenset[str]' = frozenset()) -> 'str'
+def check_set_root(
+    checks: list[dict[str, Any]], shape: str, weaken: frozenset[str] = NO_WEAKENING
+) -> str:
+    """The root over the check set: each check's jcs-sha256 bytes, under the named shape."""
+    root = ROOTS.get(shape)
+    if root is None:
+        raise UnregisteredShape(f"tree shape {shape!r} is not in the closed set {TREE_SHAPES}")
+    return root([jcs_sha256(check, weaken) for check in checks])
+
+declared check-set: {'digest-encoding': 'jcs-sha256', 'leaf-count': 736, 'sha256': '2a40b30321ea170eddd1f2f222f0a74853c95809097632dcb08c48bc195dbc41', 'tree-shape': 'flat'}
+signature mismatch: check_set_root() missing 1 required positional argument: 'shape'

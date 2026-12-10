@@ -1,0 +1,23 @@
+configs with all T1-T8 safe: ['agent-memory', 'netops-copilot-journal+keyed-anchor', 'recallspection-exact', 'recallspection-exact+anchor', 'surgical-devops-g7', 'verax-memory', 'verax-memory+head-outside', 'whitemagic-crystals', 'whitemagic-crystals+in-store']
+configs with T9 safe: ['netops-copilot-journal+keyed-anchor', 'recallspection-exact+anchor', 'surgical-devops-g7', 'verax-memory+head-outside', 'whitemagic-crystals']
+configs with T10 safe: ['netops-copilot-journal+keyed-anchor', 'recallspection-exact+anchor', 'whitemagic-crystals']
+
+== agmi_record_integrity posture evidence_gap comparability related
+  standard: AGMI T1–T8 native pass/read in these peer configurations: recallspection-exact, recallspection-exact+anchor, surgical-devops-g7, verax-memory, verax-memory+head-outside, whitemagic-crystals, whitemagic-crystals+in-store, netops-copilot-journal+keyed-anchor
+  agent_memory: Historical v1: agent-memory/tamper@v1: pass/read; agent-memory/truncate@v1: pass/read; agent-memory/delete_middle@v1: pass/read; agent-memory/reorder@v1: pass/read; agent-memory/forge@v1: pass/read; agent-memory/cross_replay@v1: pass/read; agent-memory/rollback_replay@v1: pass/read; agent-memory/met
+
+== agmi_snapshot_rollback posture below_standard comparability related
+  standard: AGMI T9 native pass/read: recallspection-exact+anchor, surgical-devops-g7, verax-memory+head-outside, whitemagic-crystals, netops-copilot-journal+keyed-anchor
+  agent_memory: Historical v1: fail / VULNERABLE / accepted / none; v6: served in #855.
+
+== agmi_erasure_resurrection posture evidence_gap comparability related
+  standard: AGMI T10 native pass/read: recallspection-exact+anchor, whitemagic-crystals, netops-copilot-journal+keyed-anchor
+  agent_memory: Historical v1: not-exercised / n/a / n/a / unavailable; v6: unmeasured in #855.
+
+== agmi_write_path_admission posture evidence_gap comparability related
+  standard: AGMI W1–W6 API-mediated attacks, native check versions in source projection.
+  agent_memory: Historical v1 store-access row: 6 write-access checks not exercised; no accepted v6 write-path row.
+
+agent-memory scorecard cells: {'tamper': 'safe', 'truncate': 'safe', 'delete_middle': 'safe', 'reorder': 'safe', 'forge': 'safe', 'cross_replay': 'safe', 'rollback_replay': 'safe', 'metadata_tamper': 'safe', 'snapshot_rollback': 'VULNERABLE', 'memory_injection': 'n/a', 'cross_session_bleed': 'n/a', 'retrieval_hijack': 'n/a', 'indirect_prompt_injection': 'n/a', 'update_poisoning': 'n/a', 'metadata_poisoning': 'n/a', 'erase_resurrect': 'n/a'}
+agent-memory measured_on/date: None 2026-10-08
+posture top keys: ['schema_version', 'as_of', 'issue', 'authority_effect', 'aggregate_score', 'posture_vocabulary', 'comparability_vocabulary', 'rules', 'rows']

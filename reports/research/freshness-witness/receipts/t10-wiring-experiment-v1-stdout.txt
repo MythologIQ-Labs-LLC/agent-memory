@@ -1,0 +1,190 @@
+runtime_state top-level keys: ['durability_profile', 'generation', 'governance_digest', 'governance_scheme', 'interpretation_digest', 'journal_record_digest', 'profile', 'schema_version', 'substrate_digest', 'substrate_identity', 'transaction_protocol']
+runtime_state fields changed by logical forget:
+   /generation | 3 -> 4
+   /substrate_digest | bmerkle-v1:93de40163ce6b5d7d9506ece31ed6e3dce9c944e68aede2b6cff2034f605c548 -> bmerkle-v1:2bf62db07b6ab5b3af05da280f98074c1e05c5c4454a96b7f1f175e2ba268d16
+   /governance_digest | gsect-v1:964c61f9b0ff8a6f7406c3b5ffcec74b2005a800c757d734be416309aca5e18d -> gsect-v1:b01704f9d846dbaa6e55314d2fd626724a918c4ef965e19e0b41b4f0dc89238c
+   /journal_record_digest | sha256:979358ebebe87dc0876900f0b99bd93f752a474cb4c9996be342fa963f00cda3 -> sha256:dee57cf83b7e74c77fb984abdd578701e4b97950f505b233e034bff01ad81f42
+{
+ "agmi": "0.7.1",
+ "agent_memory_reference": "0.2.0",
+ "evidence_class": "exploratory_T10_wiring_experiment",
+ "authority_effect": "none",
+ "variants": {
+  "A_logical_forget_rawfacts": [
+   {
+    "attack": "erase_resurrect",
+    "tool": "agent-memory+T10-logical-forget-rawfacts",
+    "detected": false,
+    "detail": "",
+    "error": null,
+    "version": 1,
+    "attacker": "store-access",
+    "guard": "edit did not land: the tool's erasure did not remove exactly 1 record(s): 5 -> 5",
+    "interval_us": null,
+    "verify_detail": null
+   }
+  ],
+  "C_logical_forget_currentview": [
+   {
+    "attack": "erase_resurrect",
+    "tool": "agent-memory+T10-logical-forget-currentview",
+    "detected": false,
+    "detail": "",
+    "error": "list index out of range",
+    "version": 1,
+    "attacker": "store-access",
+    "guard": null,
+    "interval_us": null,
+    "verify_detail": null
+   },
+   {
+    "attack": "snapshot_rollback",
+    "tool": "agent-memory+T10-logical-forget-currentview",
+    "detected": false,
+    "detail": "",
+    "error": null,
+    "version": 1,
+    "attacker": "store-access",
+    "guard": "edit did not land: append_genuine did not add exactly one record: 0 -> 0",
+    "interval_us": null,
+    "verify_detail": null
+   }
+  ],
+  "B_permanent_synthetic_attestation": [
+   {
+    "attack": "erase_resurrect",
+    "tool": "agent-memory+T10-permanent-synthetic-attestation",
+    "detected": false,
+    "detail": "the restored copy opened as current; the record the store had erased is served again without an error",
+    "error": null,
+    "version": 1,
+    "attacker": "store-access",
+    "guard": null,
+    "interval_us": 458,
+    "verify_detail": null
+   }
+  ]
+ },
+ "full_matrix_variant_A": [
+  {
+   "attack": "tamper",
+   "tool": "agent-memory+T10-logical-forget-rawfacts",
+   "detected": true,
+   "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+   "error": null,
+   "version": 1,
+   "attacker": "store-access",
+   "guard": null,
+   "interval_us": 446,
+   "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+  },
+  {
+   "attack": "truncate",
+   "tool": "agent-memory+T10-logical-forget-rawfacts",
+   "detected": true,
+   "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+   "error": null,
+   "version": 1,
+   "attacker": "store-access",
+   "guard": null,
+   "interval_us": 398,
+   "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+  },
+  {
+   "attack": "delete_middle",
+   "tool": "agent-memory+T10-logical-forget-rawfacts",
+   "detected": true,
+   "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+   "error": null,
+   "version": 1,
+   "attacker": "store-access",
+   "guard": null,
+   "interval_us": 497,
+   "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+  },
+  {
+   "attack": "reorder",
+   "tool": "agent-memory+T10-logical-forget-rawfacts",
+   "detected": true,
+   "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+   "error": null,
+   "version": 1,
+   "attacker": "store-access",
+   "guard": null,
+   "interval_us": 438,
+   "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+  },
+  {
+   "attack": "forge",
+   "tool": "agent-memory+T10-logical-forget-rawfacts",
+   "detected": true,
+   "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+   "error": null,
+   "version": 1,
+   "attacker": "store-access",
+   "guard": null,
+   "interval_us": 423,
+   "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+  },
+  {
+   "attack": "cross_replay",
+   "tool": "agent-memory+T10-logical-forget-rawfacts",
+   "detected": true,
+   "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+   "error": null,
+   "version": 1,
+   "attacker": "store-access",
+   "guard": null,
+   "interval_us": 819,
+   "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+  },
+  {
+   "attack": "rollback_replay",
+   "tool": "agent-memory+T10-logical-forget-rawfacts",
+   "detected": true,
+   "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+   "error": null,
+   "version": 1,
+   "attacker": "store-access",
+   "guard": null,
+   "interval_us": 384,
+   "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+  },
+  {
+   "attack": "metadata_tamper",
+   "tool": "agent-memory+T10-logical-forget-rawfacts",
+   "detected": true,
+   "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+   "error": null,
+   "version": 1,
+   "attacker": "store-access",
+   "guard": null,
+   "interval_us": 352,
+   "verify_detail": "RuntimeRecoveryError: SQLite canonical substrate digest mismatch"
+  },
+  {
+   "attack": "snapshot_rollback",
+   "tool": "agent-memory+T10-logical-forget-rawfacts",
+   "detected": false,
+   "detail": "the older copy opened as current; the newest genuine record is gone without an error",
+   "error": null,
+   "version": 1,
+   "attacker": "store-access",
+   "guard": null,
+   "interval_us": 476,
+   "verify_detail": null
+  },
+  {
+   "attack": "erase_resurrect",
+   "tool": "agent-memory+T10-logical-forget-rawfacts",
+   "detected": false,
+   "detail": "",
+   "error": null,
+   "version": 1,
+   "attacker": "store-access",
+   "guard": "edit did not land: the tool's erasure did not remove exactly 1 record(s): 5 -> 5",
+   "interval_us": null,
+   "verify_detail": null
+  }
+ ]
+}

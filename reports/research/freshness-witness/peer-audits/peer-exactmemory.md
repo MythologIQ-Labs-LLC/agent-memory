@@ -1,0 +1,12 @@
+# ExactMemory / Recallspection core 3.2.0 @ c62ef7a — subagent audit (read-only), spot-checked 2026-12-09
+C=exactmemory_recallspection/core.py, A=agmi adapter recallspection.py, R=README.md, P=pyproject.toml
+0. LICENSE file = Apache License 2.0 text (LICENSE:1-3, appendix placeholders unfilled). README badge + "## License / AGPL-3.0" (R:10,163-165); pyproject license text AGPL-3.0 (P:10/41). Self-contradictory metadata. [V, spot-checked]
+1. memory.db = HMAC-SHA256(container key) || zlib(canonical JSON) (C:315-318,326); per-record HMAC tag (C:136-143); transparency.log JSONL {timestamp,counter,max_version,container_hash,prev_hash}, unkeyed sha3 chain (C:42-49). anchor.json is NOT a core artifact: adapter's _FileAnchor writes {max_version,chain_hash,container_hash} (A:125-128).
+2. Core: abstract RemoteAnchor anchor()/get_latest()/verify() (C:29-32), default None (C:115). examples/remote_anchor_s3.py absent at revision (README cites it). load compares ONLY tip.max_version < remote.max_version (C:348-351) [spot-checked]; digests never compared. delete() bumps counter/max_version (C:291,297) so erasure raises the anchor; T10 anchored caught as "log 5 < remote 6" [I]. Same-version substitution undetected [I].
+3. save(): container mkstemp+fsync+os.replace (C:320-331) -> log append (temp+fsync then open 'a', flock, write, fsync; C:52-67) -> remote_anchor.anchor() (C:338-339) [spot-checked]. No dir fsync. Crash after container: container ahead of log passes (check only container<tip C:379). Crash after log before anchor: tip>anchor passes (C:350). Partial log line -> JSONDecodeError. No repair path.
+4. Missing/None anchor -> check skipped (C:350); adapter returns None for missing/unparseable (A:131-136). Stale anchor passes. No store identity in anchor/log; foreign anchor with higher value -> false RollbackError (DoS) [I]. Record tags bind key id not store (A:77-78).
+5. Concurrency: save flocks the temp file (C:324-330) (meaningless); log append flock after prev_hash read (C:44-46) -> fork race [I]; no CAS; adapter FileAnchor read-then-write.
+6. Keys: caller dict in memory (C:113,119); no rotation API; stale v1 tests reference rotate_key (test:141-150); make_store hardcodes demo keys (C:397).
+7. delete(): tagged tombstone {key,deleted,version,key_id,timestamp,nonce}, pops record, bumps versions (C:289-298); key remains plaintext in tombstone. revoke() leaves value (C:216-222).
+8. Authorized restore: none; strict_rollback stored unused (C:116,130).
+9. stdlib only (P dependencies=[]); offline.

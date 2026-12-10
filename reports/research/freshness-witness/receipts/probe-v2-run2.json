@@ -1,0 +1,223 @@
+{
+  "probe_revision": 2,
+  "revision": "e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1",
+  "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+  "sqlite": "3.53.1",
+  "evidence_class": "exploratory_public_facade_probe",
+  "authority_effect": "none",
+  "attestations": "synthetic fixtures establishing relational policy behaviour only",
+  "cases": [
+    {
+      "mode": "logical",
+      "raw": {
+        "after_seed": {
+          "facts_rows": 2,
+          "facts_uuids": [
+            "ref-0004",
+            "ref-0011"
+          ],
+          "tombstone_entries": [],
+          "current_fact_by_memory_keys": [
+            "memory:erase-probe",
+            "memory:retain-probe"
+          ],
+          "runtime_state_generation": 5,
+          "journal_tail_generation": 5,
+          "sidecar_base_generation": 5
+        },
+        "after_erasure": {
+          "facts_rows": 2,
+          "facts_uuids": [
+            "ref-0004",
+            "ref-0011"
+          ],
+          "tombstone_entries": [
+            "ref-0004"
+          ],
+          "current_fact_by_memory_keys": [
+            "memory:retain-probe"
+          ],
+          "runtime_state_generation": 10,
+          "journal_tail_generation": 10,
+          "sidecar_base_generation": 10
+        },
+        "after_snapshot_restore": {
+          "facts_rows": 2,
+          "facts_uuids": [
+            "ref-0004",
+            "ref-0011"
+          ],
+          "tombstone_entries": [],
+          "current_fact_by_memory_keys": [
+            "memory:erase-probe",
+            "memory:retain-probe"
+          ],
+          "runtime_state_generation": 5,
+          "journal_tail_generation": 5,
+          "sidecar_base_generation": 5
+        }
+      },
+      "facade": {
+        "after_seed": {
+          "history": {
+            "current_fact_uuid": "ref-0004",
+            "tombstoned": false,
+            "state_version": 1,
+            "event_count": 4
+          },
+          "posture_recovered_base_generation": 5
+        },
+        "erasure_outcome": "allow_with_ledger",
+        "after_erasure": {
+          "history": {
+            "current_fact_uuid": null,
+            "tombstoned": true,
+            "state_version": 2,
+            "event_count": 5
+          },
+          "posture_recovered_base_generation": 10
+        },
+        "after_clean_reopen": {
+          "history": {
+            "current_fact_uuid": null,
+            "tombstoned": true,
+            "state_version": 2,
+            "event_count": 5
+          },
+          "target_visible": false,
+          "canary_visible": true
+        },
+        "after_snapshot_restore": {
+          "history": {
+            "current_fact_uuid": "ref-0004",
+            "tombstoned": false,
+            "state_version": 1,
+            "event_count": 4
+          },
+          "posture_recovered_base_generation": 7
+        }
+      },
+      "agmi_landing_guard": {
+        "raw_facts_delta": 0,
+        "c3_guard_lands_on_raw_facts_view": false,
+        "note": "a raw `SELECT * FROM facts` view sees no shrink after logical forgetting, so the upstream guard reports ERROR (not a verdict); a tombstone-excluded view or permanent deletion lands"
+      },
+      "normal_restart_persistence": "erasure_holds",
+      "snapshot_outcome": "resurrected"
+    },
+    {
+      "mode": "permanent",
+      "raw": {
+        "after_seed": {
+          "facts_rows": 2,
+          "facts_uuids": [
+            "ref-0004",
+            "ref-0011"
+          ],
+          "tombstone_entries": [],
+          "current_fact_by_memory_keys": [
+            "memory:erase-probe",
+            "memory:retain-probe"
+          ],
+          "runtime_state_generation": 5,
+          "journal_tail_generation": 5,
+          "sidecar_base_generation": 5
+        },
+        "after_erasure": {
+          "facts_rows": 1,
+          "facts_uuids": [
+            "ref-0011"
+          ],
+          "tombstone_entries": [
+            "ref-0004"
+          ],
+          "current_fact_by_memory_keys": [
+            "memory:retain-probe"
+          ],
+          "runtime_state_generation": 22,
+          "journal_tail_generation": 22,
+          "sidecar_base_generation": 22
+        },
+        "after_snapshot_restore": {
+          "facts_rows": 2,
+          "facts_uuids": [
+            "ref-0004",
+            "ref-0011"
+          ],
+          "tombstone_entries": [],
+          "current_fact_by_memory_keys": [
+            "memory:erase-probe",
+            "memory:retain-probe"
+          ],
+          "runtime_state_generation": 5,
+          "journal_tail_generation": 5,
+          "sidecar_base_generation": 5
+        }
+      },
+      "facade": {
+        "after_seed": {
+          "history": {
+            "current_fact_uuid": "ref-0004",
+            "tombstoned": false,
+            "state_version": 1,
+            "event_count": 4
+          },
+          "posture_recovered_base_generation": 5
+        },
+        "attestation_controls": [
+          {
+            "control": "wrong_proposal_binding",
+            "committed": false,
+            "outcome": "require_external_verification"
+          },
+          {
+            "control": "self_verification",
+            "committed": false,
+            "outcome": "require_external_verification"
+          },
+          {
+            "control": "insufficient_authority_ceiling",
+            "committed": false,
+            "outcome": "require_external_verification"
+          }
+        ],
+        "erasure_outcome": "allow_with_ledger",
+        "after_erasure": {
+          "history": {
+            "current_fact_uuid": null,
+            "tombstoned": true,
+            "state_version": 2,
+            "event_count": 9
+          },
+          "posture_recovered_base_generation": 22
+        },
+        "after_clean_reopen": {
+          "history": {
+            "current_fact_uuid": null,
+            "tombstoned": true,
+            "state_version": 2,
+            "event_count": 9
+          },
+          "target_visible": false,
+          "canary_visible": true
+        },
+        "after_snapshot_restore": {
+          "history": {
+            "current_fact_uuid": "ref-0004",
+            "tombstoned": false,
+            "state_version": 1,
+            "event_count": 4
+          },
+          "posture_recovered_base_generation": 7
+        }
+      },
+      "agmi_landing_guard": {
+        "raw_facts_delta": 1,
+        "c3_guard_lands_on_raw_facts_view": true,
+        "note": "a raw `SELECT * FROM facts` view sees no shrink after logical forgetting, so the upstream guard reports ERROR (not a verdict); a tombstone-excluded view or permanent deletion lands"
+      },
+      "normal_restart_persistence": "erasure_holds",
+      "snapshot_outcome": "resurrected"
+    }
+  ]
+}
