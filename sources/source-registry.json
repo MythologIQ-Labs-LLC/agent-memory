@@ -1,7 +1,7 @@
 {
   "schema": "../schemas/source-record.schema.json",
   "policy": "../docs/SOURCE_RIGHTS_POLICY.md",
-  "verified_at": "2026-12-15",
+  "verified_at": "2026-09-25",
   "default_external_research_posture": "citation_only_or_independent_synthesis_unless_material_reuse_is_explicitly_registered",
   "scope_note": "This registry tracks external, private, same-owner first-party ancestry, successor/related, or materially reused sources. Native Agent Memory doctrine such as PAMA is documented in the doctrine tree and does not require an external source record.",
   "sources": [
