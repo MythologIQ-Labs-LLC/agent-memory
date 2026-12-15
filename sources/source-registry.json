@@ -1,7 +1,7 @@
 {
   "schema": "../schemas/source-record.schema.json",
   "policy": "../docs/SOURCE_RIGHTS_POLICY.md",
-  "verified_at": "2026-09-25",
+  "verified_at": "2026-12-15",
   "default_external_research_posture": "citation_only_or_independent_synthesis_unless_material_reuse_is_explicitly_registered",
   "scope_note": "This registry tracks external, private, same-owner first-party ancestry, successor/related, or materially reused sources. Native Agent Memory doctrine such as PAMA is documented in the doctrine tree and does not require an external source record.",
   "sources": [
@@ -403,6 +403,27 @@
       "provenance_note": "Frozen upstream revision 7ab0c73c6d8f4f611ad252c1e6ba8083f8df0e44; Jev / TypeSafe / Laya / model weights / datasets carry separate terms and are out of scope. Tranches T-controller, T-controller-2 and T-consumer-package of reference/fixtures/harvest-closeout-final-v2.json name this source.",
       "limitations": "Direct or substantial adaptation must preserve the MIT copyright and permission notice per the adapted-code notice convention (docs/SOURCE_RIGHTS_POLICY.md); a record with reuse_mode licensed_reuse replaces this one when code lands.",
       "verified_at": "2026-10-07"
+    },
+    {
+      "source_id": "agmi-0.7.1",
+      "title": "AGMI Agent Memory Integrity per-check report and scorecard (0.7.1)",
+      "source_type": "external_benchmark_evidence",
+      "public_url": "https://github.com/tech4biz-yasha/agent-memory-integrity/blob/0c419758ca7f740d5b9fada1a2516c60dc464b9f/results/report-v01.json",
+      "repository": "tech4biz-yasha/agent-memory-integrity",
+      "access": "public",
+      "copyright_owner_or_originator": "Yasha Khandelwal / AGMI",
+      "license_spdx": "MIT",
+      "license_url": "https://github.com/tech4biz-yasha/agent-memory-integrity/blob/0c419758ca7f740d5b9fada1a2516c60dc464b9f/LICENSE",
+      "rights_status": "verified_open_license",
+      "reuse_mode": "licensed_reuse",
+      "reuse_basis": "MIT license checked against the exact pinned upstream Git blob; per-check report fields and scorecard metadata projected without verdict remapping. Copyright and full license notice embedded in source.license_notice in the projection.",
+      "material_reused": "reports/benchmarks/agmi-external-checks-0.7.1.json (native check identity, state, status, verdict, detection, cause, selected configuration metadata, upstream license); derived reference sets in reports/benchmarks/cross-system-posture.json.",
+      "attribution_required": true,
+      "notice_required": true,
+      "modification_notice_required": false,
+      "provenance_note": "Pinned upstream commit 0c419758ca7f740d5b9fada1a2516c60dc464b9f; report blob 4fb35625feab185ec51b29de111012d0cce69cc1; scorecard blob 279b5da302fbc7c7befc90fe4eb478d9abd6ac49. Projection is a subset, not a modified upstream report. Reference-reader verification: https://github.com/MythologIQ-Labs-LLC/agent-memory/blob/f6c9f08f77fe2ced3334e4f620b5478ad1a899c2/reports/research/freshness-witness/receipts/reference-reader-verification.txt",
+      "limitations": "Issue comments are citation-only; new v6 rows are contributor-reported pending publication, not silently substituted into the pinned report. No upstream executable code or third-party benchmark data other than the named report/scorecard fields reused in this integration.",
+      "verified_at": "2026-12-15"
     }
   ]
 }
