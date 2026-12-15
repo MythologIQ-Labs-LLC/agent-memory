@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -66,6 +67,23 @@ def _tables(root: Path, *, exclude: tuple[str, ...] = (), frozen: bool = False) 
             name: sorted(map(tuple, connection.execute(f"SELECT * FROM {name}").fetchall()), key=repr)
             for name in names if name not in exclude
         }
+
+
+_SQLITE_BUILD = re.compile(r'"sqlite_version":\s*"[^"]*"')
+
+
+def _without_sqlite_build(tables: dict[str, list]) -> dict[str, list]:
+    """Mask the linked SQLite library version in every stored string.
+
+    The substrate records ``sqlite3.sqlite_version`` as operational provenance. It names the
+    environment that ran the operations, not the operations, so a fixture frozen under one
+    SQLite build is compared with a replay under another with only that value masked.
+    """
+
+    def mask(value):
+        return _SQLITE_BUILD.sub('"sqlite_version":"<linked-sqlite>"', value) if isinstance(value, str) else value
+
+    return {name: sorted((tuple(mask(v) for v in row) for row in rows), key=repr) for name, rows in tables.items()}
 
 
 def _state_generation(root: Path) -> int | None:
@@ -576,7 +594,8 @@ class LegacyStores(unittest.TestCase):
         memory.remember("memory:deploy", "The deploy window is Thursday.")
         memory.remember("memory:lunch", "Lunch is at noon.")
         memory.close()
-        self.assertEqual(_tables(root, exclude=(BINDING_TABLE,)), _tables(FIXTURES / "coherent", frozen=True))
+        self.assertEqual(_without_sqlite_build(_tables(root, exclude=(BINDING_TABLE,))),
+                         _without_sqlite_build(_tables(FIXTURES / "coherent", frozen=True)))
         self.assertFalse((root / "configuration-binding.json").exists())
         legacy = json.loads((FIXTURES / "coherent" / "configuration-binding.json").read_text())
         generation, row = _row(root)

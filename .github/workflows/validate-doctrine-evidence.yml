@@ -19,6 +19,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # the v7 provenance tests resolve pinned published and frozen commits
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v7
