@@ -1,0 +1,517 @@
+{
+  "evidence_type": "evaluation_only_synthetic_fixture_not_runtime_qualification",
+  "issue": 833,
+  "limitations": [
+    "The scored rows are strict comparisons of a bounded fixture oracle to current public one-axis as-of recall, not changed production retrieval behavior or a new accepted benchmark.",
+    "Timestamp offset equivalence is tested for declared observation and validity windows, not equal transaction clocks.",
+    "Missing observed_at is not replaced with a guessed recording time; captured commit membership is used. Missing validity endpoints are explicitly unknown and unscored.",
+    "Ordinary late error correction is tested against a fixture-author-declared true reference cohort, not an authorization rule or access decision.",
+    "The synthetic profile uses already built input references/windows, measures extra Python allocations retained by eight explicit captures (and transient traced peak), not full process memory or persisted bytes. No production history index, read-path storage or performance claims.",
+    "No policy/scope/deletion/security qualification or public runtime interface activation is attempted. Independent hosted replay and owner contract/activation gates remain."
+  ],
+  "main": {
+    "counts": {
+      "missing_refs": 0,
+      "new_rows": 9,
+      "scored": 5,
+      "strict_matches": 3,
+      "unexpected_refs": 2,
+      "unscored": 4
+    },
+    "environment": "3.12.16 / SQLite 3.55.0",
+    "fixtures": [
+      {
+        "checkpoint_identities": [
+          {
+            "generation": 2,
+            "governance_digest": "gsect-v1:e29914a9e67776e4aec4878a2dcae332d1929c1c9b808feb72ac613992dd7209",
+            "substrate_digest": "bmerkle-v1:04f3c982355e92fcecaf60fff059e495bd3c4a8a680f34f973afa1cb4e31dd47"
+          },
+          {
+            "generation": 3,
+            "governance_digest": "gsect-v1:74413dcd09ce0f2f75858c8660de12845cec3ce7659c83c0d464b04c66c55f58",
+            "substrate_digest": "bmerkle-v1:5350df2ce4389ed50c35983cf78af7f75f3fe1b1bb42efc6d3e845bbd0042510"
+          }
+        ],
+        "fixture": "late_ordinary_error_correction",
+        "rows": [
+          {
+            "case": "prior_incorrect_observation_not_historical_truth",
+            "known_generation": 2,
+            "missing_count": 0,
+            "oracle_matches": [],
+            "oracle_status": "no_fixture_match",
+            "public_as_of_labels": [
+              "corrected"
+            ],
+            "scored": true,
+            "strict_equal": false,
+            "unexpected_count": 1,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "later_correction_applicable_retrospectively",
+            "known_generation": 3,
+            "missing_count": 0,
+            "oracle_matches": [
+              "corrected"
+            ],
+            "oracle_status": "matches",
+            "public_as_of_labels": [
+              "corrected"
+            ],
+            "scored": true,
+            "strict_equal": true,
+            "unexpected_count": 0,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          }
+        ]
+      },
+      {
+        "checkpoint_identities": [
+          {
+            "generation": 5,
+            "governance_digest": "gsect-v1:211ebd57b5f63c3abae4fd99a76101ddf6cf06986cc41a4114f1f93b971631f1",
+            "substrate_digest": "bmerkle-v1:3e08e2080aba3011e8b77bc99c9ee9a8f4bcf0c531c79a927b1c664d4fb6fe75"
+          }
+        ],
+        "fixture": "missing_observation_and_interval_uncertainty",
+        "rows": [
+          {
+            "case": "complete_bounds_missing_observation",
+            "known_generation": 5,
+            "missing_count": 0,
+            "oracle_matches": [
+              "without_observation"
+            ],
+            "oracle_status": "matches",
+            "public_as_of_labels": [
+              "without_observation"
+            ],
+            "scored": true,
+            "strict_equal": true,
+            "unexpected_count": 0,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "unknown_end",
+            "known_generation": 5,
+            "missing_count": null,
+            "oracle_matches": [],
+            "oracle_status": "unknown",
+            "public_as_of_labels": [
+              "unknown_end"
+            ],
+            "scored": false,
+            "strict_equal": null,
+            "unexpected_count": null,
+            "unknown_validity_labels": [
+              "unknown_end"
+            ],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "unknown_start",
+            "known_generation": 5,
+            "missing_count": null,
+            "oracle_matches": [],
+            "oracle_status": "unknown",
+            "public_as_of_labels": [
+              "unknown_start"
+            ],
+            "scored": false,
+            "strict_equal": null,
+            "unexpected_count": null,
+            "unknown_validity_labels": [
+              "unknown_start"
+            ],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "unknown_both",
+            "known_generation": 5,
+            "missing_count": null,
+            "oracle_matches": [],
+            "oracle_status": "unknown",
+            "public_as_of_labels": [
+              "unknown_both"
+            ],
+            "scored": false,
+            "strict_equal": null,
+            "unexpected_count": null,
+            "unknown_validity_labels": [
+              "unknown_both"
+            ],
+            "valid_at": "2026-01-15T00:00:00Z"
+          }
+        ]
+      },
+      {
+        "checkpoint_identities": [
+          {
+            "generation": 1,
+            "governance_digest": "gsect-v1:0c8ebfb0e7a23efebdf07311873ad8fbb47dfa129fffd4f0ac345a3146d24e54",
+            "substrate_digest": "bmerkle-v1:cffb1c41ca48d5b5a61a3a7151fbf4d5dc16326259198f284aa73ddf2e0dd0d4"
+          },
+          {
+            "generation": 2,
+            "governance_digest": "gsect-v1:fe6a51212cbdeee8b7c059b46481f2edd4eff8b1c868d434409652c0ab1c6638",
+            "substrate_digest": "bmerkle-v1:71215d1098cbd3d558d100b0c0c5954752fdf68a13ec39d4dcf9bc0eaa085e33"
+          },
+          {
+            "generation": 3,
+            "governance_digest": "gsect-v1:a129384dfc95e6dfd6f69b485e05b7e0e2788df31c633a98917d68caabf7479f",
+            "substrate_digest": "bmerkle-v1:628c2ea7680bd599e376a0317b70c91612c350ddde1b1389b75f15a0753a84d9"
+          }
+        ],
+        "fixture": "equivalent_offset_commit_order",
+        "rows": [
+          {
+            "case": "unavailable_real_initial_capture",
+            "known_generation": 1,
+            "missing_count": null,
+            "oracle_matches": null,
+            "oracle_status": "unknown",
+            "public_as_of_labels": [
+              "offset",
+              "utc"
+            ],
+            "scored": false,
+            "strict_equal": null,
+            "unexpected_count": null,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "equal_observed_instant_first_commit",
+            "known_generation": 2,
+            "missing_count": 0,
+            "oracle_matches": [
+              "utc"
+            ],
+            "oracle_status": "matches",
+            "public_as_of_labels": [
+              "offset",
+              "utc"
+            ],
+            "scored": true,
+            "strict_equal": false,
+            "unexpected_count": 1,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "equal_observed_instant_second_commit",
+            "known_generation": 3,
+            "missing_count": 0,
+            "oracle_matches": [
+              "utc",
+              "offset"
+            ],
+            "oracle_status": "matches",
+            "public_as_of_labels": [
+              "offset",
+              "utc"
+            ],
+            "scored": true,
+            "strict_equal": true,
+            "unexpected_count": 0,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "replay_command": "PYTHONPATH=reference ../agent-memory-backlog/.venv/bin/python -m unittest discover -s reference/tests -p 'test_bitemporal_checkpoint*.py' -v",
+    "runtime_commit": "02204983b9889bdecde46cd4aead370b2e0712b9",
+    "runtime_tree": "159cfdad96259153940377dbcd84b7d47a6987a6",
+    "test_log_sha256": "a86de6ef74ad587964091c5b24d030085a580f4c26048c8e556119a143f547f8",
+    "tests_passed": 16
+  },
+  "oracle_base_head": "f59af42963d41181dd003d38a997f4052716be9d",
+  "profile": {
+    "aggregate": [
+      {
+        "captured_membership_entries": 288,
+        "captured_window_entries": 288,
+        "captures": 8,
+        "median_capture_total_ns": 159579,
+        "median_earliest_query_median_ns": 5278.0,
+        "median_latest_query_median_ns": 35103.0,
+        "median_peak_python_bytes_delta": 41848,
+        "median_retained_python_bytes_delta": 40928,
+        "references": 64
+      },
+      {
+        "captured_membership_entries": 1152,
+        "captured_window_entries": 1152,
+        "captures": 8,
+        "median_capture_total_ns": 451203,
+        "median_earliest_query_median_ns": 18067.0,
+        "median_latest_query_median_ns": 140375.0,
+        "median_peak_python_bytes_delta": 136624,
+        "median_retained_python_bytes_delta": 133720,
+        "references": 256
+      },
+      {
+        "captured_membership_entries": 4608,
+        "captured_window_entries": 4608,
+        "captures": 8,
+        "median_capture_total_ns": 1846527,
+        "median_earliest_query_median_ns": 68948.0,
+        "median_latest_query_median_ns": 647251.5,
+        "median_peak_python_bytes_delta": 525408,
+        "median_retained_python_bytes_delta": 514600,
+        "references": 1024
+      }
+    ],
+    "command": "PYTHONPATH=reference ../agent-memory-backlog/.venv/bin/python reference/profile_bitemporal_checkpoint_catalog.py --sizes 64 256 1024 --captures 8 --samples 100",
+    "raw_profile_artifacts": [
+      {
+        "file": "profile-1.json",
+        "sha256": "17bc4d1453f00a834c1db0549d364c11e6587cc7e5c6c4b449731fbcaecd84cd"
+      },
+      {
+        "file": "profile-2.json",
+        "sha256": "87f252224a5e522981bb336808ac43c38c0c95deb38fb23aa716300ab61a1bb5"
+      },
+      {
+        "file": "profile-3.json",
+        "sha256": "4d21424fa0aad3e5cbc338629e95335d539716e9567c852efa035898b1bc4956"
+      }
+    ],
+    "repetitions": 3,
+    "scope": "synthetic catalog Python allocations/query timings only; durable storage not measured; not host-exclusive; timings illustrative"
+  },
+  "runtime_authority_effect": "none",
+  "source_sha256": {
+    "reference/profile_bitemporal_checkpoint_catalog.py": "4611e37d5aa285fa02d111f9b01e02f066e2d87939e2c926ae4becb7cbd27e66",
+    "reference/qualify_bitemporal_checkpoint.py": "e5c40b963e31bfb2e79bc90bee70782dd07ec697335a0ea1fd3c25cb0ffefb41",
+    "reference/tests/test_bitemporal_checkpoint_uncertainty.py": "8d282e4be263a588a1a385ba91ebe4dc81e633fee500aeedd79513dfcde751ad"
+  },
+  "v7": {
+    "counts": {
+      "missing_refs": 0,
+      "new_rows": 9,
+      "scored": 5,
+      "strict_matches": 3,
+      "unexpected_refs": 2,
+      "unscored": 4
+    },
+    "environment": "3.12.16 / SQLite 3.55.0",
+    "fixtures": [
+      {
+        "checkpoint_identities": [
+          {
+            "generation": 2,
+            "governance_digest": "gsect-v1:e29914a9e67776e4aec4878a2dcae332d1929c1c9b808feb72ac613992dd7209",
+            "substrate_digest": "bmerkle-v1:a018c3a7352bbd8e04043d7e3ee67f946f3928f707f46798a75d8f04ac6fd71a"
+          },
+          {
+            "generation": 3,
+            "governance_digest": "gsect-v1:74413dcd09ce0f2f75858c8660de12845cec3ce7659c83c0d464b04c66c55f58",
+            "substrate_digest": "bmerkle-v1:30ffdd643a18d87247498e081606302aa4364149c9b6e782e66b4bc9b4ced9cd"
+          }
+        ],
+        "fixture": "late_ordinary_error_correction",
+        "rows": [
+          {
+            "case": "prior_incorrect_observation_not_historical_truth",
+            "known_generation": 2,
+            "missing_count": 0,
+            "oracle_matches": [],
+            "oracle_status": "no_fixture_match",
+            "public_as_of_labels": [
+              "corrected"
+            ],
+            "scored": true,
+            "strict_equal": false,
+            "unexpected_count": 1,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "later_correction_applicable_retrospectively",
+            "known_generation": 3,
+            "missing_count": 0,
+            "oracle_matches": [
+              "corrected"
+            ],
+            "oracle_status": "matches",
+            "public_as_of_labels": [
+              "corrected"
+            ],
+            "scored": true,
+            "strict_equal": true,
+            "unexpected_count": 0,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          }
+        ]
+      },
+      {
+        "checkpoint_identities": [
+          {
+            "generation": 5,
+            "governance_digest": "gsect-v1:211ebd57b5f63c3abae4fd99a76101ddf6cf06986cc41a4114f1f93b971631f1",
+            "substrate_digest": "bmerkle-v1:5063a3c6b1d06be3af93a6ecba08716c0a8c663783ea915603aeae1b0d3499ac"
+          }
+        ],
+        "fixture": "missing_observation_and_interval_uncertainty",
+        "rows": [
+          {
+            "case": "complete_bounds_missing_observation",
+            "known_generation": 5,
+            "missing_count": 0,
+            "oracle_matches": [
+              "without_observation"
+            ],
+            "oracle_status": "matches",
+            "public_as_of_labels": [
+              "without_observation"
+            ],
+            "scored": true,
+            "strict_equal": true,
+            "unexpected_count": 0,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "unknown_end",
+            "known_generation": 5,
+            "missing_count": null,
+            "oracle_matches": [],
+            "oracle_status": "unknown",
+            "public_as_of_labels": [
+              "unknown_end"
+            ],
+            "scored": false,
+            "strict_equal": null,
+            "unexpected_count": null,
+            "unknown_validity_labels": [
+              "unknown_end"
+            ],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "unknown_start",
+            "known_generation": 5,
+            "missing_count": null,
+            "oracle_matches": [],
+            "oracle_status": "unknown",
+            "public_as_of_labels": [
+              "unknown_start"
+            ],
+            "scored": false,
+            "strict_equal": null,
+            "unexpected_count": null,
+            "unknown_validity_labels": [
+              "unknown_start"
+            ],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "unknown_both",
+            "known_generation": 5,
+            "missing_count": null,
+            "oracle_matches": [],
+            "oracle_status": "unknown",
+            "public_as_of_labels": [
+              "unknown_both"
+            ],
+            "scored": false,
+            "strict_equal": null,
+            "unexpected_count": null,
+            "unknown_validity_labels": [
+              "unknown_both"
+            ],
+            "valid_at": "2026-01-15T00:00:00Z"
+          }
+        ]
+      },
+      {
+        "checkpoint_identities": [
+          {
+            "generation": 1,
+            "governance_digest": "gsect-v1:0c8ebfb0e7a23efebdf07311873ad8fbb47dfa129fffd4f0ac345a3146d24e54",
+            "substrate_digest": "bmerkle-v1:cffb1c41ca48d5b5a61a3a7151fbf4d5dc16326259198f284aa73ddf2e0dd0d4"
+          },
+          {
+            "generation": 2,
+            "governance_digest": "gsect-v1:fe6a51212cbdeee8b7c059b46481f2edd4eff8b1c868d434409652c0ab1c6638",
+            "substrate_digest": "bmerkle-v1:abcf05b6dadd4bc2ff8166a4f1cf1c0b02f6770683245fdd83a2c19ed58ccbf2"
+          },
+          {
+            "generation": 3,
+            "governance_digest": "gsect-v1:a129384dfc95e6dfd6f69b485e05b7e0e2788df31c633a98917d68caabf7479f",
+            "substrate_digest": "bmerkle-v1:eba5ba6a5c7e1fa85ba334ed09eb1f69fd832aa64c883f6434f2c42f5f2a86a8"
+          }
+        ],
+        "fixture": "equivalent_offset_commit_order",
+        "rows": [
+          {
+            "case": "unavailable_real_initial_capture",
+            "known_generation": 1,
+            "missing_count": null,
+            "oracle_matches": null,
+            "oracle_status": "unknown",
+            "public_as_of_labels": [
+              "offset",
+              "utc"
+            ],
+            "scored": false,
+            "strict_equal": null,
+            "unexpected_count": null,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "equal_observed_instant_first_commit",
+            "known_generation": 2,
+            "missing_count": 0,
+            "oracle_matches": [
+              "utc"
+            ],
+            "oracle_status": "matches",
+            "public_as_of_labels": [
+              "offset",
+              "utc"
+            ],
+            "scored": true,
+            "strict_equal": false,
+            "unexpected_count": 1,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          },
+          {
+            "case": "equal_observed_instant_second_commit",
+            "known_generation": 3,
+            "missing_count": 0,
+            "oracle_matches": [
+              "utc",
+              "offset"
+            ],
+            "oracle_status": "matches",
+            "public_as_of_labels": [
+              "offset",
+              "utc"
+            ],
+            "scored": true,
+            "strict_equal": true,
+            "unexpected_count": 0,
+            "unknown_validity_labels": [],
+            "valid_at": "2026-01-15T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "replay_command": "PYTHONPATH=../agent-memory/reference:reference ../agent-memory/.venv/bin/python -m unittest discover -s reference/tests -p 'test_bitemporal_checkpoint*.py' -v",
+    "runtime_commit": "a3906c270e517fb2e777efc04163c0821d323d6a",
+    "runtime_tree": "975b09412b096a9eac4a92478e7d3a39700ba5d9",
+    "test_log_sha256": "f58f22b84423cd4c357a934ce528a9c3db5d1b3f4acf9fad4710fedabf2de5f4",
+    "tests_passed": 16
+  }
+}

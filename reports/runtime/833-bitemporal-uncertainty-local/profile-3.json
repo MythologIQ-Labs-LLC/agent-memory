@@ -1,0 +1,68 @@
+{
+  "authority_effect": "none",
+  "persisted_storage_measured": false,
+  "profile_type": "local_synthetic_checkpoint_catalog_only",
+  "python": "3.12.16",
+  "results": [
+    {
+      "capture_total_ns": 159579,
+      "captured_membership_entries": 288,
+      "captured_window_entries": 288,
+      "captures": 8,
+      "earliest_query": {
+        "median_ns": 5278.0,
+        "p95_ns": 6590
+      },
+      "earliest_reference_count": 8,
+      "latest_query": {
+        "median_ns": 35238.0,
+        "p95_ns": 47451
+      },
+      "latest_reference_count": 64,
+      "peak_python_bytes_delta": 41848,
+      "query_samples_per_checkpoint": 100,
+      "references": 64,
+      "retained_python_bytes_delta": 40928
+    },
+    {
+      "capture_total_ns": 489040,
+      "captured_membership_entries": 1152,
+      "captured_window_entries": 1152,
+      "captures": 8,
+      "earliest_query": {
+        "median_ns": 18067.0,
+        "p95_ns": 31597
+      },
+      "earliest_reference_count": 32,
+      "latest_query": {
+        "median_ns": 140375.0,
+        "p95_ns": 183694
+      },
+      "latest_reference_count": 256,
+      "peak_python_bytes_delta": 136624,
+      "query_samples_per_checkpoint": 100,
+      "references": 256,
+      "retained_python_bytes_delta": 133720
+    },
+    {
+      "capture_total_ns": 1898565,
+      "captured_membership_entries": 4608,
+      "captured_window_entries": 4608,
+      "captures": 8,
+      "earliest_query": {
+        "median_ns": 68948.0,
+        "p95_ns": 84276
+      },
+      "earliest_reference_count": 128,
+      "latest_query": {
+        "median_ns": 610106.0,
+        "p95_ns": 724542
+      },
+      "latest_reference_count": 1024,
+      "peak_python_bytes_delta": 525408,
+      "query_samples_per_checkpoint": 100,
+      "references": 1024,
+      "retained_python_bytes_delta": 514600
+    }
+  ]
+}
