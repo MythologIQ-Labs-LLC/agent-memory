@@ -365,7 +365,9 @@ def _clause_pieces(text: str) -> list[tuple[str, int, bool]]:
 
     parts: list[tuple[str, int, bool]] = []
     for number, sentence in enumerate(_split_top_level_sentences(text)):
-        question = sentence.rstrip().rstrip("\"')]}*\u201d\u2019").endswith("?")
+        terminal = sentence.rstrip().rstrip("\"')]}*\u201d\u2019")
+        question = (terminal.endswith("?")
+                    and not _inside_protected_span(sentence, len(terminal) - 1))
         for piece in _split_top_level_conjunctions(sentence):
             for bounded in _separate_trailing_request(piece):
                 bounded = bounded.strip(" ,.!?")
@@ -628,7 +630,8 @@ def _question_starts(pieces: list[tuple[str, int, bool]]) -> dict[int, int]:
             lowered = _norm(pieces[index][0])
             offsets = [0] + [m.end() for m in _SEGMENT_BOUNDARY.finditer(lowered)]
             offset = next((o for o in offsets
-                           if _opens_question(lowered[o:].split())
+                           if not _inside_protected_span(lowered, o)
+                           and _opens_question(lowered[o:].split())
                            and not (o and _relative_continuation(lowered[o:].split()))), None)
             if offset is not None:
                 first = (index, offset)
@@ -725,7 +728,16 @@ def interpret_write(text: str, *, declared_temporal: Mapping[str, Any] | None = 
     # 1.2.0: a trailing request must not be incorporated into the value.
     clauses: list[dict[str, Any]] = []
     antecedent: str | None = None
+    question_starts = _question_starts(pieces)
     for piece_index, (raw, _, _) in enumerate(pieces):
+        if piece_index in question_starts:
+            question_offset = question_starts[piece_index]
+            if question_offset == 0:
+                continue
+            # The existing interrogative boundary operates in normalized
+            # coordinates. Parse only the confidently asserted prefix rather
+            # than absorbing the question as a property's value.
+            raw = _norm(raw)[:question_offset].rstrip(" ,;:")
         if _opens_question(_norm(raw).split()):
             continue
         clause = _parse_clause(raw, antecedent)
