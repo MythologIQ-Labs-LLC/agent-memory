@@ -424,6 +424,32 @@ def _clause(entity, prop, value, polarity, kind, modal, markers, raw) -> dict[st
             "subject": kind, "modal": modal, "markers": markers, "span": raw}
 
 
+# The lexical / auxiliary distinction is independent of domain properties and
+# gold labels. Restrict the lexical interpretation to overt noun-phrase starts:
+# determiners, quantifiers, or numerals followed by nonempty object content.
+_LEXICAL_AUXILIARY = {"have": "have", "has": "have", "had": "have",
+                      "do": "do", "does": "do", "did": "do"}
+_NOUN_PHRASE_STARTERS = _DETERMINERS | set(_NUMBER_WORDS) | {
+    "some", "several", "many", "few", "both", "each", "every",
+}
+_NOUN_PHRASE_NUMERAL = re.compile(r"[0-9]+(?:[.,][0-9]+)*$")
+
+
+def _lexical_auxiliary(words: list[str]) -> str | None:
+    """Return a lexical head only when an explicit object phrase follows.
+
+    This is not a general part-of-speech tagger: bare, unmarked objects stay
+    outside this bounded repair. It does not reinterpret an auxiliary before
+    a verb, infer a new fact, or establish equivalence between other slots.
+    """
+    if len(words) < 3:
+        return None
+    head, marker = (word.strip(",.;:") for word in words[:2])
+    if marker not in _NOUN_PHRASE_STARTERS and not _NOUN_PHRASE_NUMERAL.fullmatch(marker):
+        return None
+    return _LEXICAL_AUXILIARY.get(head)
+
+
 def _parse_clause(raw: str, antecedent: str | None) -> dict[str, Any] | None:
     markers: list[str] = []
     words = _skip_adverbs(_norm(raw).split(), markers)
@@ -447,6 +473,16 @@ def _parse_clause(raw: str, antecedent: str | None) -> dict[str, Any] | None:
         markers.append("used to")
     modal, auxiliaries = None, []
     while rest and rest[0].strip(",") in _AUX and not (rest[0] == "may" and len(rest) > 1 and rest[1][:1].isdigit()):
+        lexical_head = _lexical_auxiliary(rest)
+        if lexical_head:
+            head = rest[0].strip(",.;:")
+            # Preserve existing conservative handling of standalone simple
+            # past, and retain ended/negated polarity and modal evidence.
+            if polarity == AFFIRMED and head in {"had", "did"} and not auxiliaries:
+                polarity = PAST
+            value = _norm_value(" ".join(_strip_edges(rest[1:], _TRAILING_ADVERBS,
+                                                       leading=False, found=markers)))
+            return _clause(entity, lexical_head, value, polarity, kind, modal, markers, raw)
         auxiliaries.append(rest[0].strip(","))
         head = rest[0].strip(",")
         if head in _MODALS:
