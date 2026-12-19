@@ -1,0 +1,474 @@
+{
+  "evidence_type": "evaluation_only_synthetic_fixture_not_runtime_qualification",
+  "issue": 833,
+  "limitations": [
+    "This is a synthetic, same-scope fixture with explicit bounded declared windows; it neither reconstructs unavailable snapshots nor grants admission.",
+    "Common declared observation timestamp is tested, not a claimed shared transaction clock.",
+    "Checkpoint catalog stores only evaluation fixture references and windows in memory; no production historical index or query/storage performance benefit is claimed.",
+    "Current public as-of recall provides only its supported one-axis behavior; strict two-axis mismatch is diagnostic evidence, not a changed runtime contract.",
+    "No expired-policy, cross-project, permanent deletion, durable catalog, or independent hosted qualification is claimed. Activation and owner public-contract gates remain open."
+  ],
+  "main": {
+    "checkpoint_identities": [
+      {
+        "generation": 1,
+        "governance_digest": "gsect-v1:1b231f24db9124736349a7ed88fbb6ce55248e55a5ea3f5d4883ef5c60ebc25f",
+        "substrate_digest": "bmerkle-v1:cffb1c41ca48d5b5a61a3a7151fbf4d5dc16326259198f284aa73ddf2e0dd0d4"
+      },
+      {
+        "generation": 2,
+        "governance_digest": "gsect-v1:b8dee07cbe89c46f1d023956b399fa15af5e1ba1fbf58fddff510df0434ecf30",
+        "substrate_digest": "bmerkle-v1:c60fdb03070972b2838a227f93d26ee2ee5c3edd8b1742a30fa7a325e6be0707"
+      },
+      {
+        "generation": 3,
+        "governance_digest": "gsect-v1:2497997b22b71da3620473abb955a3eca1ab9869ff2d68b24945cc4b7643147a",
+        "substrate_digest": "bmerkle-v1:8fbccd3b18ea93d5ea395bec7d16724a60436409a5615341b06b63a03968c8aa"
+      },
+      {
+        "generation": 4,
+        "governance_digest": "gsect-v1:6d062e18a79ca208f3d74469e4601cba9ffafb46a3607b67ea144ffce93abaa2",
+        "substrate_digest": "bmerkle-v1:d414a7fea61a621b29ef4310b1eeb13474fecc5537c838dc62b1b81346783d45"
+      },
+      {
+        "generation": 5,
+        "governance_digest": "gsect-v1:ad2948d5d03636633ad0728edc6233244b319ec3faea02fd8e02797b7e354dd2",
+        "substrate_digest": "bmerkle-v1:46850564c350021fb67cd79593cb26b9fa761800c26a205d03f095add89704c5"
+      }
+    ],
+    "counts": {
+      "future_learned_refs": 14,
+      "known_outside_validity_refs": 4,
+      "missing_refs": 0,
+      "scored": 9,
+      "strict_matches": 0,
+      "unexpected_refs": 18,
+      "unscored": 1
+    },
+    "environment": "3.12.16 / SQLite 3.55.0",
+    "replay_command": "PYTHONPATH=reference ../agent-memory-backlog/.venv/bin/python -m unittest discover -s reference/tests -p 'test_bitemporal_checkpoint*.py' -v",
+    "rows": [
+      {
+        "case": "before_fact",
+        "future_learned_count": 3,
+        "known_generation": 1,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [],
+        "public_as_of_labels": [
+          "blue",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 3,
+        "valid_at": "2026-01-15T00:00:00Z"
+      },
+      {
+        "case": "first_january",
+        "future_learned_count": 2,
+        "known_generation": 2,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [
+          "blue"
+        ],
+        "public_as_of_labels": [
+          "blue",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 2,
+        "valid_at": "2026-01-15T00:00:00Z"
+      },
+      {
+        "case": "known_before_late_change",
+        "future_learned_count": 3,
+        "known_generation": 2,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [],
+        "public_as_of_labels": [
+          "green",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 3,
+        "valid_at": "2026-02-15T00:00:00Z"
+      },
+      {
+        "case": "after_late_change",
+        "future_learned_count": 2,
+        "known_generation": 3,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [
+          "green"
+        ],
+        "public_as_of_labels": [
+          "green",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 2,
+        "valid_at": "2026-02-15T00:00:00Z"
+      },
+      {
+        "case": "before_next_record_same_observed_clock",
+        "future_learned_count": 2,
+        "known_generation": 3,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [],
+        "public_as_of_labels": [
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 2,
+        "valid_at": "2026-03-15T00:00:00Z"
+      },
+      {
+        "case": "after_next_record_same_observed_clock",
+        "future_learned_count": 1,
+        "known_generation": 4,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [
+          "red"
+        ],
+        "public_as_of_labels": [
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 1,
+        "valid_at": "2026-03-15T00:00:00Z"
+      },
+      {
+        "case": "before_backdated_observation",
+        "future_learned_count": 1,
+        "known_generation": 4,
+        "known_outside_validity_count": 1,
+        "missing_count": 0,
+        "oracle_labels": [
+          "blue"
+        ],
+        "public_as_of_labels": [
+          "blue",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 2,
+        "valid_at": "2026-01-15T00:00:00Z"
+      },
+      {
+        "case": "after_backdated_observation",
+        "future_learned_count": 0,
+        "known_generation": 5,
+        "known_outside_validity_count": 1,
+        "missing_count": 0,
+        "oracle_labels": [
+          "blue",
+          "yellow"
+        ],
+        "public_as_of_labels": [
+          "blue",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 1,
+        "valid_at": "2026-01-15T00:00:00Z"
+      },
+      {
+        "case": "half_open_boundary",
+        "future_learned_count": 0,
+        "known_generation": 5,
+        "known_outside_validity_count": 2,
+        "missing_count": 0,
+        "oracle_labels": [
+          "green"
+        ],
+        "public_as_of_labels": [
+          "green",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 2,
+        "valid_at": "2026-02-01T00:00:00Z"
+      },
+      {
+        "case": "missing_checkpoint",
+        "future_learned_count": null,
+        "known_generation": null,
+        "known_outside_validity_count": null,
+        "missing_count": null,
+        "oracle_labels": null,
+        "public_as_of_labels": [
+          "green",
+          "red",
+          "yellow"
+        ],
+        "scored": false,
+        "strict_equal": null,
+        "unexpected_count": null,
+        "valid_at": "2026-02-15T00:00:00Z"
+      }
+    ],
+    "runtime_commit": "02204983b9889bdecde46cd4aead370b2e0712b9",
+    "runtime_tree": "159cfdad96259153940377dbcd84b7d47a6987a6",
+    "temporal_currentness_gauntlet_tests_passed": 15,
+    "temporal_intent_tests_passed": 21,
+    "test_log_sha256": "f263c7df6f7b41576e8f7994581148ba222c07245f4507aa2c26f469be527156",
+    "tests_passed": 13
+  },
+  "oracle_base_head": "0d455dbb00a6b8d3543ec3ca55ac1cd920b50822",
+  "runtime_authority_effect": "none",
+  "source_sha256": {
+    "reference/qualify_bitemporal_checkpoint.py": "e5c40b963e31bfb2e79bc90bee70782dd07ec697335a0ea1fd3c25cb0ffefb41",
+    "reference/tests/test_bitemporal_checkpoint_catalog.py": "affa11c558f8591cb64cc446a320f3fb726c622aae9f04c36e28d24208e685d0",
+    "reference/tests/test_bitemporal_checkpoint_oracle.py": "3d0cf2bac4cd9ab4de15ea0c441b82339f5f8176598802c55e1cb635f00b86db"
+  },
+  "v7": {
+    "checkpoint_identities": [
+      {
+        "generation": 1,
+        "governance_digest": "gsect-v1:1b231f24db9124736349a7ed88fbb6ce55248e55a5ea3f5d4883ef5c60ebc25f",
+        "substrate_digest": "bmerkle-v1:cffb1c41ca48d5b5a61a3a7151fbf4d5dc16326259198f284aa73ddf2e0dd0d4"
+      },
+      {
+        "generation": 2,
+        "governance_digest": "gsect-v1:b8dee07cbe89c46f1d023956b399fa15af5e1ba1fbf58fddff510df0434ecf30",
+        "substrate_digest": "bmerkle-v1:16ee561035a9c4718f84d0c25e5f2601a1edd1fda3dd596d6397cf79adaabbf9"
+      },
+      {
+        "generation": 3,
+        "governance_digest": "gsect-v1:2497997b22b71da3620473abb955a3eca1ab9869ff2d68b24945cc4b7643147a",
+        "substrate_digest": "bmerkle-v1:a180b148e18e2f97fb94c4da230a87c65a00fb962371aa163b947b9f095b7c15"
+      },
+      {
+        "generation": 4,
+        "governance_digest": "gsect-v1:6d062e18a79ca208f3d74469e4601cba9ffafb46a3607b67ea144ffce93abaa2",
+        "substrate_digest": "bmerkle-v1:851d9151ed6cde2ed5d2d3ac0096bf10603ea2eab89f7ff8735a134a63dd6667"
+      },
+      {
+        "generation": 5,
+        "governance_digest": "gsect-v1:ad2948d5d03636633ad0728edc6233244b319ec3faea02fd8e02797b7e354dd2",
+        "substrate_digest": "bmerkle-v1:5a22ec1ef65b38cc37f8152c7adbe5c63a0297c4021628309fe7fd85919784e8"
+      }
+    ],
+    "counts": {
+      "future_learned_refs": 14,
+      "known_outside_validity_refs": 4,
+      "missing_refs": 0,
+      "scored": 9,
+      "strict_matches": 0,
+      "unexpected_refs": 18,
+      "unscored": 1
+    },
+    "environment": "3.12.16 / SQLite 3.55.0",
+    "replay_command": "PYTHONPATH=../agent-memory/reference:reference ../agent-memory/.venv/bin/python -m unittest discover -s reference/tests -p 'test_bitemporal_checkpoint*.py' -v",
+    "rows": [
+      {
+        "case": "before_fact",
+        "future_learned_count": 3,
+        "known_generation": 1,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [],
+        "public_as_of_labels": [
+          "blue",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 3,
+        "valid_at": "2026-01-15T00:00:00Z"
+      },
+      {
+        "case": "first_january",
+        "future_learned_count": 2,
+        "known_generation": 2,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [
+          "blue"
+        ],
+        "public_as_of_labels": [
+          "blue",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 2,
+        "valid_at": "2026-01-15T00:00:00Z"
+      },
+      {
+        "case": "known_before_late_change",
+        "future_learned_count": 3,
+        "known_generation": 2,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [],
+        "public_as_of_labels": [
+          "green",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 3,
+        "valid_at": "2026-02-15T00:00:00Z"
+      },
+      {
+        "case": "after_late_change",
+        "future_learned_count": 2,
+        "known_generation": 3,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [
+          "green"
+        ],
+        "public_as_of_labels": [
+          "green",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 2,
+        "valid_at": "2026-02-15T00:00:00Z"
+      },
+      {
+        "case": "before_next_record_same_observed_clock",
+        "future_learned_count": 2,
+        "known_generation": 3,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [],
+        "public_as_of_labels": [
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 2,
+        "valid_at": "2026-03-15T00:00:00Z"
+      },
+      {
+        "case": "after_next_record_same_observed_clock",
+        "future_learned_count": 1,
+        "known_generation": 4,
+        "known_outside_validity_count": 0,
+        "missing_count": 0,
+        "oracle_labels": [
+          "red"
+        ],
+        "public_as_of_labels": [
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 1,
+        "valid_at": "2026-03-15T00:00:00Z"
+      },
+      {
+        "case": "before_backdated_observation",
+        "future_learned_count": 1,
+        "known_generation": 4,
+        "known_outside_validity_count": 1,
+        "missing_count": 0,
+        "oracle_labels": [
+          "blue"
+        ],
+        "public_as_of_labels": [
+          "blue",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 2,
+        "valid_at": "2026-01-15T00:00:00Z"
+      },
+      {
+        "case": "after_backdated_observation",
+        "future_learned_count": 0,
+        "known_generation": 5,
+        "known_outside_validity_count": 1,
+        "missing_count": 0,
+        "oracle_labels": [
+          "blue",
+          "yellow"
+        ],
+        "public_as_of_labels": [
+          "blue",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 1,
+        "valid_at": "2026-01-15T00:00:00Z"
+      },
+      {
+        "case": "half_open_boundary",
+        "future_learned_count": 0,
+        "known_generation": 5,
+        "known_outside_validity_count": 2,
+        "missing_count": 0,
+        "oracle_labels": [
+          "green"
+        ],
+        "public_as_of_labels": [
+          "green",
+          "red",
+          "yellow"
+        ],
+        "scored": true,
+        "strict_equal": false,
+        "unexpected_count": 2,
+        "valid_at": "2026-02-01T00:00:00Z"
+      },
+      {
+        "case": "missing_checkpoint",
+        "future_learned_count": null,
+        "known_generation": null,
+        "known_outside_validity_count": null,
+        "missing_count": null,
+        "oracle_labels": null,
+        "public_as_of_labels": [
+          "green",
+          "red",
+          "yellow"
+        ],
+        "scored": false,
+        "strict_equal": null,
+        "unexpected_count": null,
+        "valid_at": "2026-02-15T00:00:00Z"
+      }
+    ],
+    "runtime_commit": "a3906c270e517fb2e777efc04163c0821d323d6a",
+    "runtime_tree": "975b09412b096a9eac4a92478e7d3a39700ba5d9",
+    "test_log_sha256": "1cbd07ce99489a65cd43e55932ea5fef31423c4d4137f3e310c5323ac4cc1c52",
+    "tests_passed": 13
+  }
+}

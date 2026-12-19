@@ -1,0 +1,22 @@
+test_authority_and_mutation_are_detected (test_temporal_currentness_gauntlet.GauntletTests.test_authority_and_mutation_are_detected) ... ok
+test_corpus_is_frozen_and_covers_every_issue_item (test_temporal_currentness_gauntlet.GauntletTests.test_corpus_is_frozen_and_covers_every_issue_item) ... ok
+test_corrected_as_false_leak_is_detected (test_temporal_currentness_gauntlet.GauntletTests.test_corrected_as_false_leak_is_detected) ... ok
+test_cross_fact_transitions_are_exactly_the_preregistered_671_set (test_temporal_currentness_gauntlet.GauntletTests.test_cross_fact_transitions_are_exactly_the_preregistered_671_set)
+#671 Option A changes only pre-registered units, labels and reorders. ... ok
+test_honest_unknown_is_never_counted_as_pass (test_temporal_currentness_gauntlet.GauntletTests.test_honest_unknown_is_never_counted_as_pass) ... ok
+test_incidental_target_passes_are_flagged_not_hidden (test_temporal_currentness_gauntlet.GauntletTests.test_incidental_target_passes_are_flagged_not_hidden) ... ok
+test_invented_currency_is_detected (test_temporal_currentness_gauntlet.GauntletTests.test_invented_currency_is_detected) ... ok
+test_live_runtime_is_monotonic_against_frozen_pre_550_baseline (test_temporal_currentness_gauntlet.GauntletTests.test_live_runtime_is_monotonic_against_frozen_pre_550_baseline)
+Freeze gold and old evidence, not known defects. ... ok
+test_lost_timeline_and_demoted_current_are_detected (test_temporal_currentness_gauntlet.GauntletTests.test_lost_timeline_and_demoted_current_are_detected) ... ok
+test_no_aggregate_score_is_reported (test_temporal_currentness_gauntlet.GauntletTests.test_no_aggregate_score_is_reported) ... ok
+test_no_runtime_module_references_the_gauntlet (test_temporal_currentness_gauntlet.GauntletTests.test_no_runtime_module_references_the_gauntlet) ... ok
+test_restart_reproduces_every_probe (test_temporal_currentness_gauntlet.GauntletTests.test_restart_reproduces_every_probe) ... ok
+test_reversed_order_is_detected (test_temporal_currentness_gauntlet.GauntletTests.test_reversed_order_is_detected) ... ok
+test_runtime_mutants_are_detected (test_temporal_currentness_gauntlet.GauntletTests.test_runtime_mutants_are_detected) ... ok
+test_validation_fails_closed (test_temporal_currentness_gauntlet.GauntletTests.test_validation_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 5.145s
+
+OK
