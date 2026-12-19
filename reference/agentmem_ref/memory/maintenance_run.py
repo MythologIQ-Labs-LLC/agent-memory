@@ -244,6 +244,11 @@ def plan_metabolism_maintenance(
             raise ValueError("consolidation proposal must not establish certification")
         if item.derived_posture != "proposed_derived":
             raise ValueError("consolidation proposal must retain explicit derived posture")
+        if item.judgment is not None and item.eligible:
+            domains = set(item.target_scope_refs)
+            if (not domains or not set(context.required_isolation_domain_refs).issubset(domains)
+                    or not domains.issubset(context.isolation_domain_refs)):
+                raise ValueError("consolidation judgment scope does not match maintenance context")
 
     proposal_refs = _unique(
         tuple(item.proposal.proposal_id for item in proposals)
@@ -298,6 +303,22 @@ def bind_metabolism_plan(
         raise ValueError("maintenance run omits required metabolism isolation domain")
 
     result = deepcopy(record)
+    # Retain explicit, eligible consolidation-judgment evidence in the existing
+    # source-evidence field. It is an unverified input reference, not a
+    # constituent PAMA decision or evidence that a recommendation was applied.
+    recorded_domains = set(scope["isolation_domain_refs"])
+    eligible_judgment_refs = tuple(
+        ref
+        for item in plan.consolidation_proposals
+        if item.judgment is not None and item.eligible
+        and set(context.required_isolation_domain_refs).issubset(item.target_scope_refs)
+        and set(item.target_scope_refs).issubset(set(context.isolation_domain_refs) & recorded_domains)
+        for ref in item.evidence_refs
+    )
+    if eligible_judgment_refs:
+        result["source_evidence_refs"] = list(
+            _unique(tuple(result.get("source_evidence_refs", ())) + eligible_judgment_refs)
+        )
     result["proposal_refs"] = list(
         _unique(tuple(result.get("proposal_refs", ())) + plan.proposal_refs)
     )

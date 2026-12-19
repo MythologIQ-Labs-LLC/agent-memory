@@ -308,6 +308,72 @@ class ConsolidationSource:
         object.__setattr__(self, "exception_refs", _unique(self.exception_refs))
 
 
+_CONSOLIDATION_RECOMMENDATIONS = {
+    "redundant": "merge",
+    "contradiction": "keep_separate",
+    "obsolete": "keep_separate",
+    "link": "promote",
+    "unknown": "uncertain",
+}
+
+
+@dataclass(frozen=True)
+class ConsolidationJudgment:
+    """Explicit, source-bound classification claim, never verified identity/truth.
+
+    The vocabulary is deliberately closed. A merge denotes a proposed derived
+    representation, and promote denotes a proposed derived link. Neither is a
+    PAMA operation, source replacement, deletion, or certification.
+    """
+
+    classification: str
+    source_fact_refs: tuple[str, ...]
+    evidence_refs: tuple[str, ...]
+    judge_ref: str
+    judge_version: str
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.classification, str) or self.classification not in _CONSOLIDATION_RECOMMENDATIONS:
+            raise MetabolismValidationError("unsupported consolidation classification")
+        for name in ("judge_ref", "judge_version"):
+            value = getattr(self, name)
+            if not isinstance(value, str) or not value.strip():
+                raise MetabolismValidationError("consolidation judgment requires judge identity and version")
+        for name in ("source_fact_refs", "evidence_refs"):
+            values = getattr(self, name)
+            if (not isinstance(values, (tuple, list)) or not values
+                    or any(not isinstance(value, str) or not value.strip() for value in values)
+                    or len(set(values)) != len(values)):
+                raise MetabolismValidationError(f"consolidation judgment requires unique {name}")
+            object.__setattr__(self, name, tuple(sorted(values)))
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "classification": self.classification,
+            "source_fact_refs": list(self.source_fact_refs),
+            "evidence_refs": list(self.evidence_refs),
+            "judge_ref": self.judge_ref,
+            "judge_version": self.judge_version,
+            "claim_verification": "not_performed",
+            "authority_effect": "none",
+        }
+
+
+def _consolidation_recommendation(
+    judgment: ConsolidationJudgment, *, eligible: bool,
+    source_fact_refs: tuple[str, ...], target_scope_refs: tuple[str, ...],
+    exception_refs: tuple[str, ...],
+) -> str:
+    # Missing/invalid source context or exceptional evidence requires review.
+    # An unknown classification is never promoted into a derived claim.
+    if not eligible or not target_scope_refs or len(source_fact_refs) < 2:
+        return "uncertain"
+    action = _CONSOLIDATION_RECOMMENDATIONS[judgment.classification]
+    if exception_refs and action in {"merge", "promote"}:
+        return "uncertain"
+    return action
+
+
 @dataclass(frozen=True)
 class ConsolidationProposal:
     """Derived-state proposal.  It is never a certification or commit."""
@@ -325,9 +391,28 @@ class ConsolidationProposal:
     derived_posture: str = "proposed_derived"
     certification_status: str = "not_established"
     authority_effect: str = "none"
+    judgment: ConsolidationJudgment | None = None
+
+    def __post_init__(self) -> None:
+        if self.judgment is None:
+            return
+        if not isinstance(self.judgment, ConsolidationJudgment):
+            raise MetabolismValidationError("consolidation judgment must use the defined contract")
+        if (tuple(sorted(self.source_fact_refs)) != self.judgment.source_fact_refs
+                or not set(self.judgment.evidence_refs).issubset(self.evidence_refs)):
+            raise MetabolismValidationError("consolidation judgment must bind exact source facts and evidence")
+
+    @property
+    def recommended_action(self) -> str | None:
+        if self.judgment is None:
+            return None
+        return _consolidation_recommendation(
+            self.judgment, eligible=self.eligible, source_fact_refs=self.source_fact_refs,
+            target_scope_refs=self.target_scope_refs, exception_refs=self.exception_refs,
+        )
 
     def to_dict(self) -> dict[str, object]:
-        return {
+        result = {
             "proposal_ref": self.proposal_ref,
             "source_memory_refs": list(self.source_memory_refs),
             "source_fact_refs": list(self.source_fact_refs),
@@ -342,6 +427,10 @@ class ConsolidationProposal:
             "certification_status": self.certification_status,
             "authority_effect": self.authority_effect,
         }
+        if self.judgment is not None:
+            result["judgment"] = self.judgment.to_dict()
+            result["recommended_action"] = self.recommended_action
+        return result
 
 
 @dataclass(frozen=True)
@@ -506,6 +595,7 @@ def propose_consolidation(
     *,
     method_ref: str,
     method_version: str,
+    judgment: ConsolidationJudgment | None = None,
 ) -> ConsolidationProposal:
     """Build a deterministic derived-state proposal from explicit sources.
 
@@ -553,5 +643,20 @@ def propose_consolidation(
         "certification_status": "not_established",
         "authority_effect": "none",
     }
-    proposal_ref = f"consolidation-proposal:{_sha256_ref(body)}"
-    return ConsolidationProposal(proposal_ref=proposal_ref, **body)
+    if judgment is None:
+        # Preserve the original proposal identity and serialization exactly.
+        proposal_ref = f"consolidation-proposal:{_sha256_ref(body)}"
+        return ConsolidationProposal(proposal_ref=proposal_ref, **body)
+
+    if not isinstance(judgment, ConsolidationJudgment):
+        raise MetabolismValidationError("consolidation judgment must use the defined contract")
+    if tuple(sorted(source_fact_refs)) != judgment.source_fact_refs:
+        raise MetabolismValidationError("consolidation judgment must bind exact source facts")
+    body["evidence_refs"] = _unique((*body["evidence_refs"], *judgment.evidence_refs))
+    action = _consolidation_recommendation(
+        judgment, eligible=body["eligible"], source_fact_refs=source_fact_refs,
+        target_scope_refs=target_scope_refs, exception_refs=body["exception_refs"],
+    )
+    identity = {**body, "judgment": judgment.to_dict(), "recommended_action": action}
+    proposal_ref = f"consolidation-proposal:{_sha256_ref(identity)}"
+    return ConsolidationProposal(proposal_ref=proposal_ref, judgment=judgment, **body)
