@@ -288,6 +288,18 @@ def _inside_protected_span(text: str, offset: int) -> bool:
     return bool(stack)
 
 
+def _relative_continuation(words: list[str]) -> bool:
+    """Distinguish a comma-relative 'which I ...' from interrogative openings.
+
+    A relative clause with an explicit subject after "which" preserves its
+    subordinate scope; interrogatives such as "which should I ..." do not
+    have this subject-first syntax. This is not a general syntax classifier.
+    """
+    return (len(words) >= 2 and _bare(words[0]) == "which"
+            and _bare(words[1]) in {"i", "you", "he", "she", "it", "we", "they",
+                                    "my", "your", "his", "her", "our", "their", "the"})
+
+
 def _separate_trailing_request(piece: str) -> tuple[str, ...]:
     """Split explicitly opened requests outside protected data from asserted text.
 
@@ -303,7 +315,8 @@ def _separate_trailing_request(piece: str) -> tuple[str, ...]:
             continue
         prefix = piece[:boundary.start()].strip()
         suffix = piece[boundary.end():].strip()
-        if suffix and _opens_question(_norm(suffix).split()):
+        words = _norm(suffix).split()
+        if words and not _relative_continuation(words) and _opens_question(words):
             return tuple(part for part in (prefix, suffix) if part)
     return (piece,)
 
@@ -614,7 +627,9 @@ def _question_starts(pieces: list[tuple[str, int, bool]]) -> dict[int, int]:
         for index in indexes:
             lowered = _norm(pieces[index][0])
             offsets = [0] + [m.end() for m in _SEGMENT_BOUNDARY.finditer(lowered)]
-            offset = next((o for o in offsets if _opens_question(lowered[o:].split())), None)
+            offset = next((o for o in offsets
+                           if _opens_question(lowered[o:].split())
+                           and not (o and _relative_continuation(lowered[o:].split()))), None)
             if offset is not None:
                 first = (index, offset)
                 break
@@ -752,6 +767,21 @@ def interpret_write(text: str, *, declared_temporal: Mapping[str, Any] | None = 
     # its own affirmed clauses count; otherwise cues anywhere in asserted speaker content.
     principal = {c["piece"] for c in affirmed} if proposition["status"] == KNOWN else None
     aspect, aspect_scope = _scoped_aspect(pieces, principal)
+    # An explicitly past/ended, distinct-slot clause in the same coordinated
+    # sentence can make the write mixed even when only one affirmative slot
+    # was parsed. This can only withhold an otherwise selected aspect. Never
+    # promote a historical cue into an uncued principal or override an
+    # explicit same-slot transition with a past regime.
+    if aspect and principal is not None:
+        principal_sentences = {pieces[index][1] for index in principal}
+        historical = {c["piece"] for c in propositional
+                      if c["polarity"] in {ENDED, PAST} and c["entity"] and c["value"]
+                      and slot_key(c["entity"], c["property"]) not in slots
+                      and pieces[c["piece"]][1] in principal_sentences}
+        if historical:
+            _, combined_scope = _scoped_aspect(pieces, principal | historical)
+            if combined_scope["status"] == "mixed_regimes":
+                aspect, aspect_scope = {}, combined_scope
 
     ended = [{"entity": c["entity"], "property": c["property"], "value": c["value"], "marker": next(
         (m for m in c["markers"] if m in {"no longer", "used to", "not anymore"}), None)}
