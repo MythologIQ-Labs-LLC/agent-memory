@@ -48,6 +48,9 @@ class SQLiteConfiguredCompositionRuntime(ConfiguredCompositionRuntime):
         )
         return cls(durable_runtime=durable, plan=plan, vector_retriever=vector_retriever)
 
+    def _bind_facade_recall_boundary(self) -> None:
+        self.durable_runtime.base._bind_facade_recall_boundary()
+
     @property
     def serialization_lock(self):
         """Runtime-owned lock serializing every operation on this handle (#530)."""

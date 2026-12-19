@@ -259,6 +259,16 @@ class CheckpointableGovernedMemoryAdapter(GovernedMemoryAdapter):
     """
 
     checkpoint_owner = ADAPTER_CHECKPOINT_OWNER
+    _durable_recall_boundary = None
+
+    def _bind_durable_recall_boundary(self, check) -> None:
+        """Bind a host-owned reliability check; standalone adapters stay unchanged."""
+        self._durable_recall_boundary = check
+
+    def governed_recall(self, query, context=None):
+        if self._durable_recall_boundary is not None:
+            self._durable_recall_boundary()
+        return super().governed_recall(query, context)
 
     def checkpoint_substrate(self):
         """Return the substrate collaborator for its own checkpoint contract."""

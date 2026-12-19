@@ -288,8 +288,10 @@ class AgentMemory:
     Thread contract (#530): one handle may be called from any thread. Every public
     operation runs under the runtime-owned serialization lock, so operations never
     interleave and each still commits as one single-writer SQLite generation.
-    Objects reached through ``handle.runtime`` are not independently thread-safe;
-    direct callers must hold ``handle.runtime.serialization_lock``.
+    Objects reached through ``handle.runtime`` are not independently thread-safe.
+    Direct adapter-level governed recall on a facade-owned handle is unsupported:
+    it must run through a durable recall operation (normally ``handle.recall``),
+    even when the caller holds the serialization lock.
 
     Defaults are explicit and bounded to low-risk local operation. Higher-risk
     mutation remains subject to the same public proposal contract, evidence
@@ -430,6 +432,7 @@ class AgentMemory:
             raise RuntimeRecoveryError(
                 f"requested tenant {tenant!r} does not match recovered runtime tenant {actual_tenant!r}"
             )
+        runtime._bind_facade_recall_boundary()
         return cls(
             root=root,
             config_path=resolved_config,

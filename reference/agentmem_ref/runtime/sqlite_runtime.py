@@ -251,6 +251,18 @@ class SQLiteRestartSafeRuntime:
         # visibility snapshots, and journal publication. Operations still commit as
         # single-writer SQLite generations; they simply never interleave.
         self._serialization_lock = threading.RLock()
+        # Per-thread, process-local operation posture, not a checkpoint field.
+        self._transaction_operation = threading.local()
+
+    def _bind_facade_recall_boundary(self) -> None:
+        self.adapter._bind_durable_recall_boundary(self._require_recall_transaction)
+
+    def _require_recall_transaction(self) -> None:
+        if not getattr(self._transaction_operation, "active", False):
+            raise RuntimeError(
+                "Direct adapter governed_recall on a facade-owned SQLite runtime "
+                "is unsupported; use AgentMemory.recall or a durable runtime recall."
+            )
 
     @property
     def serialization_lock(self) -> threading.RLock:
@@ -556,7 +568,12 @@ class SQLiteRestartSafeRuntime:
                             "SQLite generation conflict: "
                             f"observed {self._observed_generation}, current {generation}"
                         )
-                    result = operation()
+                    previous = getattr(self._transaction_operation, "active", False)
+                    self._transaction_operation.active = True
+                    try:
+                        result = operation()
+                    finally:
+                        self._transaction_operation.active = previous
                     evidence = self._persist_unlocked()
             except Exception:
                 self._restore_governance_after_rollback()
