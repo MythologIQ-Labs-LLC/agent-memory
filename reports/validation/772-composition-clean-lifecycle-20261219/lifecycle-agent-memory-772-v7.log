@@ -1,0 +1,6 @@
+test_ordinary_index_and_history_follow_governed_lifecycle_after_reopen (__main__.PublicLifecycleRestart.test_ordinary_index_and_history_follow_governed_lifecycle_after_reopen) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.732s
+
+OK

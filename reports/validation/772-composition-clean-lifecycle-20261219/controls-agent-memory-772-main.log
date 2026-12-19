@@ -1,0 +1,14 @@
+test_open_remember_close_reopen_recall_and_posture (tests.test_developer_facade.DeveloperFacade.test_open_remember_close_reopen_recall_and_posture) ... ok
+test_correction_parks_without_evidence_then_commits_with_qualified_evidence (tests.test_developer_facade.DeveloperFacade.test_correction_parks_without_evidence_then_commits_with_qualified_evidence) ... ok
+test_recall_budget_is_a_facade_policy (tests.test_developer_facade.DeveloperFacade.test_recall_budget_is_a_facade_policy) ... ok
+test_pruning_tombstones_and_restart_does_not_restore_current_influence (tests.test_developer_facade.DeveloperFacade.test_pruning_tombstones_and_restart_does_not_restore_current_influence) ... ok
+test_canonical_write_and_derived_projection_compose (tests.test_runtime_composition.ConfiguredRuntimeCompositionTests.test_canonical_write_and_derived_projection_compose) ... ok
+test_correction_stales_projection_without_automatic_rebuild (tests.test_runtime_composition.ConfiguredRuntimeCompositionTests.test_correction_stales_projection_without_automatic_rebuild) ... ok
+test_categorical_projection_rebuild_does_not_mutate_canonical_identity (tests.test_runtime_composition.ConfiguredRuntimeCompositionTests.test_categorical_projection_rebuild_does_not_mutate_canonical_identity) ... ok
+test_disputed_current_fact_is_refused_after_restart (tests.test_durable_governed_dispute.DurableGovernedDisputeTests.test_disputed_current_fact_is_refused_after_restart) ... ok
+test_dispute_is_durable_without_any_intervening_operation (tests.test_durable_governed_dispute.DurableGovernedDisputeTests.test_dispute_is_durable_without_any_intervening_operation) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.458s
+
+OK
