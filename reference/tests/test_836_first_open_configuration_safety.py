@@ -223,6 +223,39 @@ else:
             # no staged file of any name survives, including the predictable legacy name
             self.assertEqual(sorted(p.name for p in root.iterdir()), ["runtime-config.json"])
 
+    def test_first_open_normalizes_only_sqlite_contention_errors(self):
+        import sqlite3
+        from agentmem_ref.runtime import sqlite_runtime
+        from agentmem_ref.runtime.restart_runtime import RuntimeRecoveryError
+
+        for code in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED, sqlite3.SQLITE_IOERR):
+            with self.subTest(code=code), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory) / "runtime"
+                error = sqlite3.OperationalError("injected SQLite initialization failure")
+                error.sqlite_errorcode = code
+                expected = sqlite3.OperationalError if code == sqlite3.SQLITE_IOERR else RuntimeRecoveryError
+                with patch.object(sqlite_runtime, "SQLiteTemporalGraph", side_effect=error):
+                    with self.assertRaises(expected) as caught:
+                        AgentMemory.open(root)
+                    if code != sqlite3.SQLITE_IOERR:
+                        self.assertIs(caught.exception.__cause__, error)
+                self.assertFalse((root / "agent-memory.sqlite3").exists())
+                with AgentMemory.open(root) as recovered:
+                    self.assertTrue(recovered.remember("memory:recovery", "after refusal")["committed"])
+
+    def test_substrate_closes_connection_if_initialization_is_refused(self):
+        import sqlite3
+        from unittest.mock import MagicMock
+        from agentmem_ref.state import sqlite_substrate
+
+        with tempfile.TemporaryDirectory() as directory:
+            connection = MagicMock()
+            connection.execute.side_effect = sqlite3.OperationalError("database is locked")
+            with patch.object(sqlite_substrate.sqlite3, "connect", return_value=connection):
+                with self.assertRaises(sqlite3.OperationalError):
+                    sqlite_substrate.SQLiteTemporalGraph(Path(directory) / "db.sqlite3")
+            connection.close.assert_called_once_with()
+
     def test_forced_two_creator_race_admits_exactly_one_initializer(self):
         """Deterministic form of the fresh-root race: both processes pass the database-exists
         check and both call the fresh-store creator. Exactly one may initialise the root; the
@@ -247,7 +280,8 @@ composition.SQLiteConfiguredCompositionRuntime.create = classmethod(gated_create
 try:
     runtime = AgentMemory.open(root)
 except Exception as exc:
-    print("REFUSED:" + type(exc).__name__)
+    from agentmem_ref.runtime.restart_runtime import RuntimeRecoveryError
+    print("REFUSED:" + ("RuntimeRecoveryError" if isinstance(exc, RuntimeRecoveryError) else type(exc).__name__))
 else:
     try:
         print("OPENED:" + str(runtime.remember("memory:" + name, "written by " + name)["committed"]))

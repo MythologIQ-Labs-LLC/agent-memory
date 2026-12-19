@@ -450,18 +450,22 @@ class SQLiteTemporalGraph:
             isolation_level=None,
             check_same_thread=False,
         )
-        self._connection.row_factory = sqlite3.Row
-        self._connection.execute("PRAGMA foreign_keys = ON")
-        self._connection.execute("PRAGMA synchronous = FULL")
-        self._connection.execute("PRAGMA journal_mode = WAL")
-        self._initialize_schema()
-        self._ids = SqliteDeterministicIds(self._connection)
-        # Canonical rows changed since the digest index was last brought current.
-        self._digest_dirty: set[tuple[str, str]] = set()
-        # The maintained index is derived data: it is trusted only after this process rebuilt
-        # it or verified it row-for-row against the canonical tables.
-        self._digest_index_trusted = False
-        self.governance = SQLiteGovernanceStore(self._connection)
+        try:
+            self._connection.row_factory = sqlite3.Row
+            self._connection.execute("PRAGMA foreign_keys = ON")
+            self._connection.execute("PRAGMA synchronous = FULL")
+            self._connection.execute("PRAGMA journal_mode = WAL")
+            self._initialize_schema()
+            self._ids = SqliteDeterministicIds(self._connection)
+            # Canonical rows changed since the digest index was last brought current.
+            self._digest_dirty: set[tuple[str, str]] = set()
+            # The maintained index is derived data: it is trusted only after this process rebuilt
+            # it or verified it row-for-row against the canonical tables.
+            self._digest_index_trusted = False
+            self.governance = SQLiteGovernanceStore(self._connection)
+        except BaseException:
+            self._connection.close()
+            raise
 
     def _initialize_schema(self) -> None:
         self._connection.executescript(

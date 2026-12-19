@@ -308,7 +308,16 @@ class SQLiteRestartSafeRuntime:
     ) -> "SQLiteRestartSafeRuntime":
         root_path = Path(root)
         root_path.mkdir(parents=True, exist_ok=True)
-        substrate = SQLiteTemporalGraph(root_path / "agent-memory.sqlite3")
+        try:
+            substrate = SQLiteTemporalGraph(root_path / "agent-memory.sqlite3")
+        except sqlite3.OperationalError as exc:
+            # Concurrent fresh-root initializers can race at PRAGMA journal_mode=WAL.
+            # Expose contention as the runtime's fail-closed recovery contract, not
+            # as a raw database error; preserve unrelated I/O errors unchanged.
+            code = getattr(exc, "sqlite_errorcode", None)
+            if code is not None and (code & 0xff) in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                raise RuntimeRecoveryError("SQLite runtime initialization is contended") from exc
+            raise
         if substrate.read_runtime_state() is not None:
             substrate.close()
             raise RuntimeRecoveryError("SQLite runtime state already exists; use recover()")
