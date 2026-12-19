@@ -172,6 +172,12 @@ class EpistemicBeliefMemoryTests(unittest.TestCase):
             context=context(),
         )
         self.assertIn(first.belief_ref, active.active_object_refs)
+        first_time = active.contextual_decisions[first.belief_ref]["evaluated_at"]
+        self.assertEqual(first_time, adapter.events[-1]["timestamp"])
+        later = memory.recall_active("staged deployment safe service", context=context())
+        later_time = later.contextual_decisions[first.belief_ref]["evaluated_at"]
+        self.assertEqual(later_time, adapter.events[-1]["timestamp"])
+        self.assertGreater(later_time, first_time)
 
     def test_confidence_one_cannot_bypass_review_and_refused_revision_is_not_current(self) -> None:
         memory, adapter, _ = runtime("EpistemicReference")

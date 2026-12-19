@@ -196,6 +196,12 @@ class FailureMemoryTests(unittest.TestCase):
 
         active = memory.recall_active("deployment readiness timeout", context=context())
         self.assertIn(FAILURE_REF, active.active_object_refs)
+        first_time = active.contextual_decisions[FAILURE_REF]["evaluated_at"]
+        self.assertEqual(first_time, adapter.events[-1]["timestamp"])
+        later = memory.recall_active("deployment readiness timeout", context=context())
+        later_time = later.contextual_decisions[FAILURE_REF]["evaluated_at"]
+        self.assertEqual(later_time, adapter.events[-1]["timestamp"])
+        self.assertGreater(later_time, first_time)
 
     def test_high_similarity_and_impact_cannot_bypass_correction_review(self) -> None:
         memory, adapter, _ = runtime("FailureReference")

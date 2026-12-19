@@ -234,7 +234,7 @@ class CognitiveMeshRuntime:
             decision = self._recall_policy.evaluate(
                 object_ref,
                 context,
-                evaluated_at="2026-01-01T00:10:00Z",
+                evaluated_at=substrate_admission.evaluated_at,
             )
             result.contextual_decisions[object_ref] = decision
             if decision["outcome"] in ADMITTING_OUTCOMES:

@@ -96,6 +96,12 @@ class CognitiveMeshTests(unittest.TestCase):
         self.assertIn(transition.commit.fact_uuid, active.candidate_fact_uuids)
         self.assertIn(transition.commit.fact_uuid, active.admitted_fact_uuids)
         self.assertEqual(["memory:mesh-1"], active.active_object_refs)
+        first_time = active.contextual_decisions["memory:mesh-1"]["evaluated_at"]
+        self.assertEqual(first_time, mesh._adapter.events[-1]["timestamp"])
+        later = mesh.recall_active("explicit evidence durable promotion", context=context())
+        later_time = later.contextual_decisions["memory:mesh-1"]["evaluated_at"]
+        self.assertEqual(later_time, mesh._adapter.events[-1]["timestamp"])
+        self.assertGreater(later_time, first_time)
 
     def test_reinforcement_confidence_cannot_self_authorize_crystallization(self) -> None:
         outcomes = []

@@ -481,7 +481,7 @@ class EpistemicBeliefMemory:
             decision = recall_policy.evaluate(
                 belief_ref,
                 context,
-                evaluated_at="2026-01-01T00:10:00Z",
+                evaluated_at=admission.evaluated_at,
             )
             result.contextual_decisions[belief_ref] = decision
             if decision["outcome"] not in ADMITTING_OUTCOMES:
