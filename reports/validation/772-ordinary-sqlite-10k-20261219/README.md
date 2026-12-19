@@ -1,0 +1,3 @@
+# 10k bounded ordinary public SQLite diagnostic (#772)
+
+Python 3.12.16 / SQLite 3.55.0; the two checkouts each use their own declared reference pins. Synthetic routine public remembers only, no bulk seeding; each committed receipt and identity required. Midpoint close/reopen at 5,000; final close/reopen and all 10,000 public history entries checked on each revision. Timings not host-exclusive, with LongMemEval running concurrently. `store_bytes_closed` in original log is the facade handle-path file size only, not a total SQLite storage measurement; do not use it as such. No claims for clean-start profile at 10k or for non-SQLite store performance. An independent baseline transition and #771 gates remain; acceptance not granted.

@@ -1,0 +1,11 @@
+{'end': 1000, 'wall_seconds': 3.377251, 'cpu_seconds': 3.375666}
+{'end': 2000, 'wall_seconds': 3.625561, 'cpu_seconds': 3.625053}
+{'end': 3000, 'wall_seconds': 3.202746, 'cpu_seconds': 3.200263}
+{'end': 4000, 'wall_seconds': 3.068892, 'cpu_seconds': 3.068668}
+{'end': 5000, 'wall_seconds': 3.060975, 'cpu_seconds': 3.060694}
+{'end': 6000, 'wall_seconds': 2.891585, 'cpu_seconds': 2.891223}
+{'end': 7000, 'wall_seconds': 3.451348, 'cpu_seconds': 3.44963}
+{'end': 8000, 'wall_seconds': 3.199472, 'cpu_seconds': 3.197428}
+{'end': 9000, 'wall_seconds': 3.539136, 'cpu_seconds': 3.537689}
+{'end': 10000, 'wall_seconds': 3.457578, 'cpu_seconds': 3.457485}
+{"authority_effect": "none", "confirmed_after_final_reopen": 10000, "final_close_reopen_seconds": 1.512736, "history_check_wall_seconds": 90.115371, "host_exclusive": false, "midpoint_close_reopen_seconds": 0.771692, "profile": "ordinary public SQLite remember/history, midpoint restart, 10k records", "python": "3.12.16", "recall_control": "off", "revision": "02204983b9889bdecde46cd4aead370b2e0712b9", "segments": [{"cpu_seconds": 3.375666, "end": 1000, "wall_seconds": 3.377251}, {"cpu_seconds": 3.625053, "end": 2000, "wall_seconds": 3.625561}, {"cpu_seconds": 3.200263, "end": 3000, "wall_seconds": 3.202746}, {"cpu_seconds": 3.068668, "end": 4000, "wall_seconds": 3.068892}, {"cpu_seconds": 3.060694, "end": 5000, "wall_seconds": 3.060975}, {"cpu_seconds": 2.891223, "end": 6000, "wall_seconds": 2.891585}, {"cpu_seconds": 3.44963, "end": 7000, "wall_seconds": 3.451348}, {"cpu_seconds": 3.197428, "end": 8000, "wall_seconds": 3.199472}, {"cpu_seconds": 3.537689, "end": 9000, "wall_seconds": 3.539136}, {"cpu_seconds": 3.457485, "end": 10000, "wall_seconds": 3.457578}], "semantic_retrieval": "off", "sqlite": "3.55.0", "store_bytes_closed": 100, "write_cpu_seconds": 33.635146, "write_wall_seconds": 33.646309}
