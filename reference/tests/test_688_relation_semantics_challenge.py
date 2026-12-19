@@ -4,6 +4,7 @@ import subprocess
 import sys
 import unittest
 from dataclasses import FrozenInstanceError
+from pathlib import Path
 
 from agentmem_ref.evaluation.relation_semantics_challenge import (
     RelationObservation, RelationQuestion, RelationRuleClaim, inspect_relation_claims,
@@ -97,6 +98,7 @@ print(tuple(hint.source_claim_ref for hint in result.hints))
             with self.subTest(seed=seed):
                 output = subprocess.check_output(
                     [sys.executable, "-c", script],
+                    cwd=Path(__file__).resolve().parents[1],
                     env=dict(os.environ, PYTHONHASHSEED=str(seed)), text=True,
                 ).strip()
                 self.assertEqual(output, "('source:a', 'source:z')")
