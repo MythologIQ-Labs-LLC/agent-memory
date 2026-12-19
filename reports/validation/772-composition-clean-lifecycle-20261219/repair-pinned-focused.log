@@ -1,0 +1,17 @@
+Pinned exact PR #783 branch head
+c785af908f88876cd06aca5b4c8477542432a53b
+test_warm_checkpoints_do_not_rewalk_the_journal (reference.tests.test_772_journal_validation_scaling.JournalValidationScaling.test_warm_checkpoints_do_not_rewalk_the_journal) ... ok
+test_total_validation_work_is_linear_in_checkpoints (reference.tests.test_772_journal_validation_scaling.JournalValidationScaling.test_total_validation_work_is_linear_in_checkpoints) ... ok
+test_rows_between_checkpoints_are_unchanged_by_the_cache (reference.tests.test_772_journal_validation_scaling.JournalValidationScaling.test_rows_between_checkpoints_are_unchanged_by_the_cache) ... ok
+test_warm_checkpoints_do_not_rewalk_the_journal (reference.tests.test_772_journal_validation_scaling.WarmPathNumbersRecordsLikeTheColdWalk.test_warm_checkpoints_do_not_rewalk_the_journal) ... ok
+test_total_validation_work_is_linear_in_checkpoints (reference.tests.test_772_journal_validation_scaling.WarmPathNumbersRecordsLikeTheColdWalk.test_total_validation_work_is_linear_in_checkpoints) ... ok
+test_rows_between_checkpoints_are_unchanged_by_the_cache (reference.tests.test_772_journal_validation_scaling.WarmPathNumbersRecordsLikeTheColdWalk.test_rows_between_checkpoints_are_unchanged_by_the_cache) ... ok
+test_inmemory_provider_owns_roundtrip_and_identifier_progress (reference.tests.test_checkpoint_state_contract.SubstrateCheckpointContractTests.test_inmemory_provider_owns_roundtrip_and_identifier_progress) ... ok
+test_migration_does_not_reach_into_restart_runtime_private_transaction_helpers (reference.tests.test_checkpoint_transaction_support.CheckpointTransactionSupportTests.test_migration_does_not_reach_into_restart_runtime_private_transaction_helpers) ... ok
+test_public_seam_types_are_explicit (reference.tests.test_checkpoint_transaction_support.CheckpointTransactionSupportTests.test_public_seam_types_are_explicit) ... ok
+test_recovery_preserves_identifier_progress (reference.tests.test_restart_safe_runtime.RestartSafeRuntimeTests.test_recovery_preserves_identifier_progress) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.195s
+
+OK

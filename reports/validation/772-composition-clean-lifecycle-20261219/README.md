@@ -84,3 +84,42 @@ integration, full applicable baseline/quality-first gates, independent review
 and acceptance remain. Do not close #772 or claim release acceptance from this
 diagnostic. The 10k profiles are actual ordinary SQLite writes only, not 10k
 JSON composition qualification.
+
+## Supplemental exact-source and midpoint-restart qualification
+
+The original isolated repair branch `claude/eager-dirac-bftkfg` (PR #783) was
+verified remotely at `c785af908f88876cd06aca5b4c8477542432a53b`. The original
+performance implementation is `83a568618ee5dfe6f07087e24528fc3f3d3e97c8`.
+Both are ancestors of the tested integrated candidate, not ancestors of
+current main. The existing journal regression suite blob is identical on
+the exact branch and integrated candidate (`5685e6d2fb9feedef56e3c0aee10e8ab39ea9882`).
+The isolated exact branch was checked out cleanly and its pinned `reference/requirements.txt`
+versions verified individually: jsonschema 4.26.0, cryptography 50.0.1,
+agent-manifest 0.12.0, agentrust-trace 0.10.0, rfc8785 0.1.4 and pyyaml 6.0.3.
+Python 3.12.16 / SQLite 3.55.0. Selected ordinary warm journal validation
+scaling, unchanged journal rows, roundtrip, public transaction seam and
+identifier progression restart controls passed 10/10 (0.195s), preserving
+clean source. Earlier complete historical suite results are not represented
+as this run; see `repair-pinned-focused.log` for the exact tests executed.
+
+Candidate-only public full composition at 3k with recovery after write 1500
+(`--profile composition --count 3000 --midpoint`) completed in 170.341s wall /
+169.871s CPU across the actual write segments (11.767, 33.306, 50.526, 74.741s
+per 750 writes), with midpoint recovery 0.079s and final recovery 0.171s.
+All 3,000 canonical references and state versions verified after final
+recovery; total file footprint 8,204,071 bytes. Final profiled write was
+0.177s, including 0.104s whole-state export and 14 canonical-byte calls.
+No controlled same-source/hardware-isolated speedup is claimed; the data
+still indicates whole-state snapshot growth. No 10k JSON composition claim.
+
+#771 qualification prerequisite is not a speed threshold. Its independently
+replayed v3 evaluator adoption (`9961067d020c4f1a1817f222f5a29af76884b4b2`)
+provides the separate P0/P1/P2/P3 scorer and exact provenance protocol.
+Previously reported Halcyon/Cedarline holdouts had unresolved quality deficits.
+Before calling this candidate accepted, execute comparable exact-source
+qualified scorecards on frozen independently authored holdouts and document
+per-query evidence, temporal applicability, safe abstention, separate
+quality/efficiency axes, source/input/scorer identities and independent review.
+Do not silently change accepted AMB/LongMemEval gold, treat an old scorecard
+as current candidate evidence, claim broader index state equivalence from this
+lexical test, or infer quality from an ingestion improvement.
