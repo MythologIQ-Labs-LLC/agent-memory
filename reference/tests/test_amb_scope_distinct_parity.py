@@ -149,7 +149,7 @@ class ScopeDistinctParitySensitivityTests(unittest.TestCase):
                 "no_recall_executed_cases": 4,
             },
             "workflow_run": {"id": "12345"},
-            "execution": {"lane_id": self.module.NEW_LANE_ID},
+            "execution": copy.deepcopy(self.new_identity),
         })
 
     @staticmethod
@@ -309,6 +309,14 @@ class ScopeDistinctParitySensitivityTests(unittest.TestCase):
         p = self.candidate / "evidence.json"
         manifest = json.loads(p.read_text(encoding="utf-8"))
         manifest["workflow_run"]["id"] = "54321"
+        write_json(p, manifest)
+        with self.assertRaisesRegex(self.module.ParityBlocked, "importer and run identity disagree"):
+            self.check()
+
+    def test_candidate_imported_execution_must_equal_copied_identity(self):
+        p = self.candidate / "evidence.json"
+        manifest = json.loads(p.read_text(encoding="utf-8"))
+        manifest["execution"]["agent_memory_revision"] = "b" * 40
         write_json(p, manifest)
         with self.assertRaisesRegex(self.module.ParityBlocked, "importer and run identity disagree"):
             self.check()

@@ -116,9 +116,9 @@ def check_lane_pins(identity: dict, lane: dict) -> None:
             )
 
 
-def read_inventory(path: Path) -> dict[str, str]:
+def read_inventory(payload: bytes) -> dict[str, str]:
     inventory: dict[str, str] = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in payload.decode("utf-8").splitlines():
         line = line.strip()
         if not line:
             continue
@@ -378,7 +378,8 @@ def publish_directory_no_replace(source: Path, target: Path) -> None:
 
 
 def import_artifact(run_id: str, artifact_dir: Path, *, repo_root: Path, output_root: Path, fetch: bool, lane_at_head: bool) -> Path:
-    identity = json.loads((artifact_dir / "execution-identity.json").read_text(encoding="utf-8"))
+    identity_bytes = (artifact_dir / "execution-identity.json").read_bytes()
+    identity = json.loads(identity_bytes.decode("utf-8"))
     if str(identity.get("workflow_run_id")) != str(run_id):
         raise ImportError_(f"identity workflow_run_id {identity.get('workflow_run_id')} != directory run id {run_id}")
     if not identity.get("lane_id"):
@@ -405,7 +406,8 @@ def import_artifact(run_id: str, artifact_dir: Path, *, repo_root: Path, output_
     check_lane_pins(identity, lane)
     runtime_baseline = runtime_baseline_binding(identity, lane)
 
-    inventory = read_inventory(artifact_dir / "sha256.txt")
+    inventory_bytes = (artifact_dir / "sha256.txt").read_bytes()
+    inventory = read_inventory(inventory_bytes)
     summaries = sorted(artifact_dir.glob("precisionmembench/*/retrieval/single-turn.json"))
     if len(summaries) != 1:
         raise ImportError_(f"expected exactly one EvalSummary in {artifact_dir}, found {len(summaries)}")
@@ -440,8 +442,16 @@ def import_artifact(run_id: str, artifact_dir: Path, *, repo_root: Path, output_
             shutil.copyfile(summary_path, destination / "single-turn.json")
             files["single-turn.json"] = sha256_of(destination / "single-turn.json")
 
-            # Re-verify every copied byte against the run's own inventory. sha256.txt lists
-            # itself only implicitly, so it is checked by presence and files.txt by digest.
+            # The identity and inventory drive validation before copying. Bind those exact
+            # snapshots to the staged files so a changing artifact cannot publish a record
+            # describing different execution bytes or a different checksum inventory.
+            if files["execution-identity.json"] != hashlib.sha256(identity_bytes).hexdigest():
+                raise ImportError_("execution identity changed during import")
+            if files["sha256.txt"] != hashlib.sha256(inventory_bytes).hexdigest():
+                raise ImportError_("run inventory changed during import")
+
+            # Re-verify every copied byte against the same snapshotted inventory. sha256.txt
+            # does not list itself; the snapshot check above binds its exact staged bytes.
             summary_rel = str(summary_path.relative_to(artifact_dir))
             expected = {name: inventory.get(name) for name in COPIED_FILES if name != "sha256.txt"}
             expected["single-turn.json"] = inventory.get(summary_rel)

@@ -241,7 +241,7 @@ def verify(baseline_dir: Path, candidate_dir: Path, *, root: Path = ROOT) -> dic
     import_workflow = candidate_evidence.get("workflow_run")
     _require(isinstance(import_execution, dict)
              and isinstance(import_workflow, dict)
-             and import_execution.get("lane_id") == NEW_LANE_ID
+             and _canonical(import_execution) == _canonical(after_identity)
              and isinstance(import_workflow.get("id"), str)
              and import_workflow["id"] == str(after_identity["workflow_run_id"]),
              "candidate importer and run identity disagree")
