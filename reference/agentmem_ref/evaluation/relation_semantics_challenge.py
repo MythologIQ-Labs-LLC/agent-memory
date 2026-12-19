@@ -131,7 +131,8 @@ def inspect_relation_claims(
                                         "implication_rule_claim", edge.source_claim_ref, rule.rule_ref))
     return ChallengeResult(
         hints=tuple(sorted(hints, key=lambda x: (
-            x.returned_memory_ref, x.explanation_kind, x.rule_claim_ref or "", x.object_ref))),
+            x.returned_memory_ref, x.explanation_kind, x.rule_claim_ref or "", x.object_ref,
+            x.source_claim_ref))),
         inspected_returned_edges=len(visible), truncated=truncated,
         unsupported_rule_claims=sum(r.kind in {"subclass", "disjoint"} for r in rules),
     )

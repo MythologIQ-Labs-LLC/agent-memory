@@ -1,4 +1,7 @@
 """Synthetic development falsifiers, never an independent held-out benchmark."""
+import os
+import subprocess
+import sys
 import unittest
 from dataclasses import FrozenInstanceError
 
@@ -77,6 +80,26 @@ class RelationSemanticChallengeTests(unittest.TestCase):
         self.assertEqual(x, self.run_case(ops=frozenset({"inverse"})))
         with self.assertRaises(FrozenInstanceError):
             x.authority_effect = "grant"
+
+    def test_distinct_source_claims_have_stable_order_across_processes(self):
+        script = """
+from agentmem_ref.evaluation.relation_semantics_challenge import (
+    RelationObservation, RelationQuestion, inspect_relation_claims,
+)
+edges = tuple(RelationObservation("fact:1", "alice", "managed_by", "bob",
+                                  "project:a", ref)
+              for ref in ("source:z", "source:a"))
+result = inspect_relation_claims(RelationQuestion("alice", "managed_by", "project:a"),
+                                 edges, (), public_returned_refs=frozenset({"fact:1"}))
+print(tuple(hint.source_claim_ref for hint in result.hints))
+"""
+        for seed in range(8):
+            with self.subTest(seed=seed):
+                output = subprocess.check_output(
+                    [sys.executable, "-c", script],
+                    env=dict(os.environ, PYTHONHASHSEED=str(seed)), text=True,
+                ).strip()
+                self.assertEqual(output, "('source:a', 'source:z')")
 
     def test_unbounded_and_duplicate_rule_claims_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "budget"):
