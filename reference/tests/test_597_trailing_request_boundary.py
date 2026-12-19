@@ -140,6 +140,32 @@ class TrailingRequestBoundaryTests(unittest.TestCase):
         result = interpret_write("Could you recommend green tea?")["proposition"]
         self.assertNotEqual(result["status"], "known", result)
 
+    def test_plural_possessive_does_not_open_quote(self):
+        self.assert_same_principal(
+            "I enjoy the musicians' recordings",
+            "I enjoy the musicians' recordings, can you suggest an album?",
+        )
+
+    def test_punctuation_in_quoted_title_is_literal(self):
+        for title in ("The unfinished [ sketch", "The writer's open ( notebook"):
+            with self.subTest(title=title):
+                base = f'I enjoy the title "{title}"'
+                self.assert_same_principal(base, base + ", can you suggest another?")
+
+    def test_single_quoted_literal_with_apostrophe_and_request(self):
+        base = "I enjoy the phrase 'It's fine, can you hear me?'"
+        self.assert_same_principal(base, base + ", could you suggest another?")
+        self.assertIn("can you hear me", interpret_write(base)["proposition"]["value"])
+
+    def test_standalone_discourse_request_does_not_gain_temporal_evidence(self):
+        for message in ("Now, please show me the plan.", "Now, let's discuss the garden."):
+            with self.subTest(message=message):
+                out = interpret_write(message)
+                self.assertNotEqual(out["proposition"]["status"], "known")
+                self.assertFalse(out["markers"].get("aspect"))
+                self.assertIn({"cue": "now", "reason": "discourse_marker"},
+                              out["aspect_scope"]["declined"])
+
     def test_repeated_runs_are_identical(self):
         text = "My notebook is blue, can you list stationery stores?"
         first = interpret_write(text)

@@ -267,14 +267,23 @@ def _inside_protected_span(text: str, offset: int) -> bool:
         if char == "\\" and index + 1 < len(text):
             index += 2
             continue
-        if (char == "'" and index and index + 1 < len(text)
-                and text[index - 1].isalnum() and text[index + 1].isalnum()):
+        # Apostrophes within words are punctuation, not quotation boundaries.
+        word_before = index > 0 and text[index - 1].isalnum()
+        word_after = index + 1 < len(text) and text[index + 1].isalnum()
+        if char in {"'", "’"} and word_before and word_after:
             index += 1
             continue
-        if stack and char == stack[-1]:
+        # Quotation/code content is opaque to bracket matching: an unmatched
+        # parenthesis in a quoted title must not keep the following prose quoted.
+        if stack and stack[-1] in {'"', "'", "”", "’", chr(96)}:
+            if char == stack[-1]:
+                stack.pop()
+        elif stack and char == stack[-1]:
             stack.pop()
         elif char in _PROTECTED_DELIMITERS:
-            stack.append(_PROTECTED_DELIMITERS[char])
+            # A trailing possessive apostrophe cannot open a new literal.
+            if char != "'" or not word_before:
+                stack.append(_PROTECTED_DELIMITERS[char])
         index += 1
     return bool(stack)
 
@@ -285,6 +294,10 @@ def _separate_trailing_request(piece: str) -> tuple[str, ...]:
     This syntax-only rule never changes proposition identity or truth and leaves
     conjoined declarative clauses to the existing bounded ambiguity handling.
     """
+    # A standalone request (including "now," as a discourse opener) has
+    # no declarative prefix. Preserve its punctuation for aspect diagnostics.
+    if _opens_question(_norm(piece).split()):
+        return (piece,)
     for boundary in re.finditer(r",\s*(?:and\s+)?|\s+and\s+", piece, flags=re.IGNORECASE):
         if _inside_protected_span(piece, boundary.start()):
             continue
