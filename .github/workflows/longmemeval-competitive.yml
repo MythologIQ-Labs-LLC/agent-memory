@@ -306,7 +306,14 @@ jobs:
         if: always()
         shell: bash
         run: |
-          cd "$RUNNER_TEMP/lme-output" && find . -type f -print | sort | tee files.txt && while IFS= read -r file; do sha256sum "$file"; done < files.txt | tee sha256.txt
+          set -euo pipefail
+          cd "$RUNNER_TEMP/lme-output"
+          # Bind the final listing explicitly; match the uploader's non-hidden-file policy.
+          {
+            find . -type f ! -path '*/.*' ! -path './files.txt' ! -path './sha256.txt' -print
+            printf '%s\n' './files.txt'
+          } | LC_ALL=C sort > files.txt
+          while IFS= read -r file; do sha256sum -- "$file"; done < files.txt > sha256.txt
 
       - name: Upload raw lane evidence
         if: always()
@@ -314,5 +321,6 @@ jobs:
         with:
           name: longmemeval-lane-${{ inputs.lane_id }}-${{ inputs.backend }}-${{ inputs.granularity }}-${{ github.sha }}
           path: ${{ runner.temp }}/lme-output/
+          include-hidden-files: false
           if-no-files-found: warn
           retention-days: 30
