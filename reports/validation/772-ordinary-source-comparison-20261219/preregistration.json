@@ -1,0 +1,83 @@
+{
+  "corpora": {
+    "cedarline": {
+      "original_count": 24,
+      "selected_count": 19,
+      "selection": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C24"
+      ],
+      "source_sha256": {
+        "gold": "0c8455945997aae694cd83d61b6aa83c444c209fc78162c9fa02d687bfbae261",
+        "v3": "882dfc316b74c4655134d019134f152d641da5b46550d01a9cd4302eb1d1d9d3"
+      },
+      "subset_sha256": {
+        "gold": "95ea2815519ed4673897fd5386b44b2b7ccccbd83aaf8ef305e08ed6492ab65a",
+        "v3": "14e36223418eddad34a7d5112dd20e30bfd9f27bde4eb6e7107919c264b44276"
+      }
+    },
+    "halcyon": {
+      "original_count": 24,
+      "selected_count": 21,
+      "selection": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12",
+        "H13",
+        "H14",
+        "H16",
+        "H17",
+        "H20",
+        "H21",
+        "H22",
+        "H23",
+        "H24"
+      ],
+      "source_sha256": {
+        "gold": "d125b1002c5a7c6010bc0c8f1fd9011667779dfbf8f53f4f637cd4335da42412",
+        "v3": "b46348d9b951bf9194688a5dd0678f55be269a27bb140e865867bb4f031d4b7b"
+      },
+      "subset_sha256": {
+        "gold": "a7b04ce6c1cebdfe50d64d3e205bd7019f1de10f9a665771f45889ebbda8e30a",
+        "v3": "192a0daa2534ecddc21328918b02470657d1980b18bda3547ca2fdc132da2492"
+      }
+    }
+  },
+  "evaluator_commit": "9961067d020c4f1a1817f222f5a29af76884b4b2",
+  "execution_backend": "composed-multiroute",
+  "frozen_at_utc": "2026-12-20T04:13:39.299031+00:00",
+  "purpose": "Ordinary task-quality temporal and critical-coverage comparison only; no security, scope, secret-recovery or incident-reconstruction tests",
+  "reference_time": "2026-10-12T12:00:00Z",
+  "reference_time_rule": "Preserve existing declared v3 reference instant",
+  "runtime_commits": [
+    "02204983b9889bdecde46cd4aead370b2e0712b9",
+    "a3906c270e517fb2e777efc04163c0821d323d6a"
+  ],
+  "selection_rule": "Select ordinary current/historical/timeless fact retrieval, explanatory questions, multifact critical groups, false-premise and ordinary missing/expired answer cases; exclude security/privacy/scope or sensitive incident-related requests by query semantic category, not prior outputs or grades. Freeze selection before current retrieval."
+}

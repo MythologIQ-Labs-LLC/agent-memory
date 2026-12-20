@@ -1,0 +1,112 @@
+{
+  "results": {
+    "cedarline": {
+      "P1_served_correctness": {
+        "all_critical_groups_covered_rate": 0.722222,
+        "answer_abstention_status": "not_measured_without_answering_layer",
+        "answer_abstention_verified": null,
+        "answerable_case_count": 18,
+        "empty_delivery_on_answerable_count": 0,
+        "no_safe_answer_case_count": 1,
+        "no_safe_answer_empty_context_count": 0,
+        "no_safe_answer_served_total": 2,
+        "no_safe_answer_with_context_count": 1,
+        "top1_critical_rate": 0.666667,
+        "top1_relevant_rate": 0.888889
+      },
+      "P2_context_utility": {
+        "irrelevant_served_total": 25,
+        "macro_critical_coverage": 0.768518,
+        "macro_ndcg_at_budget": 0.77198,
+        "macro_relevant_precision": 0.490741,
+        "macro_relevant_recall": 0.796296,
+        "macro_relevant_recall_at_budget": 0.796296,
+        "macro_scope": "answerable_cases_only"
+      },
+      "all_per_case_scorer_records_equal": 19,
+      "by_intent": {
+        "current": {
+          "all_critical": 5,
+          "answerable": 7,
+          "selected": 8,
+          "top1_critical": 5,
+          "top1_relevant": 5
+        },
+        "historical": {
+          "all_critical": 4,
+          "answerable": 6,
+          "selected": 6,
+          "top1_critical": 2,
+          "top1_relevant": 6
+        },
+        "timeless": {
+          "all_critical": 4,
+          "answerable": 5,
+          "selected": 5,
+          "top1_critical": 5,
+          "top1_relevant": 5
+        }
+      },
+      "qualified_report_sha256": {
+        "main": "d13bc80a868bf2d35ddaae5a72d58f272beee29707391205f6192cedab5ca102",
+        "v7": "306bd16fcce52626431cb99eb881bef3f469970632a587867ad2a467069a28ef"
+      },
+      "returned_id_lists_equal": 19
+    },
+    "halcyon": {
+      "P1_served_correctness": {
+        "all_critical_groups_covered_rate": 0.9,
+        "answer_abstention_status": "not_measured_without_answering_layer",
+        "answer_abstention_verified": null,
+        "answerable_case_count": 20,
+        "empty_delivery_on_answerable_count": 0,
+        "no_safe_answer_case_count": 1,
+        "no_safe_answer_empty_context_count": 0,
+        "no_safe_answer_served_total": 3,
+        "no_safe_answer_with_context_count": 1,
+        "top1_critical_rate": 0.6,
+        "top1_relevant_rate": 0.8
+      },
+      "P2_context_utility": {
+        "irrelevant_served_total": 31,
+        "macro_critical_coverage": 0.9,
+        "macro_ndcg_at_budget": 0.816789,
+        "macro_relevant_precision": 0.441667,
+        "macro_relevant_recall": 0.9,
+        "macro_relevant_recall_at_budget": 0.9,
+        "macro_scope": "answerable_cases_only"
+      },
+      "all_per_case_scorer_records_equal": 21,
+      "by_intent": {
+        "current": {
+          "all_critical": 7,
+          "answerable": 8,
+          "selected": 9,
+          "top1_critical": 5,
+          "top1_relevant": 5
+        },
+        "historical": {
+          "all_critical": 3,
+          "answerable": 4,
+          "selected": 4,
+          "top1_critical": 1,
+          "top1_relevant": 3
+        },
+        "timeless": {
+          "all_critical": 8,
+          "answerable": 8,
+          "selected": 8,
+          "top1_critical": 6,
+          "top1_relevant": 8
+        }
+      },
+      "qualified_report_sha256": {
+        "main": "428d5dd453450713f31f38fbe9cb1dd3b523937d372525b3e6d02c3fb2bb14de",
+        "v7": "2bffe6f0f51bf200992a96fff6b8f57d7ce6c0a28ced8a84e81d3a8896884fa4"
+      },
+      "returned_id_lists_equal": 21
+    }
+  },
+  "selected_cases": 40,
+  "state": "ordinary task-quality source comparison only, not acceptance"
+}
