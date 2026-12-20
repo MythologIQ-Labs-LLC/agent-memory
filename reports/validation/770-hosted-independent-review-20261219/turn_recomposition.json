@@ -1,0 +1,26 @@
+{
+  "candidate_source_blobs_match_integration": {
+    "reference/amb_mem0_explicit_bridge.py": "ce41b1f5766b99cb968b798be3ad6d37c3283228",
+    "reference/longmemeval_mem0_explicit_bridge.py": "08366b72ac0d76fdc0754a8182e3b6fd61cb1912",
+    "reference/run_longmemeval.py": "6b9c237380f1d527e564161c2dac7fe32ada0ef9"
+  },
+  "checkout_clean": true,
+  "declaration_blob": "981108866e45a46b9e96ab283517324d6349e586",
+  "head": "fa49dba511d620aef3e5a99391634c11dc975a5c",
+  "lane_digest": "4f1e186371b779b8fc0a63179e92ca834fd2fc5e6d86b2a65a889cf3d0ab0336",
+  "parent": "2e2b9821208e3bc7d734957352c6803c1364c903",
+  "raw_report_exact_recomposition": true,
+  "raw_report_sha256": "c0a78964e6af9f5a2f427e7cef3cd6f3325de0bd976f573230ec4c20095e1bf7",
+  "retained_file_hashes_verified": {
+    "execution-identity.json": "5689d4eaf9804f925cd9cba814c40366fc28b9fac60ecd0a7e20189d13d21709",
+    "files.txt": "05c64937989261572f09a8225d6a54ed88fac239a058f8988a5dc5dabb9a172d",
+    "lane-validation.json": "36961a20c4847a814ca114483fcda58f09589ebc2979ddec85634096b7e78291",
+    "report.json": "b7ebb3a72f507346d69dbc3795e1f2b4646f14b1a9da2e41f8c4c5dc55943e6d",
+    "report.rows.json.gz": "ed284c201e4d638675e4ff0a3b7657a4a9f328f7887f4f858ff635566eabc22a",
+    "sha256.txt": "a5bec188b50ca78c4cdd131455fe2a653cdbfc60b9fae52743a3ed68d4bd79f5"
+  },
+  "row_count": 500,
+  "runtime_tree": "975b09412b096a9eac4a92478e7d3a39700ba5d9",
+  "tree": "626efb745fd435e055adbd2cbf0f84b62f99769e",
+  "workflow_run_id": "50578711582"
+}

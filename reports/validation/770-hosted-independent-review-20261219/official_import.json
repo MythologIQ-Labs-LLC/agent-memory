@@ -1,0 +1,113 @@
+{
+  "acceptance": "not_granted",
+  "all_job_steps_success": true,
+  "authority_effect": "none",
+  "checkout_clean": true,
+  "commit_author": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
+  "commit_subject": "evidence(#640): import raw LongMemEval lane artifacts (runs 50535406844,50578711582)",
+  "committer": "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
+  "executed_revision": "a3906c270e517fb2e777efc04163c0821d323d6a",
+  "fixture_reuse_provenance": {
+    "existing_importer_hashes_once_per_import_then_reuses_pinned_digest": true,
+    "no_artifact_or_score_mutation_needed": true,
+    "same_import_same_frozen_fixture": true,
+    "turn_provenance_string_mislabels_cached_fixture_as_explicit_no_fetch": true,
+    "workflow_passed_no_no_fetch_flag": true
+  },
+  "head": "e26964dbf61ea8b170f93a9676305486ebf3e46a",
+  "import_run_id": 50579848255,
+  "job_id": 156070343893,
+  "job_steps_count": 11,
+  "jobs_receipt_sha256": "244a36b9731561dda96f870e26cdf1771b12222aeeb4b9f102b13987984c0774",
+  "modified_paths": [
+    "reports/benchmarks/longmemeval/longmemeval-s-retrieval-parity-v7/agent_memory-session-a3906c270e51/evidence.json",
+    "reports/benchmarks/longmemeval/longmemeval-s-retrieval-parity-v7/agent_memory-session-a3906c270e51/report.rows.json.gz",
+    "reports/benchmarks/longmemeval/longmemeval-s-retrieval-parity-v7/agent_memory-turn-a3906c270e51/evidence.json",
+    "reports/benchmarks/longmemeval/longmemeval-s-retrieval-parity-v7/agent_memory-turn-a3906c270e51/report.rows.json.gz"
+  ],
+  "parent": "fa49dba511d620aef3e5a99391634c11dc975a5c",
+  "protected_and_identity_paths_unchanged_candidate_and_parent": {
+    ".github/workflows/amb-evidence-import.yml": "e4722894390d465efb330355b2b8f31ded4f0be1",
+    "reference/agentmem_ref": "975b09412b096a9eac4a92478e7d3a39700ba5d9",
+    "reference/agentmem_ref/evaluation/lanes/longmemeval-s-retrieval-parity-v7.json": "8296257cc28f32b03f17909c7f6e78c8ee118822",
+    "reports/runtime/baseline-register.json": "14c0eb6c151b0796e84c382ea15c7d708787a131",
+    "reports/runtime/baseline-v7-declaration.json": "981108866e45a46b9e96ab283517324d6349e586",
+    "scripts/import_longmemeval_lane_evidence.py": "1bafe1303195476e7316f34add98d255176e95a7"
+  },
+  "review_scope": "independent official import verification; no qualification acceptance or declaration modification",
+  "rows": {
+    "session": {
+      "archive_sha256": "b997d4b8838c85a2ff25d41ffd1c89e803d4de2c4a08c954968814817d965b07",
+      "artifact_id": 17327829975,
+      "decompressed_rows_equal_pre_import": true,
+      "fixture_digest_inventory": {
+        "longmemeval_s_cleaned.json": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442"
+      },
+      "fixture_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "gzip_sha_changed": true,
+      "lane_digest": "4f1e186371b779b8fc0a63179e92ca834fd2fc5e6d86b2a65a889cf3d0ab0336",
+      "manifest_verified": {
+        "execution-identity.json": "32df667083bc650cee867c970de4d9bce725e0059990087069e869d4e55c528e",
+        "files.txt": "7cc082037eda0c11b528b4f46922413c8d2073ed920807281c0fd43cc9455430",
+        "lane-validation.json": "36961a20c4847a814ca114483fcda58f09589ebc2979ddec85634096b7e78291",
+        "session-agent_memory.json": "18fadc08954e12c5cb066691a9b069339be07a749a2ed76e7ea2b7934a79f793"
+      },
+      "official_record_verified_by": "re-hashed from the pinned hub URL at import",
+      "pre_official_record_verified_by": "re-hashed from the pinned hub URL at import",
+      "raw_byte_recomposition_equal_to_hosted": true,
+      "raw_report_sha256": "18fadc08954e12c5cb066691a9b069339be07a749a2ed76e7ea2b7934a79f793",
+      "retained_files_sha256_verified": {
+        "execution-identity.json": "32df667083bc650cee867c970de4d9bce725e0059990087069e869d4e55c528e",
+        "files.txt": "7cc082037eda0c11b528b4f46922413c8d2073ed920807281c0fd43cc9455430",
+        "lane-validation.json": "36961a20c4847a814ca114483fcda58f09589ebc2979ddec85634096b7e78291",
+        "report.json": "a326c884ace24998bdd130aa15a5a7e396e3c10b48e292fa3b5ab8c03a57a461",
+        "report.rows.json.gz": "d3fa87a5271e5fc69c2ee94b305c48f8e83f867dbbb518e30342b12ccf5de3af",
+        "sha256.txt": "291220a7af30c40161699e279be364b38804929aa22bfbea2e58329b8d427542"
+      },
+      "rows": 500,
+      "run": "50535406844",
+      "source_pins": {
+        "reference/amb_mem0_explicit_bridge.py": "ce41b1f5766b99cb968b798be3ad6d37c3283228",
+        "reference/longmemeval_mem0_explicit_bridge.py": "08366b72ac0d76fdc0754a8182e3b6fd61cb1912",
+        "reference/run_longmemeval.py": "6b9c237380f1d527e564161c2dac7fe32ada0ef9"
+      }
+    },
+    "turn": {
+      "archive_sha256": "d6eb588aababd23a4cd86b3b459497aedea5d47b7144af3622cfebd327ad3838",
+      "artifact_id": 17347131986,
+      "decompressed_rows_equal_pre_import": true,
+      "fixture_digest_inventory": {
+        "longmemeval_s_cleaned.json": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442"
+      },
+      "fixture_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "gzip_sha_changed": true,
+      "lane_digest": "4f1e186371b779b8fc0a63179e92ca834fd2fc5e6d86b2a65a889cf3d0ab0336",
+      "manifest_verified": {
+        "execution-identity.json": "5689d4eaf9804f925cd9cba814c40366fc28b9fac60ecd0a7e20189d13d21709",
+        "files.txt": "05c64937989261572f09a8225d6a54ed88fac239a058f8988a5dc5dabb9a172d",
+        "lane-validation.json": "36961a20c4847a814ca114483fcda58f09589ebc2979ddec85634096b7e78291",
+        "turn-agent_memory.json": "c0a78964e6af9f5a2f427e7cef3cd6f3325de0bd976f573230ec4c20095e1bf7"
+      },
+      "official_record_verified_by": "lane record only (import ran with --no-fetch)",
+      "pre_official_record_verified_by": "re-hashed from the pinned hub URL at import",
+      "raw_byte_recomposition_equal_to_hosted": true,
+      "raw_report_sha256": "c0a78964e6af9f5a2f427e7cef3cd6f3325de0bd976f573230ec4c20095e1bf7",
+      "retained_files_sha256_verified": {
+        "execution-identity.json": "5689d4eaf9804f925cd9cba814c40366fc28b9fac60ecd0a7e20189d13d21709",
+        "files.txt": "05c64937989261572f09a8225d6a54ed88fac239a058f8988a5dc5dabb9a172d",
+        "lane-validation.json": "36961a20c4847a814ca114483fcda58f09589ebc2979ddec85634096b7e78291",
+        "report.json": "b7ebb3a72f507346d69dbc3795e1f2b4646f14b1a9da2e41f8c4c5dc55943e6d",
+        "report.rows.json.gz": "8f441759bd877ad50213b2b3f5f8ab00f32d814f0b76d759f0d20936c15d70ff",
+        "sha256.txt": "a5bec188b50ca78c4cdd131455fe2a653cdbfc60b9fae52743a3ed68d4bd79f5"
+      },
+      "rows": 500,
+      "run": "50578711582",
+      "source_pins": {
+        "reference/amb_mem0_explicit_bridge.py": "ce41b1f5766b99cb968b798be3ad6d37c3283228",
+        "reference/longmemeval_mem0_explicit_bridge.py": "08366b72ac0d76fdc0754a8182e3b6fd61cb1912",
+        "reference/run_longmemeval.py": "6b9c237380f1d527e564161c2dac7fe32ada0ef9"
+      }
+    }
+  },
+  "tree": "95c6b561ab4ea71875edc30d1a0d3d21655038fe"
+}
