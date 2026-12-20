@@ -1,0 +1,33 @@
+{
+  "profile": "issue-851-amb-pinned-representation-index-only-v1",
+  "authority_effect": "none",
+  "source_parent": "5ae9f41d56b6f61d4eb858e3deab1401189737a7",
+  "base_runtime": "02204983b9889bdecde46cd4aead370b2e0712b9",
+  "lane_metadata_blob": "f25355d0c0f3462c148d40da1dfb7812943f90e5",
+  "harness_revision": "03c1d0f1d27da63034f0931121c858faba512383",
+  "harness_loader_blob": "47432e9c1bc8119cfc11f00c68620314c6692f9c",
+  "fixture_sha256": {
+    "beliefs.seed.json": "35659b3b9a581b644fc6746e1b4e902c3e7b56c0973b546bf7b0816a69e3de98",
+    "retrieval.cases.json": "09e99f0852280538abe34b03570f65583fdb10df3c554b7150f0f665d5db709c"
+  },
+  "combined_input_sha256": "caf5869bd3f393bd539a8cfc507743d5850f9d84b1bc6ee4be25556555a682dd",
+  "representation_config_digest": "sha256:7447705443160d1ae7c1de49902b786bd3f578d06e7125c05dabaed52dd31aee",
+  "representation_ref": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1@b207367",
+  "representation_version": "onnx-mean-l2-f32/1.0.0",
+  "libraries": {"faiss-cpu":"1.16.1","onnxruntime":"1.30.0","tokenizers":"0.23.2","numpy":"2.4.6","protobuf":"7.36.2","flatbuffers":"25.12.19","packaging":"26.3"},
+  "documents": 35,
+  "queries": 77,
+  "default_k": 20,
+  "metric": "inner_product_on_l2_normalized_float32",
+  "inputs": "Only public provider fields: ID, user_id, text assembly and case ID, userId, query, budget.maxBeliefs. No relevance gold, category, expected outcomes, scope metadata or scorer.",
+  "candidate_partition": "Per-user index only; absent user, blank query, zero budget yield empty results without search. k=min(requested budget, eligible cardinality).",
+  "threads": 1,
+  "warmup_queries": 16,
+  "index_order": [["flat","hnsw"],["hnsw","flat"],["flat","hnsw"]],
+  "index_settings": {
+    "flat": {},
+    "hnsw": {"M":8,"efConstruction":64,"efSearch":64},
+    "ivf": {"status":"unsupported","reason":"34 and 1 vectors in populated partitions; no partition meets conservative >=39 training points per centroid and nlist>=2 for non-degenerate trained IVF. No pooled-user training or forced nlist=1."}
+  },
+  "decision": "This microbenchmark tests physical nearest-neighbor top-k equality only, not AMB belief-ID quality or runtime policy. Exact search is preferred for these tiny partitions even if HNSW matches, unless independent full retrieval evidence justifies otherwise."
+}
