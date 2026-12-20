@@ -1,0 +1,14 @@
+test_document_duplicate_context_cannot_inflate_group_recall (test_850_rag_chunking.RagChunking850Tests.test_document_duplicate_context_cannot_inflate_group_recall) ... ok
+test_fixed_overlap_covers_all_words_and_respects_budget (test_850_rag_chunking.RagChunking850Tests.test_fixed_overlap_covers_all_words_and_respects_budget) ... ok
+test_frozen_profile_bytes_and_unique_gold (test_850_rag_chunking.RagChunking850Tests.test_frozen_profile_bytes_and_unique_gold) ... ok
+test_heading_path_copied_and_replaced_at_sibling (test_850_rag_chunking.RagChunking850Tests.test_heading_path_copied_and_replaced_at_sibling) ... ok
+test_oversize_and_ragged_tables_fail_explicitly (test_850_rag_chunking.RagChunking850Tests.test_oversize_and_ragged_tables_fail_explicitly) ... ok
+test_recursive_and_lexical_cohesion_are_bounded_and_preserve_words (test_850_rag_chunking.RagChunking850Tests.test_recursive_and_lexical_cohesion_are_bounded_and_preserve_words) ... ok
+test_return_budget_and_zero_score (test_850_rag_chunking.RagChunking850Tests.test_return_budget_and_zero_score) ... ok
+test_source_identity_and_same_chunk_binding (test_850_rag_chunking.RagChunking850Tests.test_source_identity_and_same_chunk_binding) ... ok
+test_table_header_and_every_atomic_row_are_preserved (test_850_rag_chunking.RagChunking850Tests.test_table_header_and_every_atomic_row_are_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.008s
+
+OK
