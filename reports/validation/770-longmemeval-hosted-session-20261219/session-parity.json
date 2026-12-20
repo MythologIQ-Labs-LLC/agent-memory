@@ -1,0 +1,137 @@
+{
+  "acceptance": "not_granted",
+  "accepted_v6_comparison": {
+    "backend_summary_field_equality": {
+      "aggregate": true,
+      "authority_effect": true,
+      "boundary": true,
+      "by_question_type": true,
+      "cross_fact_summary": true,
+      "currentness": true,
+      "failures": true,
+      "governance": true
+    },
+    "different_question_ids": [],
+    "non_timing_equal_rows": 500,
+    "ordered_unique_question_ids": true,
+    "row_count": 500,
+    "same_configuration": true,
+    "same_input": true,
+    "strict_non_timing_parity": "EQUAL"
+  },
+  "archive_sha256": "b997d4b8838c85a2ff25d41ffd1c89e803d4de2c4a08c954968814817d965b07",
+  "artifact_id": "17327829975",
+  "baseline_report_sha256": "ad54923e92b7593d47261027b1eb571dc8fff1708136d8520433253e66dd0b33",
+  "baseline_rows_sha256": "d33e9edd40c4035352fec6d03398e62e3389b6fb7874f94b39a5c3e6afbb4349",
+  "candidate_runtime_tree": "975b09412b096a9eac4a92478e7d3a39700ba5d9",
+  "evaluated_question_count": 419,
+  "evidence_class": "hosted_artifact_independent_local_verification",
+  "failures": {
+    "ingestion_failure_count": 0,
+    "out_of_corpus_returned_count": 0,
+    "runtime_failure_count": 0
+  },
+  "fixture_hashes_verified_in_hosted_report": [
+    {
+      "bytes_read": 277383467,
+      "pass": "scan",
+      "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442"
+    },
+    {
+      "bytes_read": 277383467,
+      "pass": "session/agent_memory",
+      "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442"
+    }
+  ],
+  "headline": {
+    "ndcg_any@10": 0.878274,
+    "ndcg_any@5": 0.863142,
+    "recall_all@10": 0.892601,
+    "recall_all@5": 0.823389
+  },
+  "local_import": {
+    "authority_effect": "none",
+    "input": {
+      "corpus_class": "external_frozen",
+      "dataset_revision": "xiaowu0162/longmemeval-cleaned@98d7416c24c778c2fee6e6f3006e7a073259d48f",
+      "fixtures": {
+        "longmemeval_s_cleaned.json": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442"
+      },
+      "query_count": 500,
+      "question_ids_sha256": "7d738ae585fd4014c9d231088ff824864fded501adc07b0e08c2b97a28210c03",
+      "selection_id": "all-500:7d738ae585fd4014",
+      "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "verified_by": "re-hashed from the pinned hub URL at import"
+    },
+    "record_sha256": "1fbdec6a56a2f7eb4e52afe13faa7e3ad59c26f24699a689a574085f81f93d93"
+  },
+  "local_raw_report_sha256": "e4024832822b6e57e523f24d02703d2fc53650834c45d7b979bd37547cc511a4",
+  "manifest_verified_payloads": {
+    "execution-identity.json": "32df667083bc650cee867c970de4d9bce725e0059990087069e869d4e55c528e",
+    "files.txt": "7cc082037eda0c11b528b4f46922413c8d2073ed920807281c0fd43cc9455430",
+    "lane-validation.json": "36961a20c4847a814ca114483fcda58f09589ebc2979ddec85634096b7e78291",
+    "session-agent_memory.json": "18fadc08954e12c5cb066691a9b069339be07a749a2ed76e7ea2b7934a79f793"
+  },
+  "official_hosted_import": "not yet executed; unchanged importer executed locally with full pinned fixture rehash",
+  "previous_local_comparison": {
+    "backend_summary_field_equality": {
+      "aggregate": true,
+      "authority_effect": true,
+      "boundary": true,
+      "by_question_type": true,
+      "cross_fact_summary": true,
+      "currentness": true,
+      "failures": true,
+      "governance": true
+    },
+    "different_question_ids": [],
+    "non_timing_equal_rows": 500,
+    "ordered_unique_question_ids": true,
+    "row_count": 500,
+    "same_configuration": true,
+    "same_input": true,
+    "strict_non_timing_parity": "EQUAL"
+  },
+  "workflow_identity": {
+    "agent_memory_revision": "a3906c270e517fb2e777efc04163c0821d323d6a",
+    "authority_effect": "none",
+    "backend": "agent_memory",
+    "declaration_blob": "981108866e45a46b9e96ab283517324d6349e586",
+    "evidence_class": "same_harness_external_candidate",
+    "full_selection": true,
+    "granularity": "session",
+    "input_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "lane_digest_sha256": "4f1e186371b779b8fc0a63179e92ca834fd2fc5e6d86b2a65a889cf3d0ab0336",
+    "lane_file": "reference/agentmem_ref/evaluation/lanes/longmemeval-s-retrieval-parity-v7.json",
+    "lane_id": "longmemeval-s-retrieval-parity-v7",
+    "mem0_optional_components": {
+      "fastembed_installed": false,
+      "spacy_installed": false
+    },
+    "resolved_packages": {
+      "agent-memory-reference": "0.2.0",
+      "mem0ai": null,
+      "numpy": null,
+      "onnxruntime": null,
+      "openai": null,
+      "posthog": null,
+      "qdrant-client": null,
+      "sentence-transformers": null,
+      "tokenizers": null,
+      "torch": null
+    },
+    "runner": "ubuntu24",
+    "runner_backend": "agent_memory",
+    "runtime_baseline_line": "Runtime Baseline equivalence: TRANSITION; baseline=agent-memory-runtime-baseline-v6; declared_successor=agent-memory-runtime-baseline-v7 (issue #674); protected surface = frozen e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1 + 28 declared blobs; deltas=identity.public_contract_version 1.6.0->1.8.0; candidate=HEAD",
+    "runtime_baseline_state": "TRANSITION",
+    "source_blobs": {
+      "reference/amb_mem0_explicit_bridge.py": "ce41b1f5766b99cb968b798be3ad6d37c3283228",
+      "reference/longmemeval_mem0_explicit_bridge.py": "08366b72ac0d76fdc0754a8182e3b6fd61cb1912",
+      "reference/run_longmemeval.py": "6b9c237380f1d527e564161c2dac7fe32ada0ef9"
+    },
+    "subset_size": "0",
+    "upstream_revision": "9e0b455f4ef0e2ab8f2e582289761153549043fc",
+    "workflow_run_id": "50535406844"
+  },
+  "workflow_run_id": "50535406844"
+}
