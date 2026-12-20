@@ -1,0 +1,39 @@
+{
+  "version": "597-independent-synthetic-v1",
+  "notes": "Invented laboratory, art inventory, and catalog examples with no benchmark source. Human context and expected review outputs are synthetic. No adjudication implied for real benchmark items.",
+  "label_pairs": [
+    {"gold": "anemometer", "prediction": "wind gauge", "field": "value", "category": "unique_whole_label_synset_review", "context": "Instrument classes in a catalog; the two ordinary terms denote the same class here."},
+    {"gold": "cardiopathy", "prediction": "heart disease", "field": "property", "category": "unique_whole_label_synset_review", "context": "A controlled schema explicitly defines these labels as names for the same condition category."},
+    {"gold": "automobile", "prediction": "car", "field": "value", "category": "ambiguous_whole_label_synset_review", "context": "Car could refer to a rail vehicle; a shared sense does not uniquely resolve a context-free label."},
+    {"gold": "sofa", "prediction": "couch", "field": "value", "category": "ambiguous_whole_label_synset_review", "context": "A furniture catalog context might establish equivalence, but generic lexical evidence alone cannot."},
+    {"gold": "painting", "prediction": "paintings", "field": "property", "category": "morphology_review", "context": "Potentially harmless relation-key morphology only if an independently specified schema establishes a single relation."},
+    {"gold": "painting", "prediction": "paintings", "field": "value", "category": "morphology_review", "context": "A count distinction can be meaningful in an inventory. Do not accept this as harmless automatically."},
+    {"gold": "tooth", "prediction": "teeth", "field": "value", "category": "morphology_review", "context": "Irregular number inflection; potentially changed cardinality."},
+    {"gold": "axis", "prediction": "axes", "field": "value", "category": "morphology_review", "context": "Ambiguous plural could belong to other lexical roots too."},
+    {"gold": "happy", "prediction": "happier", "field": "value", "category": "morphology_review", "context": "Comparative degree changes information; not semantic equivalence."},
+    {"gold": "increase", "prediction": "decrease", "field": "property", "category": "no_shared_whole_label_evidence", "context": "Opposite directional relation."},
+    {"gold": "cat", "prediction": "animal", "field": "value", "category": "no_shared_whole_label_evidence", "context": "Broader category is not equivalent."},
+    {"gold": "arrive", "prediction": "arrival", "field": "property", "category": "no_shared_whole_label_evidence", "context": "Cross-part-of-speech derivation is not, by itself, a frame-preserving relation mapping."},
+    {"gold": "amber", "prediction": "Amber", "field": "value", "category": "outside_lexical_scope", "context": "Named entity or common noun may differ by case; no case-folding."},
+    {"gold": "4", "prediction": "four", "field": "value", "category": "outside_lexical_scope", "context": "Numeric spelling normalization is outside this lexical method."},
+    {"gold": "DISPLAY   COLOR", "prediction": "display_color", "field": "property", "category": "representation_equal", "context": "Property presentation only under prior frozen canonical convention."},
+    {"gold": "scarlet cloth", "prediction": "crimson cloth", "field": "value", "category": "no_shared_whole_label_evidence", "context": "Token-by-token lexical matching is forbidden; full phrase has no shared exact dictionary sense."}
+  ],
+  "pair_cases": [
+    {"id": "exact", "gold": ["catalog", "instrument", "anemometer"], "prediction": ["catalog", "instrument", "anemometer"], "category": "representation_only", "literal": true},
+    {"id": "synonym", "gold": ["catalog", "instrument", "anemometer"], "prediction": ["catalog", "instrument", "wind gauge"], "category": "lexical_review_required", "field": "value", "field_category": "unique_whole_label_synset_review"},
+    {"id": "morphology", "gold": ["atlas", "painting", "seascape"], "prediction": ["atlas", "paintings", "seascape"], "category": "lexical_review_required", "field": "property", "field_category": "morphology_review"},
+    {"id": "malformed", "gold": ["catalog", "instrument", "anemometer"], "prediction": ["catalog", "the", "anemometer"], "category": "structural_or_scope_review", "reason": "malformed_property_candidate"},
+    {"id": "boundary-shift", "gold": ["supplier", "material", "polished brass"], "prediction": ["supplier", "polished", "brass"], "category": "structural_or_scope_review", "reason": "value_prefix_consumed_as_property_candidate"},
+    {"id": "truncated", "gold": ["supplier", "material", "polished brass"], "prediction": ["supplier", "material", "brass"], "category": "structural_or_scope_review", "reason": "value_truncation_candidate"},
+    {"id": "bleed", "gold": ["supplier", "material", "brass"], "prediction": ["supplier", "material", "brass from tomorrow's invoice"], "category": "structural_or_scope_review", "reason": "value_bleed_candidate"},
+    {"id": "question-suffix", "gold": ["supplier", "material", "brass"], "prediction": ["supplier", "material", "brass; could you call?"], "category": "structural_or_scope_review", "reason": "added_question_or_request_marker_review"},
+    {"id": "embedded-request", "gold": ["supplier", "material", "polished brass"], "prediction": ["supplier", "material", "polished; please call me, brass"], "category": "structural_or_scope_review", "reason": "added_question_or_request_marker_review"},
+    {"id": "embedded-question", "gold": ["supplier", "material", "polished brass"], "prediction": ["supplier", "material", "polished, what color? brass"], "category": "structural_or_scope_review", "reason": "added_question_or_request_marker_review"},
+    {"id": "literal-title", "gold": ["gallery", "title", "Who are we?"], "prediction": ["gallery", "title", "Who are we?"], "category": "representation_only", "literal": true},
+    {"id": "entity-change", "gold": ["catalog", "instrument", "anemometer"], "prediction": ["warehouse", "instrument", "wind gauge"], "category": "structural_or_scope_review", "reason": "entity_semantics_unresolved"},
+    {"id": "negation", "gold": ["catalog", "instrument", "anemometer"], "prediction": ["catalog", "instrument", "wind gauge"], "polarity": "negated", "category": "structural_or_scope_review", "reason": "polarity_review_required"},
+    {"id": "unsafe-lexical-rescue", "gold": ["catalog", "instrument", "anemometer"], "prediction": ["catalog", "2", "wind gauge"], "category": "structural_or_scope_review", "reason": "malformed_property_candidate"},
+    {"id": "malformed-triple", "gold": ["catalog", "instrument", "anemometer"], "prediction": ["catalog", "instrument", ""], "category": "structural_or_scope_review"}
+  ]
+}
