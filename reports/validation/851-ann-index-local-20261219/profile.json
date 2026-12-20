@@ -1,0 +1,34 @@
+{
+  "profile": "issue-851-synthetic-ann-19k-v1",
+  "base_commit": "02204983b9889bdecde46cd4aead370b2e0712b9",
+  "authority_effect": "none",
+  "scope": "index-only synthetic, no model execution, no benchmark gold or text",
+  "frozen_lane_metadata_reference": {
+    "amb-precisionmembench-retrieval-v6": "f25355d0c0f3462c148d40da1dfb7812943f90e5",
+    "longmemeval-s-retrieval-parity-v6": "1c0f9b93d451a43e032c9e2fd09bf45c451699e6"
+  },
+  "libraries": {"faiss-cpu": "1.16.1", "numpy": "2.4.6", "packaging": "26.3"},
+  "dimensions": 384,
+  "documents": 19000,
+  "queries": 256,
+  "clusters": 128,
+  "document_noise": 0.6,
+  "query_noise": 0.9,
+  "seed": 85120261219,
+  "metric": "inner_product_on_l2_normalized_float32",
+  "k": [1, 3, 5, 10, 30, 50],
+  "threads": 1,
+  "warmup_queries": 16,
+  "repetitions": 3,
+  "index_settings": {
+    "flat": {},
+    "hnsw": {"M": 32, "efConstruction": 128, "efSearch": 128},
+    "ivf": {"nlist": 128, "nprobe": 16, "train_rows": 19000, "seed": 851, "niter": 20}
+  },
+  "index_order": [
+    ["flat", "hnsw", "ivf"],
+    ["ivf", "flat", "hnsw"],
+    ["hnsw", "ivf", "flat"]
+  ],
+  "decision_rule": "For this synthetic profile, candidate recommendation requires mean overlap recall@10 >= 0.95 and recall@50 >= 0.90 with lower median single-query latency than exact flat. If both qualify retain both as options and compare build cost, p95 latency, bytes. No default index decision or accepted lane change from synthetic evidence."
+}
