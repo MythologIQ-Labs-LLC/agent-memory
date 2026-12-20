@@ -1,0 +1,10 @@
+test_deterministic_distinct_queries (test_benchmark.AnnProfileTests.test_deterministic_distinct_queries) ... ok
+test_distinct_shape_refuses (test_benchmark.AnnProfileTests.test_distinct_shape_refuses) ... ok
+test_invalid_norm_refuses (test_benchmark.AnnProfileTests.test_invalid_norm_refuses) ... ok
+test_invalid_result_rows (test_benchmark.AnnProfileTests.test_invalid_result_rows) ... ok
+test_overlap_at_ordered_prefix (test_benchmark.AnnProfileTests.test_overlap_at_ordered_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+OK
