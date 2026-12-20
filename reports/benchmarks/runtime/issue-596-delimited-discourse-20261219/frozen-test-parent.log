@@ -1,0 +1,246 @@
+test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) ... 
+  test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Yes, I prefer peppermint tea.') ... FAIL
+  test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Well, my office is upstairs.') ... FAIL
+  test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Okay, we grow basil.') ... FAIL
+  test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Oh, the trail is muddy.') ... FAIL
+  test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Wow, my printer works reliably.') ... FAIL
+  test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Yeah, okay, I collect stamps.') ... FAIL
+  test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Well, I currently work in research.') ... FAIL
+test_explicit_exclusions_dont_create_unsupported_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_exclusions_dont_create_unsupported_proposition) ... ok
+test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) ... 
+  test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Yes, I prefer peppermint tea.') ... FAIL
+  test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Well, my office is upstairs.') ... FAIL
+  test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Okay, we grow basil.') ... FAIL
+  test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Oh, the trail is muddy.') ... FAIL
+  test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Wow, my printer works reliably.') ... FAIL
+  test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Yeah, okay, I collect stamps.') ... FAIL
+  test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Well, I currently work in research.') ... FAIL
+
+======================================================================
+FAIL: test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Yes, I prefer peppermint tea.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 58, in test_explicit_assertions_match_unprefaced_proposition
+    self.assertEqual(actual["proposition"], expected["proposition"])
+AssertionError: {'status': 'unknown', 'reason': 'no_parseable_affirme[27 chars]one'} != {'status': 'known', 'entity': 'speaker', 'property': [55 chars]ted'}
+- {'basis': 'none',
+-  'reason': 'no_parseable_affirmed_proposition',
++ {'basis': 'interpreted',
++  'entity': 'speaker',
++  'property': 'prefer',
+-  'status': 'unknown'}
+?             --      ^
+
++  'status': 'known',
+?                   ^
+
++  'value': 'peppermint tea'}
+
+======================================================================
+FAIL: test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Well, my office is upstairs.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 58, in test_explicit_assertions_match_unprefaced_proposition
+    self.assertEqual(actual["proposition"], expected["proposition"])
+AssertionError: {'status': 'unknown', 'reason': 'no_parseable_affirme[27 chars]one'} != {'status': 'known', 'entity': 'speaker', 'property': [52 chars]ted'}
+- {'basis': 'none',
+-  'reason': 'no_parseable_affirmed_proposition',
++ {'basis': 'interpreted',
++  'entity': 'speaker',
++  'property': 'office be',
+-  'status': 'unknown'}
+?             --      ^
+
++  'status': 'known',
+?                   ^
+
++  'value': 'upstairs'}
+
+======================================================================
+FAIL: test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Okay, we grow basil.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 58, in test_explicit_assertions_match_unprefaced_proposition
+    self.assertEqual(actual["proposition"], expected["proposition"])
+AssertionError: {'status': 'unknown', 'reason': 'no_parseable_affirme[27 chars]one'} != {'status': 'known', 'entity': 'speaker_group', 'prope[50 chars]ted'}
+- {'basis': 'none',
+-  'reason': 'no_parseable_affirmed_proposition',
++ {'basis': 'interpreted',
++  'entity': 'speaker_group',
++  'property': 'grow',
+-  'status': 'unknown'}
+?             --      ^
+
++  'status': 'known',
+?                   ^
+
++  'value': 'basil'}
+
+======================================================================
+FAIL: test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Oh, the trail is muddy.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 58, in test_explicit_assertions_match_unprefaced_proposition
+    self.assertEqual(actual["proposition"], expected["proposition"])
+AssertionError: {'status': 'unknown', 'reason': 'no_parseable_affirme[27 chars]one'} != {'status': 'known', 'entity': 'trail', 'property': 'b[40 chars]ted'}
+- {'basis': 'none',
+-  'reason': 'no_parseable_affirmed_proposition',
++ {'basis': 'interpreted',
++  'entity': 'trail',
++  'property': 'be',
+-  'status': 'unknown'}
+?             --      ^
+
++  'status': 'known',
+?                   ^
+
++  'value': 'muddy'}
+
+======================================================================
+FAIL: test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Wow, my printer works reliably.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 58, in test_explicit_assertions_match_unprefaced_proposition
+    self.assertEqual(actual["proposition"], expected["proposition"])
+AssertionError: {'status': 'unknown', 'reason': 'no_parseable_affirme[27 chars]one'} != {'status': 'known', 'entity': 'speaker', 'property': [55 chars]ted'}
+- {'basis': 'none',
+-  'reason': 'no_parseable_affirmed_proposition',
++ {'basis': 'interpreted',
++  'entity': 'speaker',
++  'property': 'printer work',
+-  'status': 'unknown'}
+?             --      ^
+
++  'status': 'known',
+?                   ^
+
++  'value': 'reliably'}
+
+======================================================================
+FAIL: test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Yeah, okay, I collect stamps.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 58, in test_explicit_assertions_match_unprefaced_proposition
+    self.assertEqual(actual["proposition"], expected["proposition"])
+AssertionError: {'status': 'unknown', 'reason': 'no_parseable_affirme[27 chars]one'} != {'status': 'known', 'entity': 'speaker', 'property': [48 chars]ted'}
+- {'basis': 'none',
+-  'reason': 'no_parseable_affirmed_proposition',
++ {'basis': 'interpreted',
++  'entity': 'speaker',
++  'property': 'collect',
+-  'status': 'unknown'}
+?             --      ^
+
++  'status': 'known',
+?                   ^
+
++  'value': 'stamps'}
+
+======================================================================
+FAIL: test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) (text='Well, I currently work in research.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 58, in test_explicit_assertions_match_unprefaced_proposition
+    self.assertEqual(actual["proposition"], expected["proposition"])
+AssertionError: {'status': 'unknown', 'reason': 'no_parseable_affirme[27 chars]one'} != {'status': 'known', 'entity': 'speaker', 'property': [50 chars]ted'}
+- {'basis': 'none',
+-  'reason': 'no_parseable_affirmed_proposition',
++ {'basis': 'interpreted',
++  'entity': 'speaker',
++  'property': 'work in',
+-  'status': 'unknown'}
+?             --      ^
+
++  'status': 'known',
+?                   ^
+
++  'value': 'research'}
+
+======================================================================
+FAIL: test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Yes, I prefer peppermint tea.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 83, in test_repeatability_and_versioned_persisted_form
+    self.assertEqual(first["proposition"]["status"], "known")
+AssertionError: 'unknown' != 'known'
+- unknown
+? --
++ known
+
+
+======================================================================
+FAIL: test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Well, my office is upstairs.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 83, in test_repeatability_and_versioned_persisted_form
+    self.assertEqual(first["proposition"]["status"], "known")
+AssertionError: 'unknown' != 'known'
+- unknown
+? --
++ known
+
+
+======================================================================
+FAIL: test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Okay, we grow basil.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 83, in test_repeatability_and_versioned_persisted_form
+    self.assertEqual(first["proposition"]["status"], "known")
+AssertionError: 'unknown' != 'known'
+- unknown
+? --
++ known
+
+
+======================================================================
+FAIL: test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Oh, the trail is muddy.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 83, in test_repeatability_and_versioned_persisted_form
+    self.assertEqual(first["proposition"]["status"], "known")
+AssertionError: 'unknown' != 'known'
+- unknown
+? --
++ known
+
+
+======================================================================
+FAIL: test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Wow, my printer works reliably.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 83, in test_repeatability_and_versioned_persisted_form
+    self.assertEqual(first["proposition"]["status"], "known")
+AssertionError: 'unknown' != 'known'
+- unknown
+? --
++ known
+
+
+======================================================================
+FAIL: test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Yeah, okay, I collect stamps.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 83, in test_repeatability_and_versioned_persisted_form
+    self.assertEqual(first["proposition"]["status"], "known")
+AssertionError: 'unknown' != 'known'
+- unknown
+? --
++ known
+
+
+======================================================================
+FAIL: test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) (text='Well, I currently work in research.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "reference/tests/test_596_discourse_recognition.py", line 83, in test_repeatability_and_versioned_persisted_form
+    self.assertEqual(first["proposition"]["status"], "known")
+AssertionError: 'unknown' != 'known'
+- unknown
+? --
++ known
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.017s
+
+FAILED (failures=14)

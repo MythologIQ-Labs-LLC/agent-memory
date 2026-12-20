@@ -1,0 +1,862 @@
+{
+  "all_items_diagnostic_not_population_estimate": {
+    "failure_counts": {
+      "aspect_mismatch": 6,
+      "aspect_over_classification": 5,
+      "coexistence_as_replacement": 1,
+      "unknown_promoted_to_known": 26,
+      "wrong_slot": 60
+    },
+    "items_evaluated": 268,
+    "known_slot_value_precision": 0.0,
+    "status_confusion": {
+      "ambiguous": {
+        "ambiguous": 21,
+        "known": 9,
+        "unknown": 5
+      },
+      "known": {
+        "ambiguous": 80,
+        "known": 60,
+        "unknown": 8
+      },
+      "unknown": {
+        "ambiguous": 5,
+        "known": 17,
+        "unknown": 63
+      }
+    },
+    "status_metrics": {
+      "ambiguous": {
+        "gold": 35,
+        "precision": 0.198113,
+        "predicted": 106,
+        "recall": 0.6,
+        "true_positive": 21
+      },
+      "known": {
+        "gold": 148,
+        "precision": 0.697674,
+        "predicted": 86,
+        "recall": 0.405405,
+        "true_positive": 60
+      },
+      "unknown": {
+        "gold": 85,
+        "precision": 0.828947,
+        "predicted": 76,
+        "recall": 0.741176,
+        "true_positive": 63
+      }
+    }
+  },
+  "artifact_note": "Raw natural-data predictions not duplicated. Both full prediction and score bytes can be reproduced from the exact commits; published receipt contains exact SHA-256 identities plus complete Part R and separate Part S metrics.",
+  "authority_effect": "none",
+  "base_parent": "af759795c69a09bba1604b4cc4c979050fc7b2ce",
+  "branch": "implementation/596-delimited-discourse-recognition-20261219-no-ci",
+  "byte_identical_parent_candidate": {
+    "predictions": true,
+    "report": true
+  },
+  "candidate_tests_blob": "c172ac2e80b529a9335b838f76d70ae1e0a9a297",
+  "closure_gate": "open; no material known-recall improvement against immediate parent; existing seven Part R unknown promotions and strict slot/value zero stay; formal independent review and external retrieval evidence not run",
+  "deterministic_replay_identical": true,
+  "environment": {
+    "pinned_dependencies": {
+      "agent-manifest": "0.12.0",
+      "agentrust-trace": "0.10.0",
+      "cryptography": "50.0.1",
+      "jsonschema": "4.26.0",
+      "pyyaml": "6.0.3",
+      "rfc8785": "0.1.4"
+    },
+    "python": "3.12.16"
+  },
+  "gold": {
+    "accepted_at": "2026-09-28T14:02:38Z",
+    "accepted_by": "Knapp-Kevin",
+    "accepted_source": {
+      "annotation_set": "proposition-semantics-draft-annotations-v5",
+      "file": "draft-annotations-v5.json",
+      "sha256": "bb336e72281b64dbdd090447194a67f0638b820a4adb18f1463d24c77859aec7"
+    },
+    "item_count": 268,
+    "manifest": "reference/fixtures/benchmarks/proposition-semantics/gold-v1.json",
+    "manifest_sha256": "2c856003793cb7d4f70d61ed8ff268b76d8e60bc3b0b6a76b844d43ee79b704a",
+    "review_id": 5339771805
+  },
+  "inputs": {
+    "gold-v1.json": "2c856003793cb7d4f70d61ed8ff268b76d8e60bc3b0b6a76b844d43ee79b704a",
+    "property-aliases-gold-v1.json": "fbf9bb93e1f8bf6ca987b86823286e69137f40add938f77ddf1e7485e85fa913",
+    "sample-v1.json": "b1957ca4ff95c3b8a227b8b75f74327911172305cf770c927d56091e7fedd8d3"
+  },
+  "issue": 596,
+  "main_and_frozen_v7_mutated": false,
+  "neighboring_suites": {
+    "test_597*.py": {
+      "candidate": {
+        "failed": 1,
+        "failure_signatures": [
+          "FAIL: test_unrelated_write_interpretations_match_v6 (test_597_v6_noninterference.V6BoundaryNoninterferenceTests.test_unrelated_write_interpretations_match_v6) (text='My inventory has 24 units.')"
+        ],
+        "log_sha256": "0484508e3da67873555abee64212466384d0b4b7c42968eddf2957d284d17c85",
+        "passed": 67,
+        "tests": 68
+      },
+      "parent": {
+        "failed": 1,
+        "failure_signatures": [
+          "FAIL: test_unrelated_write_interpretations_match_v6 (test_597_v6_noninterference.V6BoundaryNoninterferenceTests.test_unrelated_write_interpretations_match_v6) (text='My inventory has 24 units.')"
+        ],
+        "log_sha256": "2ebe10927b1cb22d640a1da675fead12adb7a74f93a0e0477de4363535bbff81",
+        "passed": 67,
+        "tests": 68
+      }
+    },
+    "test_proposition*.py": {
+      "candidate": {
+        "failed": 0,
+        "failure_signatures": [],
+        "log_sha256": "33eca2adf917c0266a9ed1656db78934651112cfcc7c8ca0d56ece9c22b230f3",
+        "passed": 59,
+        "tests": 59
+      },
+      "parent": {
+        "failed": 0,
+        "failure_signatures": [],
+        "log_sha256": "cb33b975d8f6b3bc3bdd953d52952ce8a1db82c224c32861d4102e5dfa00b2b6",
+        "passed": 59,
+        "tests": 59
+      }
+    },
+    "test_temporal_query_intent*.py": {
+      "candidate": {
+        "failed": 0,
+        "failure_signatures": [],
+        "log_sha256": "ea6162c0a78b48e9901172d64502947c028424801efdb43d99dbbd92047c5cd5",
+        "passed": 21,
+        "tests": 21
+      },
+      "parent": {
+        "failed": 0,
+        "failure_signatures": [],
+        "log_sha256": "ba83d07d09ade29cfa51fd9e659249c49d94dd6cf15a42d746f24406cf2d14e5",
+        "passed": 21,
+        "tests": 21
+      }
+    },
+    "test_typed_propositions.py": {
+      "candidate": {
+        "failed": 2,
+        "failure_signatures": [
+          "FAIL: test_flags_default_false_and_record_is_persisted (test_typed_propositions.DeclarationValidationTests.test_flags_default_false_and_record_is_persisted)",
+          "FAIL: test_write_semantics_bytes_equal_v5 (test_typed_propositions.ExtractorOffByteIdentityTests.test_write_semantics_bytes_equal_v5)"
+        ],
+        "log_sha256": "24646cbfdde3fb75ed750b0f00d9fac7d0065fde15163070e4e1422f30610349",
+        "passed": 37,
+        "tests": 39
+      },
+      "parent": {
+        "failed": 2,
+        "failure_signatures": [
+          "FAIL: test_flags_default_false_and_record_is_persisted (test_typed_propositions.DeclarationValidationTests.test_flags_default_false_and_record_is_persisted)",
+          "FAIL: test_write_semantics_bytes_equal_v5 (test_typed_propositions.ExtractorOffByteIdentityTests.test_write_semantics_bytes_equal_v5)"
+        ],
+        "log_sha256": "4e3cd85bbbf82e1f1637863cb394929b27429b819710fa6633f88f5a3b42a26f",
+        "passed": 37,
+        "tests": 39
+      }
+    },
+    "test_write_temporal_aspect*.py": {
+      "candidate": {
+        "failed": 6,
+        "failure_signatures": [
+          "FAIL: test_every_frozen_case (test_write_temporal_aspect_contract.WriteTemporalAspectContractTests.test_every_frozen_case) (case='C4-assertion-kept-question-ignored')",
+          "FAIL: test_interpreter_identity (test_write_temporal_aspect_contract.WriteTemporalAspectContractTests.test_interpreter_identity)",
+          "FAIL: test_every_non_aspect_field_matches_interpreter_1_0_0 (test_write_temporal_aspect_v1_1.NoCollateralChangeTests.test_every_non_aspect_field_matches_interpreter_1_0_0)",
+          "FAIL: test_1_0_0_facts_stay_1_0_0_across_reopen (test_write_temporal_aspect_v1_1.PersistenceAndVersionTests.test_1_0_0_facts_stay_1_0_0_across_reopen)",
+          "FAIL: test_classifier_version_is_not_bumped (test_write_temporal_aspect_v1_1.PersistenceAndVersionTests.test_classifier_version_is_not_bumped)",
+          "FAIL: test_scope_diagnostic_is_not_persisted (test_write_temporal_aspect_v1_1.PersistenceAndVersionTests.test_scope_diagnostic_is_not_persisted)"
+        ],
+        "log_sha256": "3168a19ec257b276346ec8b1dd49fb029f85703991fa663d74196b6a8e098480",
+        "passed": 8,
+        "tests": 14
+      },
+      "parent": {
+        "failed": 6,
+        "failure_signatures": [
+          "FAIL: test_every_frozen_case (test_write_temporal_aspect_contract.WriteTemporalAspectContractTests.test_every_frozen_case) (case='C4-assertion-kept-question-ignored')",
+          "FAIL: test_interpreter_identity (test_write_temporal_aspect_contract.WriteTemporalAspectContractTests.test_interpreter_identity)",
+          "FAIL: test_every_non_aspect_field_matches_interpreter_1_0_0 (test_write_temporal_aspect_v1_1.NoCollateralChangeTests.test_every_non_aspect_field_matches_interpreter_1_0_0)",
+          "FAIL: test_1_0_0_facts_stay_1_0_0_across_reopen (test_write_temporal_aspect_v1_1.PersistenceAndVersionTests.test_1_0_0_facts_stay_1_0_0_across_reopen)",
+          "FAIL: test_classifier_version_is_not_bumped (test_write_temporal_aspect_v1_1.PersistenceAndVersionTests.test_classifier_version_is_not_bumped)",
+          "FAIL: test_scope_diagnostic_is_not_persisted (test_write_temporal_aspect_v1_1.PersistenceAndVersionTests.test_scope_diagnostic_is_not_persisted)"
+        ],
+        "log_sha256": "3ae101a5100245b451e85a68adfad66a1d768719a38c2dc7fb91361d8eb3ac8f",
+        "passed": 8,
+        "tests": 14
+      }
+    },
+    "test_write_time_proposition_semantics.py": {
+      "candidate": {
+        "failed": 0,
+        "failure_signatures": [],
+        "log_sha256": "2aa418030d43fd9922d96263004368999ce7559a7b257b2416d9b3c2602dacd4",
+        "passed": 35,
+        "tests": 35
+      },
+      "parent": {
+        "failed": 0,
+        "failure_signatures": [],
+        "log_sha256": "d227bd9e5335addde95440baf39436c584a6d7a82f64de270148c8dfc43a60ae",
+        "passed": 35,
+        "tests": 35
+      }
+    }
+  },
+  "neighboring_totals_each": {
+    "inherited_failures": 9,
+    "passed": 227,
+    "tests": 236
+  },
+  "new_controls": {
+    "candidate_failures": 0,
+    "candidate_log_sha256": "70b8edca60447809272119d6a00c42ab791358cb8a4ba9ebbd0fd9ec695cb7e2",
+    "candidate_test_methods": 4,
+    "frozen_parent_failed_subtests": 14,
+    "frozen_parent_test_methods": 3,
+    "log_note": "Parent synthetic test traceback paths normalized to repository-relative names; score and prediction hashes are unmodified raw output.",
+    "no_promotion_controls": 23,
+    "parent_log_sha256": "9686e82d99fde65ae16b51edee0e895dbb46840a015f70112a6d382f4b3baf28",
+    "positive_pairs": 7
+  },
+  "ordinary_persistence": {
+    "authority_effect": "none",
+    "both_committed": true,
+    "explicit_same_value": true,
+    "interpreter": {
+      "ref": "agent-memory-deterministic-write-semantics",
+      "version": "1.2.0"
+    },
+    "no_proposal": true,
+    "original_current_identity_unchanged": true,
+    "proposition": {
+      "basis": "interpreted",
+      "entity": "speaker",
+      "property": "prefer",
+      "status": "known",
+      "value": "peppermint tea"
+    },
+    "relation_classifications": [
+      "same_value"
+    ],
+    "reopen_identical": true
+  },
+  "ordinary_persistence_replay_sha256": "10f6c6126b9e37fbc3f5770b56ba6b286628cab0c198647ecda3904e253e276c",
+  "ordinary_persistence_script_sha256": "bff0e94daa0f60b8d725613d47e89c2b5b430b5b095171d1afb67ea6cbf3f344",
+  "part_R": {
+    "failure_counts": {
+      "aspect_mismatch": 2,
+      "unknown_promoted_to_known": 7,
+      "wrong_slot": 25
+    },
+    "items_evaluated": 100,
+    "known_slot_value_precision": 0.0,
+    "status_confusion": {
+      "ambiguous": {
+        "ambiguous": 9,
+        "known": 4
+      },
+      "known": {
+        "ambiguous": 27,
+        "known": 25,
+        "unknown": 2
+      },
+      "unknown": {
+        "ambiguous": 2,
+        "known": 3,
+        "unknown": 28
+      }
+    },
+    "status_metrics": {
+      "ambiguous": {
+        "gold": 13,
+        "precision": 0.236842,
+        "predicted": 38,
+        "recall": 0.692308,
+        "true_positive": 9
+      },
+      "known": {
+        "gold": 54,
+        "precision": 0.78125,
+        "predicted": 32,
+        "recall": 0.462963,
+        "true_positive": 25
+      },
+      "unknown": {
+        "gold": 33,
+        "precision": 0.933333,
+        "predicted": 30,
+        "recall": 0.848485,
+        "true_positive": 28
+      }
+    }
+  },
+  "part_S_by_stratum": {
+    "change_language": {
+      "failure_counts": {
+        "aspect_over_classification": 3,
+        "unknown_promoted_to_known": 3,
+        "wrong_slot": 2
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "ambiguous": 1,
+          "known": 1
+        },
+        "known": {
+          "ambiguous": 4,
+          "known": 2
+        },
+        "unknown": {
+          "ambiguous": 1,
+          "known": 2,
+          "unknown": 3
+        }
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 2,
+          "precision": 0.166667,
+          "predicted": 6,
+          "recall": 0.5,
+          "true_positive": 1
+        },
+        "known": {
+          "gold": 6,
+          "precision": 0.4,
+          "predicted": 5,
+          "recall": 0.333333,
+          "true_positive": 2
+        },
+        "unknown": {
+          "gold": 6,
+          "precision": 1.0,
+          "predicted": 3,
+          "recall": 0.5,
+          "true_positive": 3
+        }
+      }
+    },
+    "coexistence_language": {
+      "failure_counts": {
+        "aspect_mismatch": 2,
+        "coexistence_as_replacement": 1,
+        "wrong_slot": 2
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "ambiguous": 1
+        },
+        "known": {
+          "ambiguous": 6,
+          "known": 2
+        },
+        "unknown": {
+          "unknown": 5
+        }
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 1,
+          "precision": 0.142857,
+          "predicted": 7,
+          "recall": 1.0,
+          "true_positive": 1
+        },
+        "known": {
+          "gold": 8,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 0.25,
+          "true_positive": 2
+        },
+        "unknown": {
+          "gold": 5,
+          "precision": 1.0,
+          "predicted": 5,
+          "recall": 1.0,
+          "true_positive": 5
+        }
+      }
+    },
+    "employment": {
+      "failure_counts": {
+        "unknown_promoted_to_known": 2,
+        "wrong_slot": 1
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "ambiguous": 1,
+          "known": 1
+        },
+        "known": {
+          "ambiguous": 7,
+          "known": 1,
+          "unknown": 2
+        },
+        "unknown": {
+          "known": 1,
+          "unknown": 1
+        }
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 2,
+          "precision": 0.125,
+          "predicted": 8,
+          "recall": 0.5,
+          "true_positive": 1
+        },
+        "known": {
+          "gold": 10,
+          "precision": 0.333333,
+          "predicted": 3,
+          "recall": 0.1,
+          "true_positive": 1
+        },
+        "unknown": {
+          "gold": 2,
+          "precision": 0.333333,
+          "predicted": 3,
+          "recall": 0.5,
+          "true_positive": 1
+        }
+      }
+    },
+    "hedging": {
+      "failure_counts": {
+        "wrong_slot": 5
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "unknown": 1
+        },
+        "known": {
+          "ambiguous": 4,
+          "known": 5
+        },
+        "unknown": {
+          "unknown": 4
+        }
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 1,
+          "precision": 0.0,
+          "predicted": 4,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "known": {
+          "gold": 9,
+          "precision": 1.0,
+          "predicted": 5,
+          "recall": 0.555556,
+          "true_positive": 5
+        },
+        "unknown": {
+          "gold": 4,
+          "precision": 0.8,
+          "predicted": 5,
+          "recall": 1.0,
+          "true_positive": 4
+        }
+      }
+    },
+    "past_habitual": {
+      "failure_counts": {
+        "aspect_mismatch": 1,
+        "aspect_over_classification": 1,
+        "wrong_slot": 2
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "unknown": 1
+        },
+        "known": {
+          "ambiguous": 5,
+          "known": 2
+        },
+        "unknown": {
+          "unknown": 6
+        }
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 1,
+          "precision": 0.0,
+          "predicted": 5,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "known": {
+          "gold": 7,
+          "precision": 1.0,
+          "predicted": 2,
+          "recall": 0.285714,
+          "true_positive": 2
+        },
+        "unknown": {
+          "gold": 6,
+          "precision": 0.857143,
+          "predicted": 7,
+          "recall": 1.0,
+          "true_positive": 6
+        }
+      }
+    },
+    "preference": {
+      "failure_counts": {
+        "wrong_slot": 5
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "ambiguous": 1,
+          "unknown": 1
+        },
+        "known": {
+          "ambiguous": 7,
+          "known": 5
+        },
+        "unknown": {}
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 2,
+          "precision": 0.125,
+          "predicted": 8,
+          "recall": 0.5,
+          "true_positive": 1
+        },
+        "known": {
+          "gold": 12,
+          "precision": 1.0,
+          "predicted": 5,
+          "recall": 0.416667,
+          "true_positive": 5
+        },
+        "unknown": {
+          "gold": 0,
+          "precision": 0.0,
+          "predicted": 1,
+          "recall": null,
+          "true_positive": 0
+        }
+      }
+    },
+    "present_current": {
+      "failure_counts": {
+        "unknown_promoted_to_known": 1,
+        "wrong_slot": 1
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "unknown": 1
+        },
+        "known": {
+          "ambiguous": 6,
+          "known": 1,
+          "unknown": 1
+        },
+        "unknown": {
+          "known": 1,
+          "unknown": 4
+        }
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 1,
+          "precision": 0.0,
+          "predicted": 6,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "known": {
+          "gold": 8,
+          "precision": 0.5,
+          "predicted": 2,
+          "recall": 0.125,
+          "true_positive": 1
+        },
+        "unknown": {
+          "gold": 5,
+          "precision": 0.666667,
+          "predicted": 6,
+          "recall": 0.8,
+          "true_positive": 4
+        }
+      }
+    },
+    "proper_noun_subject": {
+      "failure_counts": {
+        "aspect_over_classification": 1,
+        "unknown_promoted_to_known": 2,
+        "wrong_slot": 1
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "ambiguous": 4
+        },
+        "known": {
+          "ambiguous": 2,
+          "known": 1,
+          "unknown": 2
+        },
+        "unknown": {
+          "ambiguous": 1,
+          "known": 2,
+          "unknown": 2
+        }
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 4,
+          "precision": 0.571429,
+          "predicted": 7,
+          "recall": 1.0,
+          "true_positive": 4
+        },
+        "known": {
+          "gold": 5,
+          "precision": 0.333333,
+          "predicted": 3,
+          "recall": 0.2,
+          "true_positive": 1
+        },
+        "unknown": {
+          "gold": 5,
+          "precision": 0.5,
+          "predicted": 4,
+          "recall": 0.4,
+          "true_positive": 2
+        }
+      }
+    },
+    "prospective": {
+      "failure_counts": {
+        "aspect_mismatch": 1,
+        "wrong_slot": 3
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "ambiguous": 1,
+          "unknown": 1
+        },
+        "known": {
+          "ambiguous": 5,
+          "known": 3,
+          "unknown": 1
+        },
+        "unknown": {
+          "ambiguous": 1,
+          "unknown": 2
+        }
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 2,
+          "precision": 0.142857,
+          "predicted": 7,
+          "recall": 0.5,
+          "true_positive": 1
+        },
+        "known": {
+          "gold": 9,
+          "precision": 1.0,
+          "predicted": 3,
+          "recall": 0.333333,
+          "true_positive": 3
+        },
+        "unknown": {
+          "gold": 3,
+          "precision": 0.5,
+          "predicted": 4,
+          "recall": 0.666667,
+          "true_positive": 2
+        }
+      }
+    },
+    "residence_location": {
+      "failure_counts": {
+        "unknown_promoted_to_known": 2,
+        "wrong_slot": 3
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "known": 1
+        },
+        "known": {
+          "ambiguous": 5,
+          "known": 3
+        },
+        "unknown": {
+          "known": 1,
+          "unknown": 4
+        }
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 1,
+          "precision": 0.0,
+          "predicted": 5,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "known": {
+          "gold": 8,
+          "precision": 0.6,
+          "predicted": 5,
+          "recall": 0.375,
+          "true_positive": 3
+        },
+        "unknown": {
+          "gold": 5,
+          "precision": 1.0,
+          "predicted": 4,
+          "recall": 0.8,
+          "true_positive": 4
+        }
+      }
+    },
+    "simple_first_person_statement": {
+      "failure_counts": {
+        "unknown_promoted_to_known": 7,
+        "wrong_slot": 7
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "known": 2
+        },
+        "known": {
+          "known": 7
+        },
+        "unknown": {
+          "known": 5
+        }
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 2,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "known": {
+          "gold": 7,
+          "precision": 0.5,
+          "predicted": 14,
+          "recall": 1.0,
+          "true_positive": 7
+        },
+        "unknown": {
+          "gold": 5,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        }
+      }
+    },
+    "temporal_word_non_temporal": {
+      "failure_counts": {
+        "unknown_promoted_to_known": 2,
+        "wrong_slot": 3
+      },
+      "items_evaluated": 14,
+      "known_slot_value_precision": 0.0,
+      "status_confusion": {
+        "ambiguous": {
+          "ambiguous": 3
+        },
+        "known": {
+          "ambiguous": 2,
+          "known": 3
+        },
+        "unknown": {
+          "known": 2,
+          "unknown": 4
+        }
+      },
+      "status_metrics": {
+        "ambiguous": {
+          "gold": 3,
+          "precision": 0.6,
+          "predicted": 5,
+          "recall": 1.0,
+          "true_positive": 3
+        },
+        "known": {
+          "gold": 5,
+          "precision": 0.6,
+          "predicted": 5,
+          "recall": 0.6,
+          "true_positive": 3
+        },
+        "unknown": {
+          "gold": 6,
+          "precision": 1.0,
+          "predicted": 4,
+          "recall": 0.666667,
+          "true_positive": 4
+        }
+      }
+    }
+  },
+  "preregistered_test_commit": "4de3a3ef0b15f3585e15b916a40bff5cd7733396",
+  "preregistered_test_sha256": "837c62c35442781bf5a7e2bbfafe649dce17217e739a24e7ec560d123a604778",
+  "property_aliases": {
+    "count": 0,
+    "file": "reference/fixtures/benchmarks/proposition-semantics/property-aliases-gold-v1.json",
+    "frozen_pre_score": true,
+    "sha256": "fbf9bb93e1f8bf6ca987b86823286e69137f40add938f77ddf1e7485e85fa913"
+  },
+  "replay_hashes": {
+    "candidate": {
+      "predictions-v1.json": "0a7aef0affc28674ce43edfca8cba14d002b2dc1d3a5c8c9a5a3c4c56f614fc9",
+      "score-v1.json": "0c97c155dbc8384af92e1e4cd50e41b998e226e0e5eaa476ba4ae178b77d39f0"
+    },
+    "parent": {
+      "predictions-v1.json": "0a7aef0affc28674ce43edfca8cba14d002b2dc1d3a5c8c9a5a3c4c56f614fc9",
+      "score-v1.json": "0c97c155dbc8384af92e1e4cd50e41b998e226e0e5eaa476ba4ae178b77d39f0"
+    }
+  },
+  "runtime_blob": "38a1df8a58a6bbb1fdd47a83b83628409bbb79ce",
+  "source_commit": "22aa9163cc5da5040a3e69e691e2d46b463ce45b",
+  "source_tree": "6d459e645a812b83e813133ed1ce5e66bcc516c1",
+  "status": "candidate_only_not_accepted",
+  "test_design": "independent synthetic controls committed before candidate; three additional explicit-negation controls added during pre-score review; no corpus case text inspected before source freeze"
+}

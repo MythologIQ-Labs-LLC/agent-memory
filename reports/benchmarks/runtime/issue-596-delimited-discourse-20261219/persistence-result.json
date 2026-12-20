@@ -1,0 +1,22 @@
+{
+  "authority_effect": "none",
+  "both_committed": true,
+  "explicit_same_value": true,
+  "interpreter": {
+    "ref": "agent-memory-deterministic-write-semantics",
+    "version": "1.2.0"
+  },
+  "no_proposal": true,
+  "original_current_identity_unchanged": true,
+  "proposition": {
+    "basis": "interpreted",
+    "entity": "speaker",
+    "property": "prefer",
+    "status": "known",
+    "value": "peppermint tea"
+  },
+  "relation_classifications": [
+    "same_value"
+  ],
+  "reopen_identical": true
+}

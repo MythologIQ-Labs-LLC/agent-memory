@@ -1,0 +1,9 @@
+test_explicit_assertions_match_unprefaced_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_assertions_match_unprefaced_proposition) ... ok
+test_explicit_exclusions_dont_create_unsupported_proposition (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_explicit_exclusions_dont_create_unsupported_proposition) ... ok
+test_pre_score_review_declines_explicit_negation_inside_fallback (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_pre_score_review_declines_explicit_negation_inside_fallback) ... ok
+test_repeatability_and_versioned_persisted_form (test_596_discourse_recognition.ExplicitDiscourseRecognitionTests.test_repeatability_and_versioned_persisted_form) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+OK
