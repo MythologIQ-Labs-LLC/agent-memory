@@ -746,6 +746,48 @@ def _scoped_aspect(pieces: list[tuple[str, int, bool]], principal: set[int] | No
     return aspect, {"status": status, "declined": declined}
 
 
+def _delimited_discourse_clause(raw: str) -> dict[str, Any] | None:
+    """Recover a directly asserted, explicit subject after a comma-delimited filler.
+
+    This is a fallback only for otherwise unparsed, single-piece writes. Reuse
+    the existing discourse vocabulary and clause parser; do not strip ordinary
+    coordinated/adverbial content, expand context, or invent a subject. Decline
+    additional clauses, quotation, modal, historical and change language.
+    """
+    words = _norm(raw).split()
+    fillers = _DISCOURSE_FILLERS - {"also", "and", "but", "then"}
+    index = 0
+    while index < len(words) and words[index].endswith(",") and words[index][:-1] in fillers:
+        index += 1
+    if not index or index == len(words):
+        return None
+    remaining = words[index:]
+    body = " ".join(remaining)
+    if any(char in body for char in ",:;\"'“”‘’`()[]{}") or _opens_question(remaining):
+        return None
+    if (_SELF_REFERENCE.match(body)
+            or any(_contains(body, cue) for regime in ("prospective", "past_habitual")
+                   for cue in _ASPECT_CUES[regime])
+            or any(_bare(word) in _SUBORDINATORS | {"no", "not", "never"} for word in remaining)):
+        return None
+    explicit_words = _skip_adverbs(remaining, [])
+    entity, predicate, kind = _subject(explicit_words)
+    if not entity or kind not in {"noun", "pronoun"}:
+        return None
+    # No second subject or addressee: a hypothetical, embedded assertion or
+    # indirect request stays outside this limited recognition improvement.
+    if any(_bare(word) in {*_PRONOUNS, "you", "it"}
+           for word in explicit_words[predicate:]):
+        return None
+    clause = _parse_clause(body, None)
+    if (clause is None or not clause["entity"] or not clause["property"] or not clause["value"]
+            or clause["polarity"] != AFFIRMED or clause["modal"] is not None
+            or any(marker in {*_REPLACEMENT_VERBS, *_REVISION_QUALIFIERS}
+                   for marker in clause["markers"])):
+        return None
+    return clause
+
+
 # --------------------------------------------------------------------------- interpretation
 
 
@@ -777,6 +819,8 @@ def interpret_write(text: str, *, declared_temporal: Mapping[str, Any] | None = 
         if _opens_question(_norm(raw).split()):
             continue
         clause = _parse_clause(raw, antecedent)
+        if clause is None and len(pieces) == 1 and not hedges and not self_claims:
+            clause = _delimited_discourse_clause(raw)
         if clause is None:
             continue
         clause["piece"] = piece_index

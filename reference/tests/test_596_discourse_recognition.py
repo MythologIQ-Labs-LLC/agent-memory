@@ -76,6 +76,13 @@ class ExplicitDiscourseRecognitionTests(unittest.TestCase):
         request = ps.interpret_write(NO_PROMOTION[-1])
         self.assertNotEqual(request["proposition"]["status"], "known")
 
+    def test_pre_score_review_declines_explicit_negation_inside_fallback(self):
+        # Additional independent review controls, before any gold-score read.
+        for text in ("Well, I never eat peanuts.", "Well, I have no pets.",
+                     "Well, my desk is not blue."):
+            with self.subTest(text=text):
+                self.assertNotEqual(ps.interpret_write(text)["proposition"]["status"], "known")
+
     def test_repeatability_and_versioned_persisted_form(self):
         for prefaced, _ in POSITIVE_PAIRS:
             with self.subTest(text=prefaced):
