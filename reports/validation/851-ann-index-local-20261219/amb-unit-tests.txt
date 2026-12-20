@@ -1,0 +1,10 @@
+test_ambiguous_pair_refuses (test_benchmark_amb.PhysicalAmbTests.test_ambiguous_pair_refuses) ... ok
+test_empty_is_unscored (test_benchmark_amb.PhysicalAmbTests.test_empty_is_unscored) ... ok
+test_pair_exact_set_but_order_differs (test_benchmark_amb.PhysicalAmbTests.test_pair_exact_set_but_order_differs) ... ok
+test_search_plan (test_benchmark_amb.PhysicalAmbTests.test_search_plan) ... ok
+test_small_partitions_and_no_forced_ivf (test_benchmark_amb.PhysicalAmbTests.test_small_partitions_and_no_forced_ivf) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

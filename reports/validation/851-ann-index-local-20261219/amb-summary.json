@@ -1,0 +1,51 @@
+{
+  "document_embedding_wall_ms": 642.023396,
+  "hnsw_exact_neighbor_overlap": 1.0,
+  "hnsw_exact_order_matches": 213,
+  "input_counts": {
+    "documents": 35,
+    "partitions": {
+      "other-user": 1,
+      "test-user": 34
+    },
+    "queries": 77,
+    "selection_status": {
+      "blank_query": 4,
+      "no_eligible_corpus": 1,
+      "searched": 71,
+      "zero_budget": 1
+    }
+  },
+  "ivf": "unsupported",
+  "profile_sha256": "293e18099fad4588a79e191184d05cabc7e321726999d659a6df13d542ba1279",
+  "query_embedding_wall_ms": 460.874389,
+  "raw_gzip_sha256": "f922fa1edaff6eaa7e2fa9040a28e16f37a9fe20a31d70afcf96e2c1faccb6ca",
+  "raw_json_sha256": "56432601df21b40adf015de91662737bcdfb068d6214c2ebb83237c9e1fadfd6",
+  "runtime_task_score": null,
+  "searched_comparisons": 213,
+  "source_commit": "93f3b23619295942a5f8491357b7506f48d180e8",
+  "source_sha256": "77021fa9c8c2451af61f1eec264c5d85848a5ae2acd6904217c1a03456ffb3c8",
+  "source_tree": "2be5b31e48c3e373235a729a4a4e28a6975e89ee",
+  "summary": {
+    "flat": {
+      "median_build_ms": 0.025489,
+      "median_query_us": 5.258,
+      "p95_query_us": 8.2586,
+      "serialized_bytes": [
+        53850,
+        53850,
+        53850
+      ]
+    },
+    "hnsw": {
+      "median_build_ms": 0.395094,
+      "median_query_us": 9.004,
+      "p95_query_us": 12.919399999999992,
+      "serialized_bytes": [
+        57256,
+        57256,
+        57256
+      ]
+    }
+  }
+}
