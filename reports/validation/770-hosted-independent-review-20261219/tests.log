@@ -1,0 +1,176 @@
+test_candidate_has_new_identity_and_unaccepted_rows (tests.test_770_v7_lane_freeze_guards.V7LaneFreezeGuards.test_candidate_has_new_identity_and_unaccepted_rows) ... ok
+test_v6_lane_blobs_unchanged_from_published_main (tests.test_770_v7_lane_freeze_guards.V7LaneFreezeGuards.test_v6_lane_blobs_unchanged_from_published_main) ... ok
+test_acceptance_digest_reconstruction_round_trips (tests.test_770_v7_lane_freeze_independent.AmbPrecisionMemBenchV7FreezeTests.test_acceptance_digest_reconstruction_round_trips) ... ok
+test_comparability_and_rationale_state_the_v7_rule (tests.test_770_v7_lane_freeze_independent.AmbPrecisionMemBenchV7FreezeTests.test_comparability_and_rationale_state_the_v7_rule) ... ok
+test_differs_from_v6_by_exactly_the_identity_list (tests.test_770_v7_lane_freeze_independent.AmbPrecisionMemBenchV7FreezeTests.test_differs_from_v6_by_exactly_the_identity_list) ... ok
+test_every_agent_memory_row_carries_the_v7_posture (tests.test_770_v7_lane_freeze_independent.AmbPrecisionMemBenchV7FreezeTests.test_every_agent_memory_row_carries_the_v7_posture) ... ok
+test_every_committed_lane_still_lists (tests.test_770_v7_lane_freeze_independent.AmbPrecisionMemBenchV7FreezeTests.test_every_committed_lane_still_lists) ... ok
+test_findings_and_rows_carry_over_without_v6_acceptance (tests.test_770_v7_lane_freeze_independent.AmbPrecisionMemBenchV7FreezeTests.test_findings_and_rows_carry_over_without_v6_acceptance) ... ok
+test_lane_validates_and_resolves (tests.test_770_v7_lane_freeze_independent.AmbPrecisionMemBenchV7FreezeTests.test_lane_validates_and_resolves) ... ok
+test_acceptance_digest_reconstruction_round_trips (tests.test_770_v7_lane_freeze_independent.LongMemEvalParityV7FreezeTests.test_acceptance_digest_reconstruction_round_trips) ... ok
+test_comparability_and_rationale_state_the_v7_rule (tests.test_770_v7_lane_freeze_independent.LongMemEvalParityV7FreezeTests.test_comparability_and_rationale_state_the_v7_rule) ... ok
+test_differs_from_v6_by_exactly_the_identity_list (tests.test_770_v7_lane_freeze_independent.LongMemEvalParityV7FreezeTests.test_differs_from_v6_by_exactly_the_identity_list) ... ok
+test_every_agent_memory_row_carries_the_v7_posture (tests.test_770_v7_lane_freeze_independent.LongMemEvalParityV7FreezeTests.test_every_agent_memory_row_carries_the_v7_posture) ... ok
+test_every_committed_lane_still_lists (tests.test_770_v7_lane_freeze_independent.LongMemEvalParityV7FreezeTests.test_every_committed_lane_still_lists) ... ok
+test_findings_and_rows_carry_over_without_v6_acceptance (tests.test_770_v7_lane_freeze_independent.LongMemEvalParityV7FreezeTests.test_findings_and_rows_carry_over_without_v6_acceptance) ... ok
+test_lane_validates_and_resolves (tests.test_770_v7_lane_freeze_independent.LongMemEvalParityV7FreezeTests.test_lane_validates_and_resolves) ... ok
+test_a_runtime_edit_still_makes_replay_evidence_stale (tests.test_770_v7_lane_freeze_independent.ReplayEvidenceFreshness.test_a_runtime_edit_still_makes_replay_evidence_stale) ... ok
+test_the_integrated_runtime_alone_makes_the_836_replay_evidence_stale (tests.test_770_v7_lane_freeze_independent.ReplayEvidenceFreshness.test_the_integrated_runtime_alone_makes_the_836_replay_evidence_stale) ... ok
+test_a_revision_without_the_v7_lane_is_refused (tests.test_770_v7_lane_freeze_independent.V7ImporterRefusals.test_a_revision_without_the_v7_lane_is_refused) ... ok
+test_binding_admits_only_the_v7_posture (tests.test_770_v7_lane_freeze_independent.V7ImporterRefusals.test_binding_admits_only_the_v7_posture) ... ok
+test_lane_digest_and_lane_id_are_bound (tests.test_770_v7_lane_freeze_independent.V7ImporterRefusals.test_lane_digest_and_lane_id_are_bound) ... ok
+test_v6_lanes_refuse_the_v7_declaration (tests.test_770_v7_lane_freeze_independent.V7ImporterRefusals.test_v6_lanes_refuse_the_v7_declaration) ... ok
+test_both_lanes_bind_same_integrated_v7_declaration (tests.test_amb_scope_distinct_lane_freeze.AmbScopeDistinctLaneFreezeTests.test_both_lanes_bind_same_integrated_v7_declaration) ... ok
+test_candidate_lane_preserves_mesa_v5_exact_package_tree (tests.test_amb_scope_distinct_lane_freeze.AmbScopeDistinctLaneFreezeTests.test_candidate_lane_preserves_mesa_v5_exact_package_tree) ... ok
+test_distinct_frozen_identity_and_no_prior_accepted_score (tests.test_amb_scope_distinct_lane_freeze.AmbScopeDistinctLaneFreezeTests.test_distinct_frozen_identity_and_no_prior_accepted_score) ... ok
+test_no_dataset_selection_budget_gold_or_scorer_changes (tests.test_amb_scope_distinct_lane_freeze.AmbScopeDistinctLaneFreezeTests.test_no_dataset_selection_budget_gold_or_scorer_changes) ... ok
+test_old_bridge_and_lane_unmodified_and_new_adapter_pinned (tests.test_amb_scope_distinct_lane_freeze.AmbScopeDistinctLaneFreezeTests.test_old_bridge_and_lane_unmodified_and_new_adapter_pinned) ... ok
+test_successor_bridge_only_changes_explicit_store_profile_and_version (tests.test_amb_scope_distinct_lane_freeze.AmbScopeDistinctLaneFreezeTests.test_successor_bridge_only_changes_explicit_store_profile_and_version) ... ok
+test_agent_memory_row_binds_the_executing_repository_revision (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_agent_memory_row_binds_the_executing_repository_revision) ... ok
+test_atomic_publisher_refuses_raced_empty_destination (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_atomic_publisher_refuses_raced_empty_destination) ... ok
+test_atomic_publisher_refuses_raced_symlink_target (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_atomic_publisher_refuses_raced_symlink_target) ... ok
+test_atomic_publisher_succeeds_on_absent_destination (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_atomic_publisher_succeeds_on_absent_destination) ... ok
+test_identity_changed_after_validation_refuses_even_if_inventory_matches_new_bytes (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_identity_changed_after_validation_refuses_even_if_inventory_matches_new_bytes) ... ok
+test_import_copies_verified_files_and_binds_the_row (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_import_copies_verified_files_and_binds_the_row) ... ok
+test_import_refuses_tampered_or_off_lane_artifacts (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_import_refuses_tampered_or_off_lane_artifacts) ... ok
+test_inventory_changed_after_validation_refuses_even_when_staged_payload_matches_original (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_inventory_changed_after_validation_refuses_even_when_staged_payload_matches_original) ... ok
+test_late_inventory_failure_cleans_stage_without_publishing_partial_evidence (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_late_inventory_failure_cleans_stage_without_publishing_partial_evidence) ... ok
+test_preexisting_empty_destination_is_never_replaced (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_preexisting_empty_destination_is_never_replaced) ... ok
+test_second_import_at_same_commit_refuses_and_preserves_all_evidence_bytes (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_second_import_at_same_commit_refuses_and_preserves_all_evidence_bytes) ... ok
+test_unresolved_claim_refuses_instead_of_racing_or_replacing_evidence (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_unresolved_claim_refuses_instead_of_racing_or_replacing_evidence) ... ok
+test_v2_lane_binds_bridge_blobs_lane_digest_and_the_baseline_posture (tests.test_import_amb_lane_evidence.ImportAmbLaneEvidenceTests.test_v2_lane_binds_bridge_blobs_lane_digest_and_the_baseline_posture) ... ok
+test_any_mismatch_refuses_rather_than_counting_zero (tests.test_import_amb_lane_evidence.RecallControlSidecarJoinTests.test_any_mismatch_refuses_rather_than_counting_zero) ... ok
+test_retained_v3_cases_join_with_four_blank_queries_reported_as_no_recall (tests.test_import_amb_lane_evidence.RecallControlSidecarJoinTests.test_retained_v3_cases_join_with_four_blank_queries_reported_as_no_recall) ... ok
+test_built_in_and_external_rows_are_bound_and_recomposable (tests.test_import_longmemeval_lane_evidence.ImportLongMemEvalLaneEvidenceTests.test_built_in_and_external_rows_are_bound_and_recomposable) ... ok
+test_frozen_selection_digest_is_read_from_the_lane (tests.test_import_longmemeval_lane_evidence.ImportLongMemEvalLaneEvidenceTests.test_frozen_selection_digest_is_read_from_the_lane) ... ok
+test_inventory_tamper_is_refused (tests.test_import_longmemeval_lane_evidence.ImportLongMemEvalLaneEvidenceTests.test_inventory_tamper_is_refused) ... ok
+test_refusals (tests.test_import_longmemeval_lane_evidence.ImportLongMemEvalLaneEvidenceTests.test_refusals) ... ok
+test_v2_lane_binds_the_baseline_posture_and_the_declared_budget (tests.test_import_longmemeval_lane_evidence.ImportLongMemEvalLaneEvidenceTests.test_v2_lane_binds_the_baseline_posture_and_the_declared_budget) ... ok
+test_v3_semantic_row_imports_beside_the_control_under_its_own_identity (tests.test_import_longmemeval_lane_evidence.ImportLongMemEvalLaneEvidenceTests.test_v3_semantic_row_imports_beside_the_control_under_its_own_identity) ... ok
+test_v4_shadow_row_binds_per_question_telemetry (tests.test_import_longmemeval_lane_evidence.ImportLongMemEvalLaneEvidenceTests.test_v4_shadow_row_binds_per_question_telemetry) ... ok
+test_inventory_binds_listing_and_payloads_without_self_hash (tests.test_lane_workflow_inventory.LaneWorkflowInventoryTests.test_inventory_binds_listing_and_payloads_without_self_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 2.747s
+
+OK
+[
+  {
+    "run_id": "124",
+    "destination": "/tmp/tmp1xl_rlbz/out/amb-precisionmembench-retrieval-v1/agent-memory-cccccccccccc",
+    "row_id": "agent-memory-public-facade",
+    "native_summary": {
+      "accuracy": 0.025974025974025976,
+      "active_passes": 2,
+      "active_total": 43,
+      "answer_llm": null,
+      "correct": 2,
+      "id_resolution": {
+        "source_id": 231
+      },
+      "ingested_docs": 35,
+      "ingestion_time_ms": 12.5,
+      "judge_llm": null,
+      "mean_precision": 0.5,
+      "mean_recall": 1.0,
+      "mean_retrieve_ms": 10.0,
+      "shape_note": "recomputed from results[].meta exactly as the frozen harness's summarize_run does; active_passes/active_total is the upstream-comparable number",
+      "structural_passes": 0,
+      "structural_total": 25,
+      "total_passes": 2,
+      "total_queries": 77,
+      "trivially_empty_passes": 0,
+      "trivially_empty_total": 9
+    }
+  }
+]
+[
+  {
+    "run_id": "123",
+    "destination": "/tmp/tmp66lb3vcj/out/amb-precisionmembench-retrieval-v1/mem0-explicit-bbbbbbbbbbbb",
+    "row_id": "mem0-oss-2.2.1-explicit-memory",
+    "native_summary": {
+      "accuracy": 0.05194805194805195,
+      "active_passes": 4,
+      "active_total": 43,
+      "answer_llm": null,
+      "correct": 4,
+      "id_resolution": {
+        "source_id": 231
+      },
+      "ingested_docs": 35,
+      "ingestion_time_ms": 12.5,
+      "judge_llm": null,
+      "mean_precision": 0.5,
+      "mean_recall": 1.0,
+      "mean_retrieve_ms": 10.0,
+      "shape_note": "recomputed from results[].meta exactly as the frozen harness's summarize_run does; active_passes/active_total is the upstream-comparable number",
+      "structural_passes": 0,
+      "structural_total": 25,
+      "total_passes": 4,
+      "total_queries": 77,
+      "trivially_empty_passes": 0,
+      "trivially_empty_total": 9
+    }
+  }
+]
+[
+  {
+    "run_id": "201",
+    "destination": "/tmp/tmpx3x10xhf/out/amb-precisionmembench-retrieval-v1/bm25-aaaaaaaaaaaa",
+    "row_id": "bm25-harness-baseline",
+    "native_summary": {
+      "accuracy": 0.05194805194805195,
+      "active_passes": 4,
+      "active_total": 43,
+      "answer_llm": null,
+      "correct": 4,
+      "id_resolution": {
+        "source_id": 231
+      },
+      "ingested_docs": 35,
+      "ingestion_time_ms": 12.5,
+      "judge_llm": null,
+      "mean_precision": 0.5,
+      "mean_recall": 1.0,
+      "mean_retrieve_ms": 10.0,
+      "shape_note": "recomputed from results[].meta exactly as the frozen harness's summarize_run does; active_passes/active_total is the upstream-comparable number",
+      "structural_passes": 0,
+      "structural_total": 25,
+      "total_passes": 4,
+      "total_queries": 77,
+      "trivially_empty_passes": 0,
+      "trivially_empty_total": 9
+    }
+  }
+]
+[
+  {
+    "run_id": "301",
+    "destination": "/tmp/tmpc2sm6hae/out/amb-precisionmembench-retrieval-v2/agent-memory-eeeeeeeeeeee",
+    "row_id": "agent-memory-public-facade",
+    "native_summary": {
+      "accuracy": 0.03896103896103896,
+      "active_passes": 3,
+      "active_total": 43,
+      "answer_llm": null,
+      "correct": 3,
+      "id_resolution": {
+        "source_id": 231
+      },
+      "ingested_docs": 35,
+      "ingestion_time_ms": 12.5,
+      "judge_llm": null,
+      "mean_precision": 0.5,
+      "mean_recall": 1.0,
+      "mean_retrieve_ms": 10.0,
+      "shape_note": "recomputed from results[].meta exactly as the frozen harness's summarize_run does; active_passes/active_total is the upstream-comparable number",
+      "structural_passes": 0,
+      "structural_total": 25,
+      "total_passes": 3,
+      "total_queries": 77,
+      "trivially_empty_passes": 0,
+      "trivially_empty_total": 9
+    }
+  }
+]
