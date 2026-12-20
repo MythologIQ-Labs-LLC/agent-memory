@@ -1,0 +1,762 @@
+{
+  "acceptance": "not_granted",
+  "aggregation_rule": "both equivalent -> equivalent; both non-equivalent -> non-equivalent; any unresolved or disagreement -> unresolved; false-known status counted separately as non-equivalent",
+  "authority_effect": "none",
+  "evidence_class": "two independently blinded model reviewers; diagnostic only, not independently human-adjudicated or accepted gold",
+  "mapping_sha256": "0708641ce60950f0b1f646645c3521d0a2fc02d51bef3a8c6f4ee477fcc6daeb",
+  "packet_provenance": {
+    "reviewer-a": {
+      "cases": 25,
+      "judgments": 50,
+      "packet_sha256": "65ad53ad7a17dbac2d2bcb7db3b6e3ce9964f4f20fb0838cc2c9c870b7f5950a",
+      "response_template_sha256": "1f7e190f7fc7440631eada2a8cde72ea5305314b02f3927e7b4528566b6854d8",
+      "rubric_sha256": "0137af4cea1ea2e74a5e2d2ab781672b4b931dfd7d697f19efc9e01ad588d2b7"
+    },
+    "reviewer-b": {
+      "cases": 25,
+      "judgments": 50,
+      "packet_sha256": "19a4e9e0f8b94d48218803894bff20efa4bfa23cd5b97d930337056d6295bca8",
+      "response_template_sha256": "4fd83c6aa03963e769bf0124a2652ca4308432c422ebc4aa4ea9f3a806579974",
+      "rubric_sha256": "0137af4cea1ea2e74a5e2d2ab781672b4b931dfd7d697f19efc9e01ad588d2b7"
+    }
+  },
+  "prediction_provenance": {
+    "candidate": {
+      "artifact": "reports/validation/597-lexical-auxiliary-boundary-20261219/predictions-v1.json.gz",
+      "artifact_commit": "b85443263d201f01bb8483828a7eac2affad436a",
+      "compressed_sha256": "6fea51b2b3232611aeff57c38b70ece46d21ad95948dedf7ca3d343f03e489c8",
+      "declared_source_revision": "a12deda77a0e7dcb4fc28786c53a9445f2a3d395",
+      "git_blob_sha1": "3d162bbb7975c27aa034e3685d7ab61f8a876ed7",
+      "raw_sha256": "0a7aef0affc28674ce43edfca8cba14d002b2dc1d3a5c8c9a5a3c4c56f614fc9"
+    },
+    "predecessor": {
+      "artifact": "reports/validation/597-declarative-question-boundary-20261219/predictions-v1.json.gz",
+      "artifact_commit": "e08ee445652037deda48b9fa59d15ac39df314a3",
+      "compressed_sha256": "236324e6361792cb7fb61b50534862e150b8525dd5210c0140b502589aa3ea47",
+      "declared_source_revision": "8ee89f5969ca0f792193a4a5a48eb31954a8ccf8",
+      "git_blob_sha1": "c9d59028c1710b2f12689e98cb36a166e4c7c646",
+      "raw_sha256": "c4e4f678b12cef36897e138508891fabcd83197fb96dd0adfeb963d04fe2b187"
+    }
+  },
+  "response_sha256": {
+    "reviewer-a": "d540d2776b5f43dc45e171bc2c47cb99640e1c78f6feae8a0997fc14f0f7a3fb",
+    "reviewer-b": "1d77ce14c956dd9d8717548459543732438efdf2ed67d85e03708b9210c4e9b6"
+  },
+  "rows_without_source_or_rationale": [
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-006",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "medium",
+        "decision": "equivalent_contextual_synonym"
+      },
+      "consensus": "unresolved",
+      "item_id": "ps1-010",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-031",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-038",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-041",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-043",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "equivalent_contextual_synonym"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "equivalent_contextual_synonym"
+      },
+      "consensus": "equivalent",
+      "item_id": "ps1-044",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-058",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "medium",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-062",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-064",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-066",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-067",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_value_bleed"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_value_bleed"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-073",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-074",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-076",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-079",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-080",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-083",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_value_bleed"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_value_bleed"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-084",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-087",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_value_bleed"
+      },
+      "b": {
+        "confidence": "medium",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-088",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-092",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-094",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-097",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-098",
+      "run": "candidate"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-006",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "medium",
+        "decision": "equivalent_contextual_synonym"
+      },
+      "consensus": "unresolved",
+      "item_id": "ps1-010",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-031",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-038",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-041",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-043",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "equivalent_contextual_synonym"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "equivalent_contextual_synonym"
+      },
+      "consensus": "equivalent",
+      "item_id": "ps1-044",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-058",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "medium",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-062",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-064",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-066",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-067",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_value_bleed"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_value_bleed"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-073",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-074",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-076",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-079",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-080",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-083",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_value_bleed"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_value_bleed"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-084",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-087",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_value_bleed"
+      },
+      "b": {
+        "confidence": "medium",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-088",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "medium",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-092",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_material_distinction"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-094",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-097",
+      "run": "predecessor"
+    },
+    {
+      "a": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "b": {
+        "confidence": "high",
+        "decision": "non_equivalent_malformed_boundary"
+      },
+      "consensus": "non_equivalent",
+      "item_id": "ps1-098",
+      "run": "predecessor"
+    }
+  ],
+  "run_summary": {
+    "candidate": {
+      "broad_class_agreement": 24,
+      "consensus_counts": {
+        "equivalent": 1,
+        "non_equivalent": 23,
+        "unresolved": 1
+      },
+      "contextual_precision_bounds": [
+        0.03125,
+        0.0625
+      ],
+      "contextual_recall_bounds": [
+        0.018518518518518517,
+        0.037037037037037035
+      ],
+      "exact_category_agreement": 23,
+      "false_known_non_equivalent_status": 7,
+      "gold_known": 54,
+      "observed_predicted_known": 32,
+      "selected_known_known": 25
+    },
+    "predecessor": {
+      "broad_class_agreement": 24,
+      "consensus_counts": {
+        "equivalent": 1,
+        "non_equivalent": 23,
+        "unresolved": 1
+      },
+      "contextual_precision_bounds": [
+        0.03125,
+        0.0625
+      ],
+      "contextual_recall_bounds": [
+        0.018518518518518517,
+        0.037037037037037035
+      ],
+      "exact_category_agreement": 23,
+      "false_known_non_equivalent_status": 7,
+      "gold_known": 54,
+      "observed_predicted_known": 32,
+      "selected_known_known": 25
+    }
+  },
+  "selection": {
+    "candidate": {
+      "false_known": 7,
+      "known_known": 25,
+      "missing_prediction": 0,
+      "observed_predicted_known": 32
+    },
+    "predecessor": {
+      "false_known": 7,
+      "known_known": 25,
+      "missing_prediction": 0,
+      "observed_predicted_known": 32
+    }
+  },
+  "source_provenance": {
+    "accepted_manifest_sha256": "2c856003793cb7d4f70d61ed8ff268b76d8e60bc3b0b6a76b844d43ee79b704a",
+    "accepted_source_file": "draft-annotations-v5.json",
+    "accepted_source_sha256": "bb336e72281b64dbdd090447194a67f0638b820a4adb18f1463d24c77859aec7",
+    "sample_file_sha256": "b1957ca4ff95c3b8a227b8b75f74327911172305cf770c927d56091e7fedd8d3",
+    "sample_manifest_sha256": "e70c3a8da890b849c4ad36f55ff810dd868e9ad60d562fc8350e815769cf2962"
+  }
+}

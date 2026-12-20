@@ -1,0 +1,93 @@
+{
+  "adjudications_performed": false,
+  "frozen_method_local_commit": "3bfd65ebcf2f9c909b706fef10d044abe390902f",
+  "frozen_method_remote_commit": "d3a6250609b5afaa229af206cd8fc67b3f7d43d7",
+  "membership_pattern_counts": {
+    "candidate+predecessor": 25
+  },
+  "part_R_gold_status_counts": {
+    "ambiguous": 13,
+    "known": 54,
+    "unknown": 33
+  },
+  "part_counts": {
+    "R": 100,
+    "S": 168
+  },
+  "per_run_denominators_and_coverage": {
+    "candidate": {
+      "false_known": 7,
+      "known_known": 25,
+      "missing_prediction": 0,
+      "observed_predicted_known": 32
+    },
+    "predecessor": {
+      "false_known": 7,
+      "known_known": 25,
+      "missing_prediction": 0,
+      "observed_predicted_known": 32
+    }
+  },
+  "per_run_selection_categories": {
+    "candidate": {
+      "false_known_excluded_from_context_packet_but_in_denominator": 7,
+      "gold_known_predicted_not_known": 29,
+      "gold_not_known_predicted_not_known": 39,
+      "known_known_selected": 25
+    },
+    "predecessor": {
+      "false_known_excluded_from_context_packet_but_in_denominator": 7,
+      "gold_known_predicted_not_known": 29,
+      "gold_not_known_predicted_not_known": 39,
+      "known_known_selected": 25
+    }
+  },
+  "prediction_provenance": {
+    "candidate": {
+      "artifact": "reports/validation/597-lexical-auxiliary-boundary-20261219/predictions-v1.json.gz",
+      "artifact_commit": "b85443263d201f01bb8483828a7eac2affad436a",
+      "compressed_sha256": "6fea51b2b3232611aeff57c38b70ece46d21ad95948dedf7ca3d343f03e489c8",
+      "declared_source_revision": "a12deda77a0e7dcb4fc28786c53a9445f2a3d395",
+      "git_blob_sha1": "3d162bbb7975c27aa034e3685d7ab61f8a876ed7",
+      "raw_sha256": "0a7aef0affc28674ce43edfca8cba14d002b2dc1d3a5c8c9a5a3c4c56f614fc9"
+    },
+    "predecessor": {
+      "artifact": "reports/validation/597-declarative-question-boundary-20261219/predictions-v1.json.gz",
+      "artifact_commit": "e08ee445652037deda48b9fa59d15ac39df314a3",
+      "compressed_sha256": "236324e6361792cb7fb61b50534862e150b8525dd5210c0140b502589aa3ea47",
+      "declared_source_revision": "8ee89f5969ca0f792193a4a5a48eb31954a8ccf8",
+      "git_blob_sha1": "c9d59028c1710b2f12689e98cb36a166e4c7c646",
+      "raw_sha256": "c4e4f678b12cef36897e138508891fabcd83197fb96dd0adfeb963d04fe2b187"
+    }
+  },
+  "reviewer_packet_digests": {
+    "reviewer-a": {
+      "cases": 25,
+      "judgments": 50,
+      "packet_sha256": "65ad53ad7a17dbac2d2bcb7db3b6e3ce9964f4f20fb0838cc2c9c870b7f5950a",
+      "response_template_sha256": "1f7e190f7fc7440631eada2a8cde72ea5305314b02f3927e7b4528566b6854d8",
+      "rubric_sha256": "0137af4cea1ea2e74a5e2d2ab781672b4b931dfd7d697f19efc9e01ad588d2b7"
+    },
+    "reviewer-b": {
+      "cases": 25,
+      "judgments": 50,
+      "packet_sha256": "19a4e9e0f8b94d48218803894bff20efa4bfa23cd5b97d930337056d6295bca8",
+      "response_template_sha256": "4fd83c6aa03963e769bf0124a2652ca4308432c422ebc4aa4ea9f3a806579974",
+      "rubric_sha256": "0137af4cea1ea2e74a5e2d2ab781672b4b931dfd7d697f19efc9e01ad588d2b7"
+    }
+  },
+  "selected_contexts_missing_source": 0,
+  "selected_total_predicted_propositions": 50,
+  "selected_unique_contexts": 25,
+  "selection_rule": "all Part R gold known/predicted known occurrences from either run; no selection by discrepancy or lexical cue. Group same source item; independent per-prediction judgments. Non-known and missing excluded from contextual packet only, accounted for separately.",
+  "semantic_score_computed": false,
+  "source_baseline": "af759795c69a09bba1604b4cc4c979050fc7b2ce",
+  "source_provenance": {
+    "accepted_manifest_sha256": "2c856003793cb7d4f70d61ed8ff268b76d8e60bc3b0b6a76b844d43ee79b704a",
+    "accepted_source_file": "draft-annotations-v5.json",
+    "accepted_source_sha256": "bb336e72281b64dbdd090447194a67f0638b820a4adb18f1463d24c77859aec7",
+    "sample_file_sha256": "b1957ca4ff95c3b8a227b8b75f74327911172305cf770c927d56091e7fedd8d3",
+    "sample_manifest_sha256": "e70c3a8da890b849c4ad36f55ff810dd868e9ad60d562fc8350e815769cf2962"
+  },
+  "version": "597-contextual-review-private-v1"
+}
