@@ -1,0 +1,10 @@
+test_all_pairs (reference.tests.test_proposition_semantics_lexical_review.PinnedWordNetChallengeTests.test_all_pairs) ... ok
+test_label_pairs (reference.tests.test_proposition_semantics_lexical_review.PinnedWordNetChallengeTests.test_label_pairs) ... ok
+test_false_known_missing_and_non_known (reference.tests.test_proposition_semantics_lexical_review.StructuralTests.test_false_known_missing_and_non_known) ... ok
+test_structure_and_representation_gates (reference.tests.test_proposition_semantics_lexical_review.StructuralTests.test_structure_and_representation_gates) ... ok
+test_wrong_archive_fails_closed (reference.tests.test_proposition_semantics_lexical_review.StructuralTests.test_wrong_archive_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.086s
+
+OK

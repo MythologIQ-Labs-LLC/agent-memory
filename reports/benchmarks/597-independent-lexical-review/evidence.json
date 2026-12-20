@@ -1,0 +1,89 @@
+{
+  "baseline": "af759795c69a09bba1604b4cc4c979050fc7b2ce",
+  "benchmark_scores_computed": false,
+  "frozen_source_sha256": {
+    "reference/fixtures/benchmarks/proposition-semantics/independent-lexical-review-rubric-597-v1.md": "cfa4f01c4c4cbe5c894691c7bd27c17905ee8c03c3bcf031bcb4c39cacd15c4b",
+    "reference/proposition_semantics_lexical_review.py": "2d90807760c7f30eacae6c3d3b4e6b336dbe6d665e6fdc2bd0198c44db4c3e1a",
+    "reference/testdata/semantic_review/independent_597_challenges_v1.json": "0e599f2a9452138079a1f205d5fe6fa23eaf06182ac8d6908237171859f49d1b",
+    "reference/tests/test_proposition_semantics_lexical_review.py": "8051fa6e3f8c84b6b3b7b64c6c9c2fc8cfb37aa1a21cb5e43c5513f6a379bc12"
+  },
+  "lexicon": {
+    "sha256": "640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52",
+    "source": "https://wordnetcode.princeton.edu/3.0/WordNet-3.0.tar.gz"
+  },
+  "limitations": [
+    "Shared WordNet senses and possible morphological roots are lexical review evidence only, not contextual proof.",
+    "Independent contextual reviewer labels and paired adjudications absent.",
+    "No comparative benchmark scoring attempted; no benchmark predictions or prior score evidence examined.",
+    "Synthetic challenges demonstrate mechanics, not benchmark accuracy."
+  ],
+  "method_freeze_commit": "3bfd65ebcf2f9c909b706fef10d044abe390902f",
+  "method_mirror_tree_verified_equal": true,
+  "method_tree_sha": "e16463d0f3dcc3eb58af41be99fe7b040ea88556",
+  "python": "3.12.16",
+  "remote_method_mirror_commit": "d3a6250609b5afaa229af206cd8fc67b3f7d43d7",
+  "semantic_conformance_score": null,
+  "status": "blocked_on_independent_contextual_adjudication",
+  "synthetic_cases": {
+    "label_pairs": 16,
+    "proposition_pairs": 15,
+    "tested_directions_per_label_pair": 2
+  },
+  "task": "597",
+  "test_results": [
+    {
+      "command": "WORDNET_3_0_ARCHIVE=/path/to/WordNet-3.0.tar.gz python3.12 -m unittest -v reference.tests.test_proposition_semantics_lexical_review",
+      "failed": 0,
+      "skipped": 0,
+      "suite": "reference.tests.test_proposition_semantics_lexical_review",
+      "tests": 5
+    },
+    {
+      "command": "python3.12 -m unittest -v reference.tests.test_proposition_gold_acceptance",
+      "failed": 0,
+      "skipped": 0,
+      "suite": "reference.tests.test_proposition_gold_acceptance",
+      "tests": 4
+    },
+    {
+      "command": "python3.12 -m unittest -v reference.tests.test_proposition_evaluator",
+      "failed": 0,
+      "skipped": 0,
+      "suite": "reference.tests.test_proposition_evaluator",
+      "tests": 35
+    },
+    {
+      "command": "PYTHONPATH=reference python3.12 -m unittest -v reference.tests.test_597_canonical_conformance",
+      "failed": 0,
+      "skipped": 0,
+      "suite": "reference.tests.test_597_canonical_conformance",
+      "tests": 16
+    }
+  ],
+  "unchanged_protected_git_blobs": {
+    "reference/fixtures/benchmarks/proposition-semantics/gold-v1.json": {
+      "baseline": "7768a69105a54721ae640c99d2ad2f381e1bee90",
+      "freeze": "7768a69105a54721ae640c99d2ad2f381e1bee90"
+    },
+    "reference/fixtures/benchmarks/proposition-semantics/property-aliases-gold-v1.json": {
+      "baseline": "455d29bf05ec72989b77c1fe5a4ee7f8692b7e39",
+      "freeze": "455d29bf05ec72989b77c1fe5a4ee7f8692b7e39"
+    },
+    "reference/proposition_semantics_canonical_evaluator.py": {
+      "baseline": "e31c1d07d9161ed93e9a0d90e92a11a10b81d6a0",
+      "freeze": "e31c1d07d9161ed93e9a0d90e92a11a10b81d6a0"
+    },
+    "reference/proposition_semantics_evaluator.py": {
+      "baseline": "7f938c1ff18f67d41554f21b193b70679594cf48",
+      "freeze": "7f938c1ff18f67d41554f21b193b70679594cf48"
+    },
+    "reference/run_proposition_semantics_canonical_score.py": {
+      "baseline": "9483dc339e3a2512b3b14570938b8af5a5f6de2c",
+      "freeze": "9483dc339e3a2512b3b14570938b8af5a5f6de2c"
+    },
+    "reference/run_proposition_semantics_score.py": {
+      "baseline": "2081c1784ad784661b9c42de43f6941389de299e",
+      "freeze": "2081c1784ad784661b9c42de43f6941389de299e"
+    }
+  }
+}

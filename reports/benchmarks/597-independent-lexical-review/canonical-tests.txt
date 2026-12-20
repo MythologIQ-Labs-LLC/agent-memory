@@ -1,0 +1,21 @@
+test_a_function_word_property_is_not_a_synonym (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_a_function_word_property_is_not_a_synonym) ... ok
+test_deterministic_and_does_not_mutate_inputs (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_deterministic_and_does_not_mutate_inputs) ... ok
+test_exact_triple_and_representation_equivalence_are_separate (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_exact_triple_and_representation_equivalence_are_separate) ... ok
+test_inflection_candidate_does_not_prove_equivalence (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_inflection_candidate_does_not_prove_equivalence) ... ok
+test_invalid_status_and_duplicate_gold_id_fail_closed (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_invalid_status_and_duplicate_gold_id_fail_closed) ... ok
+test_marked_numeric_property_and_shifted_value_are_distinct (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_marked_numeric_property_and_shifted_value_are_distinct) ... ok
+test_missing_or_invalid_components_do_not_match_empty (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_missing_or_invalid_components_do_not_match_empty) ... ok
+test_named_entity_case_and_possessive_are_not_collapsed (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_named_entity_case_and_possessive_are_not_collapsed) ... ok
+test_negation_units_order_and_case_are_preserved (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_negation_units_order_and_case_are_preserved) ... ok
+test_nonaffirmed_gold_not_assumed_semantically_equivalent (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_nonaffirmed_gold_not_assumed_semantically_equivalent) ... ok
+test_observed_predicted_known_denominator_does_not_drop_false_known (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_observed_predicted_known_denominator_does_not_drop_false_known) ... ok
+test_partition_keeps_random_and_strata_separate (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_partition_keeps_random_and_strata_separate) ... ok
+test_predicted_value_containment_is_not_automatic_equivalence (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_predicted_value_containment_is_not_automatic_equivalence) ... ok
+test_request_marker_after_gold_value_is_a_review_candidate (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_request_marker_after_gold_value_is_a_review_candidate) ... ok
+test_unapproved_synonym_is_neither_equivalent_nor_structurally_malformed (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_unapproved_synonym_is_neither_equivalent_nor_structurally_malformed) ... ok
+test_unicode_canonical_composition_is_representation_equivalent (reference.tests.test_597_canonical_conformance.CanonicalRubricTests.test_unicode_canonical_composition_is_representation_equivalent) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.002s
+
+OK

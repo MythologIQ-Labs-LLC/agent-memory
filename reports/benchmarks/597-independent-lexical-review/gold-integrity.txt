@@ -1,0 +1,9 @@
+test_gold_v1_materializes_exact_frozen_v5_items (reference.tests.test_proposition_gold_acceptance.AcceptedGoldTests.test_gold_v1_materializes_exact_frozen_v5_items) ... ok
+test_gold_v1_refuses_source_digest_drift (reference.tests.test_proposition_gold_acceptance.AcceptedGoldTests.test_gold_v1_refuses_source_digest_drift) ... ok
+test_property_aliases_are_frozen_empty_before_scoring (reference.tests.test_proposition_gold_acceptance.AcceptedGoldTests.test_property_aliases_are_frozen_empty_before_scoring) ... ok
+test_v1_through_v5_still_refuse_direct_loading (reference.tests.test_proposition_gold_acceptance.AcceptedGoldTests.test_v1_through_v5_still_refuse_direct_loading) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+OK
