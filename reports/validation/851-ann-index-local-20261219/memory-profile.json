@@ -1,0 +1,13 @@
+{
+  "profile": "issue-851-synthetic-ann-19k-resident-v1",
+  "authority_effect": "none",
+  "parent_commit": "00081fb102409c86bc31bc1ee34abc53c137a100",
+  "synthetic_profile": "issue-851-synthetic-ann-19k-v1",
+  "frozen_document_sha256": "f560b6281a4d99bb2fcf6df493817e92a0b66cb42e50d41fe23c75efba6f3521",
+  "frozen_rank_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+  "phases": ["cold_worker_before_index_load_with_queries_touched", "after_index_deserialize", "after_all_256_top50_queries"],
+  "native_process_metrics": ["Rss", "Pss", "Private_Clean", "Private_Dirty"],
+  "source": "/proc/self/smaps_rollup",
+  "method": "Generate the exact prior synthetic matrices in orchestrator. For each arm/repetition pre-frozen build settings; write serialized index in a separate process with document matrix mmapped. Start a new querying process per index; touch only query matrix before baseline, measure RSS/PSS/private at all phases before and after exact top-50 ranking and validate same ranking digest. No document matrix or index in baseline query process. Serialized bytes recorded separately. Use paired baseline subtraction; delta includes resident model/index/FAISS/library allocation changes, not precise allocator accounting. No mmap index, no model.",
+  "claim_limit": "Measurements characterize CPU process resident delta and representation size at one synthetic index scale, not production workload, model memory, exclusive index allocator cost, cold disk timing or real benchmark score."
+}
