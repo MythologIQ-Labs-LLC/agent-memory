@@ -50,7 +50,7 @@
     "files.txt": "05c64937989261572f09a8225d6a54ed88fac239a058f8988a5dc5dabb9a172d",
     "lane-validation.json": "36961a20c4847a814ca114483fcda58f09589ebc2979ddec85634096b7e78291",
     "report.json": "b7ebb3a72f507346d69dbc3795e1f2b4646f14b1a9da2e41f8c4c5dc55943e6d",
-    "report.rows.json.gz": "ed284c201e4d638675e4ff0a3b7657a4a9f328f7887f4f858ff635566eabc22a",
+    "report.rows.json.gz": "8f441759bd877ad50213b2b3f5f8ab00f32d814f0b76d759f0d20936c15d70ff",
     "sha256.txt": "a5bec188b50ca78c4cdd131455fe2a653cdbfc60b9fae52743a3ed68d4bd79f5"
   },
   "input": {
@@ -63,7 +63,7 @@
     "question_ids_sha256": "7d738ae585fd4014c9d231088ff824864fded501adc07b0e08c2b97a28210c03",
     "selection_id": "all-500:7d738ae585fd4014",
     "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
-    "verified_by": "re-hashed from the pinned hub URL at import"
+    "verified_by": "lane record only (import ran with --no-fetch)"
   },
   "lane_digest_at_execution": "4f1e186371b779b8fc0a63179e92ca834fd2fc5e6d86b2a65a889cf3d0ab0336",
   "lane_file": "reference/agentmem_ref/evaluation/lanes/longmemeval-s-retrieval-parity-v7.json",
