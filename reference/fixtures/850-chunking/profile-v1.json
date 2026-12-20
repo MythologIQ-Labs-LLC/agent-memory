@@ -1,0 +1,289 @@
+{
+  "profile_id": "synthetic-rag-chunking-v1",
+  "documents": [
+    {
+      "id": "orchard",
+      "markdown": "# Harbor Orchard\n\nThe greenhouse crew keeps paper logs in a drawer beneath the last bench. Visitors borrow gloves from a shared rack, and replacement trays are delivered monthly.\n\n## Irrigation\nThe north beds receive a short morning cycle. If the cistern drops below its marked line, the crew pauses watering until the float is inspected. The north beds use eight minutes at dawn.\n\n## Inspections\nWet floor checks take place before the doors open. The inspection form is signed by the departing shift. Moss on a tray is removed using a soft brush.\n\n## Staffing\n| Assignment | Opening shift | Closing shift |\n| --- | --- | --- |\n| Seed sorting | 2 | 1 |\n| Tool lending | 1 | 3 |\n| Orchard tours | 4 | 2 |\n| Box preparation | 2 | 4 |\n| Fruit grading | 3 | 2 |\n| Greenhouse visits | 5 | 1 |\n| Hill walk | 3 | 1 |\n| River walk | 2 | 6 |\n"
+    },
+    {
+      "id": "ceramics",
+      "markdown": "# Alder Ceramics\n\nThe community studio keeps clay stock behind the reception desk. The glazing area and the wheel room have separate cupboards, and new members are shown both locations.\n\n## Kiln schedule\nA preheat cycle is performed before loading the smaller kiln. The larger kiln must cool overnight before the shelf is checked. The smaller kiln is loaded on Tuesday afternoons.\n\n## Workshop bookings\nA member may move a booking once without a charge. Call the studio before the previous day ends. Large groups must reserve the wheel room separately.\n\n## Glaze inventory\n| Material | Storage shelf | Restock quantity |\n| --- | --- | --- |\n| Willow green | B3 | 12 jars |\n| Dune white | C2 | 8 jars |\n| River blue | A4 | 6 jars |\n| Copper wash | D1 | 4 jars |\n| Ochre matte | C3 | 10 jars |\n| Mist gray | B2 | 9 jars |\n| Lilac shine | A1 | 5 jars |\n"
+    },
+    {
+      "id": "tram",
+      "markdown": "# Meadow Tram Museum\n\nThe museum offers guided walks and displays retired vehicles. Donation envelopes are placed beside the ticket counter, and the display case keys are kept in a labeled cabinet.\n\n## Holiday operations\nWhen the museum closes early, the guide checks the platform first. The final public ride ends at sixteen thirty on winter holidays. Staff then record the condition of the passenger seats.\n\n## Ticket office\nThe telephone is answered from the opening bell until the last group leaves. Tickets bought at the counter can be exchanged for the next available ride when a vehicle is delayed.\n\n## Maintenance register\n| Vehicle | Inspection interval | Parking bay |\n| --- | --- | --- |\n| Linden | fortnightly | North |\n| Rowan | monthly | East |\n| Hazel | weekly | West |\n| Aspen | quarterly | South |\n| Cedar | monthly | West |\n| Birch | fortnightly | East |\n| Elm | daily | North |\n"
+    },
+    {
+      "id": "library",
+      "markdown": "# Meadow Library Annex\n\nA reading room occupies the ground level, beside the public desk. The annex stores reference books that are not ordinarily lent. Requests can be left at the desk until closing time.\n\n## Holiday operations\nThe winter holiday reading room closes at seventeen forty-five. The caretaker turns off the desk lamp only after the last reader leaves. Returned books wait on a cart until the next weekday.\n\n## Reservations\nReaders may reserve a study booth for ninety minutes. The booth keypad is checked each morning. A group larger than four should use a meeting table instead.\n\n## Meeting rooms\n| Room | Seating | Window direction |\n| --- | --- | --- |\n| Linden | 12 | East |\n| Rowan | 8 | West |\n| Hazel | 6 | North |\n| Aspen | 14 | South |\n| Cedar | 10 | East |\n| Elm | 4 | South |\n"
+    },
+    {
+      "id": "observatory",
+      "markdown": "# Quarry Observatory\n\nThe amateur astronomy group meets in an old stone building. Its members use the main telescope and organize talks in a side room. Borrowed eyepieces are returned to a padded case.\n\n## Visitor arrivals\nNew participants sign in at the entrance. On cloudy nights, a host explains the exhibit in the side room. On clear nights, the dome opens after the welcome talk. The welcome talk begins at nineteen fifteen.\n\n## Equipment care\nThe eyepiece case is kept dry during transport. After closing, the dew shield is wiped down and left in the drying rack. If frost is present, the optical cover stays open until the surface clears.\n\n## Field practice\nTraining notebooks are stored in the wooden cabinet. Each notebook includes space for sketches, cloud notes and a list of reference stars.\n"
+    },
+    {
+      "id": "station",
+      "markdown": "# Willow Field Station\n\nVolunteers monitor wildlife along a marked trail. They wear numbered vests and carry a paper map of the route. The information desk hands out pencils and small notebooks.\n\n## Visitor arrivals\nThe introduction starts at nine thirty near the eastern gate. After checking a map, participants walk to the observation shelter. Raincoats can be borrowed from a crate.\n\n## Seasonal counts\nDuring spring surveys, the first count covers the western meadow. The later count takes place on the ridge after volunteers compare their notebooks. Observers record both species and direction of movement.\n\n## Records and equipment\nPencils are sharpened before the evening briefing. Battery packs are kept in the dry box on the second shelf. Equipment borrowed for the ridge route is returned after the notebook check.\n"
+    },
+    {
+      "id": "clinic",
+      "markdown": "# Bramble Sewing Cooperative\n\nThe group runs an evening repair workshop for its members. The main room contains five machines, a long table for fabric and a cupboard of cotton thread.\n\n## Machine service\nOne technician inspects the pedal each month. If the belt slips, the machine is marked for maintenance and not available for booking. The technician signs the repair log after testing the pedal.\n\n## Records and equipment\nThe scissors are kept next to the cutting mat. The spare buttons are stored in the shallow drawer beside the ruler. Members record fabric usage in the ledger.\n\n## Open sessions\nA beginner attends an introductory session before using the large machine. On Thursdays the introductory session starts at eighteen twenty. Members bring a small sample of fabric for practice.\n"
+    },
+    {
+      "id": "depot",
+      "markdown": "# Bramble Bicycle Depot\n\nThe depot offers repair help for local riders. Volunteers use work stands and store hand tools in a cabinet. Each completed repair is entered in a notebook by the front door.\n\n## Machine service\nThe stand is checked for loose joints before opening, and the floor is swept after closing. If a pump hose is damaged, the pump is placed away from the borrowed tools. The annual stand inspection happens in September.\n\n## Records and equipment\nSpare inner tubes are stored in the deep drawer under the cabinet. Oil and cloths sit on a shelf near the wash basin. A volunteer records which parts are used in the repair notebook.\n\n## Open sessions\nBeginners may attend the wheel clinic on Saturdays. The wheel clinic starts at ten forty-five. A volunteer explains how to use the stand before a bicycle is placed on it.\n"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "family": "prose",
+      "text": "How long is the Harbor Orchard irrigation cycle for the northern beds?",
+      "required_evidence_groups": [
+        {
+          "document": "orchard",
+          "snippets": [
+            "The north beds use eight minutes at dawn."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "family": "prose",
+      "text": "When is Alder Ceramics smallest kiln loaded?",
+      "required_evidence_groups": [
+        {
+          "document": "ceramics",
+          "snippets": [
+            "The smaller kiln is loaded on Tuesday afternoons."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "family": "heading",
+      "text": "When does the Meadow Tram Museum end its holiday ride?",
+      "required_evidence_groups": [
+        {
+          "document": "tram",
+          "snippets": [
+            "The final public ride ends at sixteen thirty on winter holidays."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "family": "heading",
+      "text": "What closing time applies to the reading room during Meadow Library winter holidays?",
+      "required_evidence_groups": [
+        {
+          "document": "library",
+          "snippets": [
+            "The winter holiday reading room closes at seventeen forty-five."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "family": "heading",
+      "text": "When does the welcome talk at Quarry Observatory start?",
+      "required_evidence_groups": [
+        {
+          "document": "observatory",
+          "snippets": [
+            "The welcome talk begins at nineteen fifteen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "family": "heading",
+      "text": "What time is the eastern gate introduction at Willow Field Station?",
+      "required_evidence_groups": [
+        {
+          "document": "station",
+          "snippets": [
+            "The introduction starts at nine thirty near the eastern gate."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "family": "table",
+      "text": "How many people cover the opening shift for Greenhouse visits at Harbor Orchard?",
+      "required_evidence_groups": [
+        {
+          "document": "orchard",
+          "snippets": [
+            "| Assignment | Opening shift | Closing shift |",
+            "| Greenhouse visits | 5 | 1 |"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "family": "table",
+      "text": "Which shelf contains the Copper wash glaze at Alder Ceramics?",
+      "required_evidence_groups": [
+        {
+          "document": "ceramics",
+          "snippets": [
+            "| Material | Storage shelf | Restock quantity |",
+            "| Copper wash | D1 | 4 jars |"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "family": "table",
+      "text": "How often does the Birch vehicle get inspected at Meadow Tram Museum?",
+      "required_evidence_groups": [
+        {
+          "document": "tram",
+          "snippets": [
+            "| Vehicle | Inspection interval | Parking bay |",
+            "| Birch | fortnightly | East |"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "family": "table",
+      "text": "What is the seating capacity of the Hazel room at Meadow Library?",
+      "required_evidence_groups": [
+        {
+          "document": "library",
+          "snippets": [
+            "| Room | Seating | Window direction |",
+            "| Hazel | 6 | North |"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "family": "table",
+      "text": "What closing shift staffing is scheduled for River walk at Harbor Orchard?",
+      "required_evidence_groups": [
+        {
+          "document": "orchard",
+          "snippets": [
+            "| Assignment | Opening shift | Closing shift |",
+            "| River walk | 2 | 6 |"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "family": "table",
+      "text": "How many jars of River blue are restocked at Alder Ceramics?",
+      "required_evidence_groups": [
+        {
+          "document": "ceramics",
+          "snippets": [
+            "| Material | Storage shelf | Restock quantity |",
+            "| River blue | A4 | 6 jars |"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "family": "multi",
+      "text": "What are the spring survey locations for Willow Field Station in sequence?",
+      "required_evidence_groups": [
+        {
+          "document": "station",
+          "snippets": [
+            "During spring surveys, the first count covers the western meadow.",
+            "The later count takes place on the ridge after volunteers compare their notebooks."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "family": "multi",
+      "text": "What are the rules for Alder Ceramics booking changes and large group wheel room reservations?",
+      "required_evidence_groups": [
+        {
+          "document": "ceramics",
+          "snippets": [
+            "A member may move a booking once without a charge.",
+            "Call the studio before the previous day ends.",
+            "Large groups must reserve the wheel room separately."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "family": "prose",
+      "text": "Where can I find Bramble Sewing spare buttons?",
+      "required_evidence_groups": [
+        {
+          "document": "clinic",
+          "snippets": [
+            "The spare buttons are stored in the shallow drawer beside the ruler."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "family": "prose",
+      "text": "Where are Bramble Bicycle spare inner tubes kept?",
+      "required_evidence_groups": [
+        {
+          "document": "depot",
+          "snippets": [
+            "Spare inner tubes are stored in the deep drawer under the cabinet."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "family": "multi",
+      "text": "When do the Bramble Sewing introductory session and Bramble Bicycle wheel clinic start?",
+      "required_evidence_groups": [
+        {
+          "document": "clinic",
+          "snippets": [
+            "On Thursdays the introductory session starts at eighteen twenty."
+          ]
+        },
+        {
+          "document": "depot",
+          "snippets": [
+            "The wheel clinic starts at ten forty-five."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "family": "multi",
+      "text": "What must Quarry Observatory do to the dew shield after closing and the optical cover on frosty nights?",
+      "required_evidence_groups": [
+        {
+          "document": "observatory",
+          "snippets": [
+            "After closing, the dew shield is wiped down and left in the drying rack.",
+            "If frost is present, the optical cover stays open until the surface clears."
+          ]
+        }
+      ]
+    }
+  ]
+}
