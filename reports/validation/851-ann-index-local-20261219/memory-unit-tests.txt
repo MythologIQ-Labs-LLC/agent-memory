@@ -1,0 +1,7 @@
+test_incomplete_and_units_fail (test_measure_memory.TestRollup.test_incomplete_and_units_fail) ... ok
+test_parse (test_measure_memory.TestRollup.test_parse) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

@@ -1,0 +1,56 @@
+{
+  "profile_sha256": "231134f222994018d49440a750e167f476b78a0165d9f0ced5faa4d442b38e04",
+  "query_sha256": "f5d19d8aba2245e6b83db73f725700b655dfbfd720017d4545938bb6597432ea",
+  "ranking_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+  "raw_sha256": "91ecde7663140561b207f5572160f80a53f992078340499dea68c885ea7bacea",
+  "source_commit": "1fea9ce45121e3b067a865722f960f4edc590114",
+  "source_sha256": "097648d0f2c772aea889ae82c70d8c4f3405ce6bf24ebc4fc1601bdcac4503d7",
+  "source_tree": "5b03cf02203dd7853e4b12773d2c6827be90d9ae",
+  "summary": {
+    "flat": {
+      "loaded_rss_delta_median_kib": 30764.0,
+      "serialized_bytes": [
+        29184045,
+        29184045,
+        29184045
+      ],
+      "warm_private_delta_median_kib": 31712.0,
+      "warm_pss_delta_median_kib": 31748.0,
+      "warm_rss_delta_median_kib": 31784.0,
+      "warm_rss_delta_range_kib": [
+        31724,
+        31788
+      ]
+    },
+    "hnsw": {
+      "loaded_rss_delta_median_kib": 35756.0,
+      "serialized_bytes": [
+        34354818,
+        34354818,
+        34354818
+      ],
+      "warm_private_delta_median_kib": 36832.0,
+      "warm_pss_delta_median_kib": 36868.0,
+      "warm_rss_delta_median_kib": 36904.0,
+      "warm_rss_delta_range_kib": [
+        36836,
+        36904
+      ]
+    },
+    "ivf": {
+      "loaded_rss_delta_median_kib": 31044.0,
+      "serialized_bytes": [
+        29533771,
+        29533771,
+        29533771
+      ],
+      "warm_private_delta_median_kib": 32000.0,
+      "warm_pss_delta_median_kib": 32036.0,
+      "warm_rss_delta_median_kib": 32072.0,
+      "warm_rss_delta_range_kib": [
+        32072,
+        32072
+      ]
+    }
+  }
+}

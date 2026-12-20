@@ -1,0 +1,410 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "profile": {
+    "authority_effect": "none",
+    "claim_limit": "Measurements characterize CPU process resident delta and representation size at one synthetic index scale, not production workload, model memory, exclusive index allocator cost, cold disk timing or real benchmark score.",
+    "frozen_document_sha256": "f560b6281a4d99bb2fcf6df493817e92a0b66cb42e50d41fe23c75efba6f3521",
+    "frozen_rank_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+    "method": "Generate the exact prior synthetic matrices in orchestrator. For each arm/repetition pre-frozen build settings; write serialized index in a separate process with document matrix mmapped. Start a new querying process per index; touch only query matrix before baseline, measure RSS/PSS/private at all phases before and after exact top-50 ranking and validate same ranking digest. No document matrix or index in baseline query process. Serialized bytes recorded separately. Use paired baseline subtraction; delta includes resident model/index/FAISS/library allocation changes, not precise allocator accounting. No mmap index, no model.",
+    "native_process_metrics": [
+      "Rss",
+      "Pss",
+      "Private_Clean",
+      "Private_Dirty"
+    ],
+    "parent_commit": "00081fb102409c86bc31bc1ee34abc53c137a100",
+    "phases": [
+      "cold_worker_before_index_load_with_queries_touched",
+      "after_index_deserialize",
+      "after_all_256_top50_queries"
+    ],
+    "profile": "issue-851-synthetic-ann-19k-resident-v1",
+    "source": "/proc/self/smaps_rollup",
+    "synthetic_profile": "issue-851-synthetic-ann-19k-v1"
+  },
+  "profile_sha256": "231134f222994018d49440a750e167f476b78a0165d9f0ced5faa4d442b38e04",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "runs": [
+    {
+      "after": {
+        "Private_Clean": 2612,
+        "Private_Dirty": 53980,
+        "Pss": 70394,
+        "Rss": 87284
+      },
+      "before": {
+        "Private_Clean": 76,
+        "Private_Dirty": 24864,
+        "Pss": 38706,
+        "Rss": 55560
+      },
+      "delta_after_kib": {
+        "Private_Clean": 2536,
+        "Private_Dirty": 29116,
+        "Pss": 31688,
+        "Rss": 31724
+      },
+      "delta_loaded_kib": {
+        "Private_Clean": 2216,
+        "Private_Dirty": 28504,
+        "Pss": 30720,
+        "Rss": 30720
+      },
+      "kind": "flat",
+      "loaded": {
+        "Private_Clean": 2292,
+        "Private_Dirty": 53368,
+        "Pss": 69426,
+        "Rss": 86280
+      },
+      "query_sha256": "f5d19d8aba2245e6b83db73f725700b655dfbfd720017d4545938bb6597432ea",
+      "ranking_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+      "repetition": 1,
+      "serialized_bytes": 29184045
+    },
+    {
+      "after": {
+        "Private_Clean": 2632,
+        "Private_Dirty": 59060,
+        "Pss": 75493,
+        "Rss": 92392
+      },
+      "before": {
+        "Private_Clean": 68,
+        "Private_Dirty": 24860,
+        "Pss": 38693,
+        "Rss": 55556
+      },
+      "delta_after_kib": {
+        "Private_Clean": 2564,
+        "Private_Dirty": 34200,
+        "Pss": 36800,
+        "Rss": 36836
+      },
+      "delta_loaded_kib": {
+        "Private_Clean": 2260,
+        "Private_Dirty": 33496,
+        "Pss": 35756,
+        "Rss": 35756
+      },
+      "kind": "hnsw",
+      "loaded": {
+        "Private_Clean": 2328,
+        "Private_Dirty": 58356,
+        "Pss": 74449,
+        "Rss": 91312
+      },
+      "query_sha256": "f5d19d8aba2245e6b83db73f725700b655dfbfd720017d4545938bb6597432ea",
+      "ranking_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+      "repetition": 1,
+      "serialized_bytes": 34354818
+    },
+    {
+      "after": {
+        "Private_Clean": 2568,
+        "Private_Dirty": 54328,
+        "Pss": 70693,
+        "Rss": 87588
+      },
+      "before": {
+        "Private_Clean": 36,
+        "Private_Dirty": 24860,
+        "Pss": 38657,
+        "Rss": 55516
+      },
+      "delta_after_kib": {
+        "Private_Clean": 2532,
+        "Private_Dirty": 29468,
+        "Pss": 32036,
+        "Rss": 32072
+      },
+      "delta_loaded_kib": {
+        "Private_Clean": 2264,
+        "Private_Dirty": 28780,
+        "Pss": 31044,
+        "Rss": 31044
+      },
+      "kind": "ivf",
+      "loaded": {
+        "Private_Clean": 2300,
+        "Private_Dirty": 53640,
+        "Pss": 69701,
+        "Rss": 86560
+      },
+      "query_sha256": "f5d19d8aba2245e6b83db73f725700b655dfbfd720017d4545938bb6597432ea",
+      "ranking_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+      "repetition": 1,
+      "serialized_bytes": 29533771
+    },
+    {
+      "after": {
+        "Private_Clean": 2592,
+        "Private_Dirty": 54332,
+        "Pss": 70729,
+        "Rss": 87632
+      },
+      "before": {
+        "Private_Clean": 60,
+        "Private_Dirty": 24864,
+        "Pss": 38693,
+        "Rss": 55560
+      },
+      "delta_after_kib": {
+        "Private_Clean": 2532,
+        "Private_Dirty": 29468,
+        "Pss": 32036,
+        "Rss": 32072
+      },
+      "delta_loaded_kib": {
+        "Private_Clean": 2264,
+        "Private_Dirty": 28780,
+        "Pss": 31044,
+        "Rss": 31044
+      },
+      "kind": "ivf",
+      "loaded": {
+        "Private_Clean": 2324,
+        "Private_Dirty": 53644,
+        "Pss": 69737,
+        "Rss": 86604
+      },
+      "query_sha256": "f5d19d8aba2245e6b83db73f725700b655dfbfd720017d4545938bb6597432ea",
+      "ranking_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+      "repetition": 2,
+      "serialized_bytes": 29533771
+    },
+    {
+      "after": {
+        "Private_Clean": 2632,
+        "Private_Dirty": 53972,
+        "Pss": 70401,
+        "Rss": 87296
+      },
+      "before": {
+        "Private_Clean": 36,
+        "Private_Dirty": 24856,
+        "Pss": 38653,
+        "Rss": 55512
+      },
+      "delta_after_kib": {
+        "Private_Clean": 2596,
+        "Private_Dirty": 29116,
+        "Pss": 31748,
+        "Rss": 31784
+      },
+      "delta_loaded_kib": {
+        "Private_Clean": 2260,
+        "Private_Dirty": 28504,
+        "Pss": 30764,
+        "Rss": 30764
+      },
+      "kind": "flat",
+      "loaded": {
+        "Private_Clean": 2296,
+        "Private_Dirty": 53360,
+        "Pss": 69417,
+        "Rss": 86276
+      },
+      "query_sha256": "f5d19d8aba2245e6b83db73f725700b655dfbfd720017d4545938bb6597432ea",
+      "ranking_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+      "repetition": 2,
+      "serialized_bytes": 29184045
+    },
+    {
+      "after": {
+        "Private_Clean": 2676,
+        "Private_Dirty": 59056,
+        "Pss": 75535,
+        "Rss": 92436
+      },
+      "before": {
+        "Private_Clean": 36,
+        "Private_Dirty": 24864,
+        "Pss": 38667,
+        "Rss": 55532
+      },
+      "delta_after_kib": {
+        "Private_Clean": 2640,
+        "Private_Dirty": 34192,
+        "Pss": 36868,
+        "Rss": 36904
+      },
+      "delta_loaded_kib": {
+        "Private_Clean": 2260,
+        "Private_Dirty": 33496,
+        "Pss": 35756,
+        "Rss": 35756
+      },
+      "kind": "hnsw",
+      "loaded": {
+        "Private_Clean": 2296,
+        "Private_Dirty": 58360,
+        "Pss": 74423,
+        "Rss": 91288
+      },
+      "query_sha256": "f5d19d8aba2245e6b83db73f725700b655dfbfd720017d4545938bb6597432ea",
+      "ranking_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+      "repetition": 2,
+      "serialized_bytes": 34354818
+    },
+    {
+      "after": {
+        "Private_Clean": 2680,
+        "Private_Dirty": 59048,
+        "Pss": 75525,
+        "Rss": 92420
+      },
+      "before": {
+        "Private_Clean": 36,
+        "Private_Dirty": 24860,
+        "Pss": 38657,
+        "Rss": 55516
+      },
+      "delta_after_kib": {
+        "Private_Clean": 2644,
+        "Private_Dirty": 34188,
+        "Pss": 36868,
+        "Rss": 36904
+      },
+      "delta_loaded_kib": {
+        "Private_Clean": 2260,
+        "Private_Dirty": 33496,
+        "Pss": 35756,
+        "Rss": 35756
+      },
+      "kind": "hnsw",
+      "loaded": {
+        "Private_Clean": 2296,
+        "Private_Dirty": 58356,
+        "Pss": 74413,
+        "Rss": 91272
+      },
+      "query_sha256": "f5d19d8aba2245e6b83db73f725700b655dfbfd720017d4545938bb6597432ea",
+      "ranking_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+      "repetition": 3,
+      "serialized_bytes": 34354818
+    },
+    {
+      "after": {
+        "Private_Clean": 2596,
+        "Private_Dirty": 54324,
+        "Pss": 70725,
+        "Rss": 87628
+      },
+      "before": {
+        "Private_Clean": 60,
+        "Private_Dirty": 24860,
+        "Pss": 38689,
+        "Rss": 55556
+      },
+      "delta_after_kib": {
+        "Private_Clean": 2536,
+        "Private_Dirty": 29464,
+        "Pss": 32036,
+        "Rss": 32072
+      },
+      "delta_loaded_kib": {
+        "Private_Clean": 2264,
+        "Private_Dirty": 28780,
+        "Pss": 31044,
+        "Rss": 31044
+      },
+      "kind": "ivf",
+      "loaded": {
+        "Private_Clean": 2324,
+        "Private_Dirty": 53640,
+        "Pss": 69733,
+        "Rss": 86600
+      },
+      "query_sha256": "f5d19d8aba2245e6b83db73f725700b655dfbfd720017d4545938bb6597432ea",
+      "ranking_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+      "repetition": 3,
+      "serialized_bytes": 29533771
+    },
+    {
+      "after": {
+        "Private_Clean": 2648,
+        "Private_Dirty": 53980,
+        "Pss": 71114,
+        "Rss": 87304
+      },
+      "before": {
+        "Private_Clean": 52,
+        "Private_Dirty": 24860,
+        "Pss": 39362,
+        "Rss": 55516
+      },
+      "delta_after_kib": {
+        "Private_Clean": 2596,
+        "Private_Dirty": 29120,
+        "Pss": 31752,
+        "Rss": 31788
+      },
+      "delta_loaded_kib": {
+        "Private_Clean": 2260,
+        "Private_Dirty": 28504,
+        "Pss": 30764,
+        "Rss": 30764
+      },
+      "kind": "flat",
+      "loaded": {
+        "Private_Clean": 2312,
+        "Private_Dirty": 53364,
+        "Pss": 70126,
+        "Rss": 86280
+      },
+      "query_sha256": "f5d19d8aba2245e6b83db73f725700b655dfbfd720017d4545938bb6597432ea",
+      "ranking_sha256": "b8a07f99bc6fd045b604bc02a38b4e08cd0b9801c2be7c3918d8d920b73ef148",
+      "repetition": 3,
+      "serialized_bytes": 29184045
+    }
+  ],
+  "source_sha256": "097648d0f2c772aea889ae82c70d8c4f3405ce6bf24ebc4fc1601bdcac4503d7",
+  "summary": {
+    "flat": {
+      "loaded_rss_delta_median_kib": 30764.0,
+      "serialized_bytes": [
+        29184045,
+        29184045,
+        29184045
+      ],
+      "warm_private_delta_median_kib": 31712.0,
+      "warm_pss_delta_median_kib": 31748.0,
+      "warm_rss_delta_median_kib": 31784.0,
+      "warm_rss_delta_range_kib": [
+        31724,
+        31788
+      ]
+    },
+    "hnsw": {
+      "loaded_rss_delta_median_kib": 35756.0,
+      "serialized_bytes": [
+        34354818,
+        34354818,
+        34354818
+      ],
+      "warm_private_delta_median_kib": 36832.0,
+      "warm_pss_delta_median_kib": 36868.0,
+      "warm_rss_delta_median_kib": 36904.0,
+      "warm_rss_delta_range_kib": [
+        36836,
+        36904
+      ]
+    },
+    "ivf": {
+      "loaded_rss_delta_median_kib": 31044.0,
+      "serialized_bytes": [
+        29533771,
+        29533771,
+        29533771
+      ],
+      "warm_private_delta_median_kib": 32000.0,
+      "warm_pss_delta_median_kib": 32036.0,
+      "warm_rss_delta_median_kib": 32072.0,
+      "warm_rss_delta_range_kib": [
+        32072,
+        32072
+      ]
+    }
+  }
+}
