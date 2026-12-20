@@ -1,0 +1,10 @@
+test_embedding_count_matches_source_units (test_850_learned_chunking.LearnedChunking850Tests.test_embedding_count_matches_source_units) ... ok
+test_fixed_floor_strict_inequality (test_850_learned_chunking.LearnedChunking850Tests.test_fixed_floor_strict_inequality) ... ok
+test_high_similarity_still_respects_budget (test_850_learned_chunking.LearnedChunking850Tests.test_high_similarity_still_respects_budget) ... ok
+test_indexed_body_ranker_parity (test_850_learned_chunking.LearnedChunking850Tests.test_indexed_body_ranker_parity) ... ok
+test_vector_shape_and_nonfinite_refusal (test_850_learned_chunking.LearnedChunking850Tests.test_vector_shape_and_nonfinite_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

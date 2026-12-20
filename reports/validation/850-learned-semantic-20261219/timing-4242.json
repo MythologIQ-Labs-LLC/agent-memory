@@ -1,0 +1,41 @@
+{
+  "cost_unit": "nonexclusive local perf_counter wall seconds",
+  "model_file_verify_seconds": 0.06550010000137263,
+  "model_provider_init_including_reverification_seconds": 0.4397428740012401,
+  "not_production_benchmark": true,
+  "strategies": {
+    "fixed_overlap": {
+      "boundary_packing_seconds": null,
+      "control_parse_and_segment_seconds": 0.0003190499992342666,
+      "embedding_seconds": 0.0,
+      "in_memory_chunk_index_seconds": 0.00010966500121867284,
+      "query_bm25_max_seconds": 0.0007665420016564894,
+      "query_bm25_mean_seconds": 0.0005414058333472996,
+      "query_bm25_total_seconds": 0.009745305000251392,
+      "query_count": 18,
+      "source_parse_seconds": null
+    },
+    "hierarchical_table_aware": {
+      "boundary_packing_seconds": null,
+      "control_parse_and_segment_seconds": 0.0008703980020072777,
+      "embedding_seconds": 0.0,
+      "in_memory_chunk_index_seconds": 0.00011271899711573496,
+      "query_bm25_max_seconds": 0.0024837550008669496,
+      "query_bm25_mean_seconds": 0.0005764089445518847,
+      "query_bm25_total_seconds": 0.010375361001933925,
+      "query_count": 18,
+      "source_parse_seconds": null
+    },
+    "learned_semantic_minilm": {
+      "boundary_packing_seconds": 0.004524984997260617,
+      "control_parse_and_segment_seconds": null,
+      "embedding_seconds": 0.8906182969949441,
+      "in_memory_chunk_index_seconds": 0.00022565900144400075,
+      "query_bm25_max_seconds": 0.0011276750010438263,
+      "query_bm25_mean_seconds": 0.0005819318331406168,
+      "query_bm25_total_seconds": 0.010474772996531101,
+      "query_count": 18,
+      "source_parse_seconds": 0.0006752670014975592
+    }
+  }
+}

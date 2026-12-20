@@ -1,0 +1,13 @@
+test_config_digest_binds_library_versions (test_representation_onnx.ManifestTests.test_config_digest_binds_library_versions) ... ok
+test_fetch_refuses_symlinked_target (test_representation_onnx.ManifestTests.test_fetch_refuses_symlinked_target) ... ok
+test_manifest_pins_revision_and_every_file (test_representation_onnx.ManifestTests.test_manifest_pins_revision_and_every_file) ... ok
+test_missing_model_dir_is_unavailable (test_representation_onnx.ManifestTests.test_missing_model_dir_is_unavailable) ... ok
+test_golden_vectors_and_topk_order (test_representation_onnx.ProviderTests.test_golden_vectors_and_topk_order) ... ok
+test_spec_and_unit_norm_float32 (test_representation_onnx.ProviderTests.test_spec_and_unit_norm_float32) ... ok
+test_tampered_model_file_is_refused (test_representation_onnx.ProviderTests.test_tampered_model_file_is_refused) ... ok
+test_truncation_at_512_tokens (test_representation_onnx.ProviderTests.test_truncation_at_512_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.570s
+
+OK

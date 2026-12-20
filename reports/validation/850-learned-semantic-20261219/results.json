@@ -1,0 +1,1189 @@
+{
+  "boundary_similarity_floor": 0.3,
+  "fixture_sha256": "818003d089c16d9cddba951cb5bf517bc373ccaad2c2f7720efe4d17a1c2bb8e",
+  "learned_embedding_query_ranking": false,
+  "model_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+  "previous_result_sha256": "65dee97ca975ca83aa6ef76b189981d2dd7163900bddd6d9069797bf50415dcd",
+  "representation": {
+    "authority_effect": "none",
+    "config_digest": "sha256:7447705443160d1ae7c1de49902b786bd3f578d06e7125c05dabaed52dd31aee",
+    "deterministic_rebuild": true,
+    "dimensions": 384,
+    "rebuild_posture": "deterministic_rebuild_from_canonical",
+    "representation_ref": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1@b207367",
+    "representation_version": "onnx-mean-l2-f32/1.0.0"
+  },
+  "same_frozen_body_bm25_controls": true,
+  "semantic_dependencies": {
+    "flatbuffers": "25.12.19",
+    "numpy": "2.4.6",
+    "onnxruntime": "1.30.0",
+    "packaging": "26.3",
+    "protobuf": "7.36.2",
+    "tokenizers": "0.23.2"
+  },
+  "strategies": {
+    "fixed_overlap": {
+      "aggregate": {
+        "all_required_group_rate": 0.4444444444444444,
+        "macro_answer_bearing_chunk_precision": 0.17592592592592593,
+        "macro_group_recall": 0.4444444444444444,
+        "mean_context_words": 112.27777777777777,
+        "query_count": 18,
+        "rank_one_group_recall": 0.3055555555555556
+      },
+      "budgeted_comparison": true,
+      "families": {
+        "heading": {
+          "all_required_group_rate": 0.75,
+          "macro_answer_bearing_chunk_precision": 0.25,
+          "macro_group_recall": 0.75,
+          "mean_context_words": 116.5,
+          "query_count": 4,
+          "rank_one_group_recall": 0.75
+        },
+        "multi": {
+          "all_required_group_rate": 0.5,
+          "macro_answer_bearing_chunk_precision": 0.25,
+          "macro_group_recall": 0.5,
+          "mean_context_words": 112.5,
+          "query_count": 4,
+          "rank_one_group_recall": 0.375
+        },
+        "prose": {
+          "all_required_group_rate": 0.75,
+          "macro_answer_bearing_chunk_precision": 0.29166666666666663,
+          "macro_group_recall": 0.75,
+          "mean_context_words": 108.5,
+          "query_count": 4,
+          "rank_one_group_recall": 0.25
+        },
+        "table": {
+          "all_required_group_rate": 0,
+          "macro_answer_bearing_chunk_precision": 0.0,
+          "macro_group_recall": 0.0,
+          "mean_context_words": 111.83333333333333,
+          "query_count": 6,
+          "rank_one_group_recall": 0.0
+        }
+      },
+      "indexed_chunks": 35,
+      "indexed_words": 1544,
+      "rows": [
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 117,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "prose",
+          "group_recall": 1.0,
+          "query_id": "q01",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "orchard:00000",
+            "orchard:00001",
+            "station:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 117,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "prose",
+          "group_recall": 1.0,
+          "query_id": "q02",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "ceramics:00000",
+            "ceramics:00001",
+            "station:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 117,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "heading",
+          "group_recall": 0.0,
+          "query_id": "q03",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "tram:00000",
+            "tram:00002",
+            "station:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 117,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "heading",
+          "group_recall": 1.0,
+          "query_id": "q04",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "library:00000",
+            "station:00001",
+            "station:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 116,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "heading",
+          "group_recall": 1.0,
+          "query_id": "q05",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "observatory:00001",
+            "observatory:00000",
+            "clinic:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 116,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "heading",
+          "group_recall": 1.0,
+          "query_id": "q06",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "station:00000",
+            "station:00001",
+            "clinic:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 116,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q07",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "orchard:00003",
+            "orchard:00000",
+            "clinic:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 117,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q08",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "depot:00002",
+            "ceramics:00003",
+            "station:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 116,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q09",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "tram:00000",
+            "tram:00002",
+            "tram:00004"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 116,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q10",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "library:00000",
+            "library:00002",
+            "clinic:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 90,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q11",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "orchard:00002",
+            "orchard:00004",
+            "clinic:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 116,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q12",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "ceramics:00003",
+            "ceramics:00000",
+            "clinic:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 117,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "multi",
+          "group_recall": 0.0,
+          "query_id": "q13",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "station:00000",
+            "observatory:00002",
+            "station:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 117,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "multi",
+          "group_recall": 0.0,
+          "query_id": "q14",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "ceramics:00000",
+            "clinic:00001",
+            "station:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 100,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "prose",
+          "group_recall": 0.0,
+          "query_id": "q15",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "clinic:00000",
+            "clinic:00001"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.5,
+          "context_words": 100,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "prose",
+          "group_recall": 1.0,
+          "query_id": "q16",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "depot:00002",
+            "depot:00001"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.6666666666666666,
+          "context_words": 99,
+          "covered_group_indexes": [
+            0,
+            1
+          ],
+          "covered_groups": 2,
+          "family": "multi",
+          "group_recall": 1.0,
+          "query_id": "q17",
+          "rank_one_group_recall": 0.5,
+          "returned_ids": [
+            "depot:00003",
+            "clinic:00003",
+            "clinic:00002"
+          ],
+          "total_groups": 2
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 117,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "multi",
+          "group_recall": 1.0,
+          "query_id": "q18",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "observatory:00002",
+            "observatory:00000",
+            "station:00003"
+          ],
+          "total_groups": 1
+        }
+      ],
+      "table_integrity": {
+        "complete_row_missing_header_occurrences": 29,
+        "complete_row_occurrences": 33,
+        "partial_row_occurrences": 9
+      }
+    },
+    "hierarchical_table_aware": {
+      "aggregate": {
+        "all_required_group_rate": 1,
+        "macro_answer_bearing_chunk_precision": 0.3611111111111111,
+        "macro_group_recall": 1.0,
+        "mean_context_words": 108.66666666666667,
+        "query_count": 18,
+        "rank_one_group_recall": 0.8611111111111112
+      },
+      "budgeted_comparison": true,
+      "families": {
+        "heading": {
+          "all_required_group_rate": 1,
+          "macro_answer_bearing_chunk_precision": 0.3333333333333333,
+          "macro_group_recall": 1.0,
+          "mean_context_words": 106.75,
+          "query_count": 4,
+          "rank_one_group_recall": 0.75
+        },
+        "multi": {
+          "all_required_group_rate": 1,
+          "macro_answer_bearing_chunk_precision": 0.41666666666666663,
+          "macro_group_recall": 1.0,
+          "mean_context_words": 105.25,
+          "query_count": 4,
+          "rank_one_group_recall": 0.625
+        },
+        "prose": {
+          "all_required_group_rate": 1,
+          "macro_answer_bearing_chunk_precision": 0.3333333333333333,
+          "macro_group_recall": 1.0,
+          "mean_context_words": 107.5,
+          "query_count": 4,
+          "rank_one_group_recall": 1.0
+        },
+        "table": {
+          "all_required_group_rate": 1,
+          "macro_answer_bearing_chunk_precision": 0.3611111111111111,
+          "macro_group_recall": 1.0,
+          "mean_context_words": 113,
+          "query_count": 6,
+          "rank_one_group_recall": 1.0
+        }
+      },
+      "indexed_chunks": 39,
+      "indexed_words": 1461,
+      "rows": [
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 102,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "prose",
+          "group_recall": 1.0,
+          "query_id": "q01",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "orchard:00001",
+            "orchard:00002",
+            "clinic:00000"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 104,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "prose",
+          "group_recall": 1.0,
+          "query_id": "q02",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "ceramics:00001",
+            "ceramics:00005",
+            "tram:00002"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 106,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "heading",
+          "group_recall": 1.0,
+          "query_id": "q03",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "tram:00001",
+            "tram:00002",
+            "tram:00005"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 112,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "heading",
+          "group_recall": 1.0,
+          "query_id": "q04",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "library:00000",
+            "library:00001",
+            "tram:00001"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 104,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "heading",
+          "group_recall": 1.0,
+          "query_id": "q05",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "observatory:00001",
+            "observatory:00003",
+            "observatory:00000"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 105,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "heading",
+          "group_recall": 1.0,
+          "query_id": "q06",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "station:00001",
+            "station:00003",
+            "station:00000"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 119,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "table",
+          "group_recall": 1.0,
+          "query_id": "q07",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "orchard:00004",
+            "orchard:00003",
+            "orchard:00000"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 115,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "table",
+          "group_recall": 1.0,
+          "query_id": "q08",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "ceramics:00004",
+            "ceramics:00005",
+            "ceramics:00001"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 112,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "table",
+          "group_recall": 1.0,
+          "query_id": "q09",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "tram:00004",
+            "tram:00005",
+            "tram:00002"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 119,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "table",
+          "group_recall": 1.0,
+          "query_id": "q10",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "library:00003",
+            "library:00004",
+            "library:00002"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 115,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "table",
+          "group_recall": 1.0,
+          "query_id": "q11",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "orchard:00005",
+            "orchard:00003",
+            "orchard:00002"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.5,
+          "context_words": 98,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "table",
+          "group_recall": 1.0,
+          "query_id": "q12",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "ceramics:00003",
+            "ceramics:00004"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 105,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "multi",
+          "group_recall": 1.0,
+          "query_id": "q13",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "station:00003",
+            "station:00002",
+            "observatory:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 95,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "multi",
+          "group_recall": 1.0,
+          "query_id": "q14",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "ceramics:00002",
+            "ceramics:00000",
+            "library:00002"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 109,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "prose",
+          "group_recall": 1.0,
+          "query_id": "q15",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "clinic:00002",
+            "depot:00002",
+            "clinic:00000"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 115,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "prose",
+          "group_recall": 1.0,
+          "query_id": "q16",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "depot:00002",
+            "clinic:00002",
+            "depot:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.6666666666666666,
+          "context_words": 104,
+          "covered_group_indexes": [
+            0,
+            1
+          ],
+          "covered_groups": 2,
+          "family": "multi",
+          "group_recall": 1.0,
+          "query_id": "q17",
+          "rank_one_group_recall": 0.5,
+          "returned_ids": [
+            "clinic:00003",
+            "depot:00003",
+            "clinic:00000"
+          ],
+          "total_groups": 2
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 117,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "multi",
+          "group_recall": 1.0,
+          "query_id": "q18",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "observatory:00002",
+            "observatory:00001",
+            "observatory:00000"
+          ],
+          "total_groups": 1
+        }
+      ],
+      "table_integrity": {
+        "complete_row_missing_header_occurrences": 0,
+        "complete_row_occurrences": 28,
+        "partial_row_occurrences": 0
+      }
+    },
+    "learned_semantic_minilm": {
+      "aggregate": {
+        "all_required_group_rate": 0.4444444444444444,
+        "macro_answer_bearing_chunk_precision": 0.16666666666666666,
+        "macro_group_recall": 0.4444444444444444,
+        "mean_context_words": 42.44444444444444,
+        "query_count": 18,
+        "rank_one_group_recall": 0.19444444444444445
+      },
+      "boundary_counts": {
+        "both_boundaries": 0,
+        "budget_boundaries": 1,
+        "embedding_units": 147,
+        "semantic_boundaries": 86
+      },
+      "budgeted_comparison": true,
+      "families": {
+        "heading": {
+          "all_required_group_rate": 0.75,
+          "macro_answer_bearing_chunk_precision": 0.25,
+          "macro_group_recall": 0.75,
+          "mean_context_words": 46.25,
+          "query_count": 4,
+          "rank_one_group_recall": 0.25
+        },
+        "multi": {
+          "all_required_group_rate": 0.5,
+          "macro_answer_bearing_chunk_precision": 0.25,
+          "macro_group_recall": 0.5,
+          "mean_context_words": 49.75,
+          "query_count": 4,
+          "rank_one_group_recall": 0.375
+        },
+        "prose": {
+          "all_required_group_rate": 0.75,
+          "macro_answer_bearing_chunk_precision": 0.25,
+          "macro_group_recall": 0.75,
+          "mean_context_words": 38.25,
+          "query_count": 4,
+          "rank_one_group_recall": 0.25
+        },
+        "table": {
+          "all_required_group_rate": 0,
+          "macro_answer_bearing_chunk_precision": 0.0,
+          "macro_group_recall": 0.0,
+          "mean_context_words": 37.833333333333336,
+          "query_count": 6,
+          "rank_one_group_recall": 0.0
+        }
+      },
+      "indexed_chunks": 95,
+      "indexed_words": 1220,
+      "rows": [
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 13,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "prose",
+          "group_recall": 0.0,
+          "query_id": "q01",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "orchard:00000",
+            "orchard:00004",
+            "orchard:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 53,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "prose",
+          "group_recall": 1.0,
+          "query_id": "q02",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "ceramics:00000",
+            "ceramics:00003",
+            "tram:00006"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 53,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "heading",
+          "group_recall": 1.0,
+          "query_id": "q03",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "tram:00000",
+            "tram:00003",
+            "tram:00006"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 25,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "heading",
+          "group_recall": 0.0,
+          "query_id": "q04",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "library:00000",
+            "library:00003",
+            "library:00001"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 83,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "heading",
+          "group_recall": 1.0,
+          "query_id": "q05",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "observatory:00002",
+            "observatory:00000",
+            "tram:00006"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 24,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "heading",
+          "group_recall": 1.0,
+          "query_id": "q06",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "station:00000",
+            "station:00004",
+            "library:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 20,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q07",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "orchard:00000",
+            "orchard:00016",
+            "orchard:00011"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 17,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q08",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "ceramics:00000",
+            "depot:00009",
+            "ceramics:00007"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 53,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q09",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "tram:00000",
+            "tram:00006",
+            "tram:00003"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 43,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q10",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "library:00000",
+            "library:00007",
+            "clinic:00001"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 28,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q11",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "orchard:00000",
+            "orchard:00011",
+            "orchard:00017"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 66,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "table",
+          "group_recall": 0.0,
+          "query_id": "q12",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "ceramics:00000",
+            "ceramics:00010",
+            "ceramics:00011"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 24,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "multi",
+          "group_recall": 0.0,
+          "query_id": "q13",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "station:00000",
+            "ceramics:00002",
+            "observatory:00005"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": false,
+          "answer_bearing_chunk_precision": 0.0,
+          "context_words": 28,
+          "covered_group_indexes": [],
+          "covered_groups": 0,
+          "family": "multi",
+          "group_recall": 0.0,
+          "query_id": "q14",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "ceramics:00000",
+            "ceramics:00006",
+            "ceramics:00002"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 42,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "prose",
+          "group_recall": 1.0,
+          "query_id": "q15",
+          "rank_one_group_recall": 0.0,
+          "returned_ids": [
+            "clinic:00000",
+            "clinic:00006",
+            "station:00006"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 45,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "prose",
+          "group_recall": 1.0,
+          "query_id": "q16",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "depot:00008",
+            "depot:00000",
+            "clinic:00006"
+          ],
+          "total_groups": 1
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.6666666666666666,
+          "context_words": 47,
+          "covered_group_indexes": [
+            0,
+            1
+          ],
+          "covered_groups": 2,
+          "family": "multi",
+          "group_recall": 1.0,
+          "query_id": "q17",
+          "rank_one_group_recall": 0.5,
+          "returned_ids": [
+            "clinic:00009",
+            "depot:00012",
+            "depot:00000"
+          ],
+          "total_groups": 2
+        },
+        {
+          "all_required_groups": true,
+          "answer_bearing_chunk_precision": 0.3333333333333333,
+          "context_words": 100,
+          "covered_group_indexes": [
+            0
+          ],
+          "covered_groups": 1,
+          "family": "multi",
+          "group_recall": 1.0,
+          "query_id": "q18",
+          "rank_one_group_recall": 1.0,
+          "returned_ids": [
+            "observatory:00004",
+            "observatory:00002",
+            "observatory:00000"
+          ],
+          "total_groups": 1
+        }
+      ],
+      "table_integrity": {
+        "complete_row_missing_header_occurrences": 28,
+        "complete_row_occurrences": 28,
+        "partial_row_occurrences": 0
+      }
+    }
+  },
+  "verified_files": {
+    "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+    "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+    "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+    "onnx/model.onnx": "826501e8460f6e1a83fa30a9b173f051100abda5559e1352efc0e3fe3136afc2",
+    "sentence_bert_config.json": "ec8e29d6dcb61b611b7d3fdd2982c4524e6ad985959fa7194eacfb655a8d0d51",
+    "tokenizer.json": "7fa9272f7ef1ebd1666bb3bfd9d4707660ff0076ca9d1671cd9a9c6e18e03331"
+  }
+}
