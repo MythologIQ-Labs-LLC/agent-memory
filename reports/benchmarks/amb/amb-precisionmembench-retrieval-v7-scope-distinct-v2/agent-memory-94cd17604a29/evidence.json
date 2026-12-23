@@ -1,0 +1,178 @@
+{
+  "authority_effect": "none",
+  "contract_family": "agent-memory-same-harness-lane-evidence",
+  "contract_version": "1.0.0",
+  "cross_fact_sidecar": {
+    "authority_effect": "none",
+    "cases_with_limited": 0,
+    "file": "cross-fact.jsonl",
+    "limited_total": 0,
+    "no_recall_executed_cases": 4,
+    "records": 73,
+    "refusal_counts": {},
+    "sha256": "e7b7d78bf2cba7acfef78da8d61f1cb264761347f3efff06c5ded9e79468a008"
+  },
+  "evidence_class": "same_harness_external_candidate",
+  "execution": {
+    "agent_memory_revision": "94cd17604a2936c1bed41f2ec8737054629b1a18",
+    "amb_pmb_return_cap": null,
+    "amb_revision": "03c1d0f1d27da63034f0931121c858faba512383",
+    "answer_model": null,
+    "authority_effect": "none",
+    "bridge_blobs": {
+      "reference/amb_agent_memory_bridge_scope_distinct.py": "535da278990f1619934544d4e406d0c315233403",
+      "reference/amb_mem0_explicit_bridge.py": "ce41b1f5766b99cb968b798be3ad6d37c3283228",
+      "reference/run_amb_external_scope_distinct.py": "f2ff518eb3ea1e542ced1f4fcd939fabc6dd331f"
+    },
+    "dataset": "precisionmembench",
+    "declaration_blob": "ab83840e0063e0176d918e9ad6fb4c8fe590eca1",
+    "evidence_class": "same_harness_external_candidate",
+    "full_selection": true,
+    "harness_constraints": {
+      "authority_effect": "none",
+      "constraint_count": 295,
+      "constraints_sha256": "8a7f4b9b110c3d5f971cfe6be5a41920e9cfc8de06517955678173ceb0f717c7",
+      "lifted_pins": {
+        "cryptography": {
+          "locked": "cryptography==46.0.5",
+          "reason": "pinned by this repository's pyproject.toml"
+        },
+        "jsonschema": {
+          "locked": "jsonschema==4.26.0",
+          "reason": "pinned by this repository's pyproject.toml"
+        },
+        "rfc8785": {
+          "locked": null,
+          "reason": "pinned by this repository's pyproject.toml"
+        }
+      },
+      "memory": "agent-memory",
+      "row_pins": [],
+      "row_removals": {},
+      "source": "uv.lock of the frozen AMB checkout, exported with uv and installed as pip constraints",
+      "uv_lock_git_blob": "cbd392efbd2c81c8cebf493edd07fd160f39dcbd",
+      "uv_lock_sha256": "de4408d18088476169d62286e379417aac2bd52c97f1bdd868bf4f4a366bcad7",
+      "uv_version": "uv 0.8.17"
+    },
+    "judge_model": null,
+    "lane_digest_sha256": "117764a21a3ef687ce2c3d2e4ffbc8ff1bb7a593a83e30944373569d3bf43423",
+    "lane_file": "reference/agentmem_ref/evaluation/lanes/amb-precisionmembench-retrieval-v7-scope-distinct-v2.json",
+    "lane_id": "amb-precisionmembench-retrieval-v7-scope-distinct-v2",
+    "mem0_optional_components": {
+      "fastembed_installed": true,
+      "spacy_installed": false
+    },
+    "memory": "agent-memory",
+    "mode": "retrieval",
+    "query_limit": "0",
+    "resolved_packages": {
+      "hindsight-all": "0.4.17",
+      "hindsight-client": "0.9.2",
+      "mem0ai": "1.0.5",
+      "openai": "2.26.0",
+      "posthog": "7.9.10",
+      "qdrant-client": "1.17.0",
+      "rank-bm25": "0.2.2",
+      "sentence-transformers": "5.2.3",
+      "sqlalchemy": "2.0.48",
+      "torch": "2.10.0",
+      "uv": "0.8.17"
+    },
+    "runtime_baseline_line": "Runtime Baseline equivalence: TRANSITION; baseline=agent-memory-runtime-baseline-v6; declared_successor=agent-memory-runtime-baseline-v7 (issue #674); protected surface = frozen e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1 + 28 declared blobs; deltas=identity.public_contract_version 1.6.0->1.8.0; candidate=HEAD",
+    "runtime_baseline_state": "TRANSITION",
+    "split": "single-turn",
+    "workflow_run_id": "51431792064"
+  },
+  "files": {
+    "amb-constraints-provenance.json": "097014d2afa791f1ca81182a5681db51f69ae9509f2854bcb625ceb4aafb0236",
+    "amb-constraints.txt": "8a7f4b9b110c3d5f971cfe6be5a41920e9cfc8de06517955678173ceb0f717c7",
+    "cross-fact.jsonl": "e7b7d78bf2cba7acfef78da8d61f1cb264761347f3efff06c5ded9e79468a008",
+    "execution-identity.json": "22273deace406998fe6a550a30cbdf1323902577b84103fef53ddd66b5eaa991",
+    "files.txt": "8f5d210ace2a12bb2ef63a3b7e9b7bc4b07d48bdf1e18d1400b6eadc8a53117c",
+    "precisionmembench-selfcheck.txt": "e6153f7fa21ddb7af0abcef690abd268cdd73e89fb32592d4a869972b3bfe993",
+    "sha256.txt": "56bee704dee49e2aa7272cee741eb9b19406837c5594943feb48b9733a27b697",
+    "single-turn.json": "91913822d55fa171bbe91b7cd382a73582d396e7aaa76c885c3f6349410e9d54"
+  },
+  "input": {
+    "corpus_class": "external_frozen",
+    "dataset_revision": "tenurehq/precisionmembench@b95d6abb471c0d591c440172283dd74e7af000df",
+    "fixtures": {
+      "beliefs.seed.json": "35659b3b9a581b644fc6746e1b4e902c3e7b56c0973b546bf7b0816a69e3de98",
+      "retrieval.cases.json": "09e99f0852280538abe34b03570f65583fdb10df3c554b7150f0f665d5db709c"
+    },
+    "query_count": 77,
+    "selection_id": "all-77:09e99f0852280538",
+    "sha256": "caf5869bd3f393bd539a8cfc507743d5850f9d84b1bc6ee4be25556555a682dd",
+    "verified_by": "re-hashed from the pinned fixture URLs at import"
+  },
+  "lane_digest_at_execution": "117764a21a3ef687ce2c3d2e4ffbc8ff1bb7a593a83e30944373569d3bf43423",
+  "lane_file": "reference/agentmem_ref/evaluation/lanes/amb-precisionmembench-retrieval-v7-scope-distinct-v2.json",
+  "lane_id": "amb-precisionmembench-retrieval-v7-scope-distinct-v2",
+  "native_summary": {
+    "accuracy": 0.19480519480519481,
+    "active_passes": 4,
+    "active_total": 43,
+    "answer_llm": null,
+    "correct": 15,
+    "id_resolution": {
+      "source_id": 686
+    },
+    "ingested_docs": 35,
+    "ingestion_time_ms": 315.0,
+    "judge_llm": null,
+    "mean_precision": 0.1806,
+    "mean_recall": 0.9535,
+    "mean_retrieve_ms": 25.89,
+    "shape_note": "recomputed from results[].meta exactly as the frozen harness's summarize_run does; active_passes/active_total is the upstream-comparable number",
+    "structural_passes": 6,
+    "structural_total": 25,
+    "total_passes": 15,
+    "total_queries": 77,
+    "trivially_empty_passes": 5,
+    "trivially_empty_total": 9
+  },
+  "recall_control_sidecar": null,
+  "row": {
+    "display_name": "Agent Memory (scope-distinct public facade, v7 control successor)",
+    "inference_posture": "none",
+    "provider_key": "agent-memory",
+    "role": "control",
+    "row_id": "agent-memory-public-facade",
+    "system_id": "agent-memory"
+  },
+  "system": {
+    "id": "agent-memory",
+    "mem0_optional_components": {
+      "fastembed_installed": true,
+      "spacy_installed": false
+    },
+    "resolved_packages": {
+      "hindsight-all": "0.4.17",
+      "hindsight-client": "0.9.2",
+      "mem0ai": "1.0.5",
+      "openai": "2.26.0",
+      "posthog": "7.9.10",
+      "qdrant-client": "1.17.0",
+      "rank-bm25": "0.2.2",
+      "sentence-transformers": "5.2.3",
+      "sqlalchemy": "2.0.48",
+      "torch": "2.10.0",
+      "uv": "0.8.17"
+    },
+    "revision": "94cd17604a2936c1bed41f2ec8737054629b1a18",
+    "revision_rule": "git rev-parse HEAD of the executing checkout; the protected runtime surface is pinned by scripts/check_runtime_baseline_equivalence.py, which must print PASS or TRANSITION against the declaration blob this row pins (configuration.runtime_baseline_posture) for the run to be importable; the state, line and declaration blob are recorded in the execution identity",
+    "runtime_baseline": {
+      "declaration_blob": "ab83840e0063e0176d918e9ad6fb4c8fe590eca1",
+      "declared_successor": "agent-memory-runtime-baseline-v7",
+      "line": "Runtime Baseline equivalence: TRANSITION; baseline=agent-memory-runtime-baseline-v6; declared_successor=agent-memory-runtime-baseline-v7 (issue #674); protected surface = frozen e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1 + 28 declared blobs; deltas=identity.public_contract_version 1.6.0->1.8.0; candidate=HEAD",
+      "predecessor": "agent-memory-runtime-baseline-v6",
+      "state": "TRANSITION"
+    },
+    "source_kind": "repository_runtime"
+  },
+  "workflow_run": {
+    "artifact_directory": "amb-amb-precisionmembench-retrieval-v7-scope-distinct-v2-precisionmembench-single-turn-agent-memory-94cd17604a2936c1bed41f2ec8737054629b1a18",
+    "id": "51431792064",
+    "url": "https://github.com/MythologIQ-Labs-LLC/agent-memory/actions/runs/51431792064"
+  }
+}
