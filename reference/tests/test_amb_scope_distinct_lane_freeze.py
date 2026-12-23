@@ -87,7 +87,12 @@ class AmbScopeDistinctLaneFreezeTests(unittest.TestCase):
             control = next(row for row in lane["systems"] if row["row_id"] == "agent-memory-public-facade")
             self.assertEqual(control["configuration"]["runtime_baseline_posture"]["declaration_blob"],
                              DECLARATION_BLOB)
-        self.assertEqual(_blob(ROOT / "reports/runtime/baseline-v7-declaration.json"), DECLARATION_BLOB)
+        # Superseded, not edited: the live declaration has moved on and names the -v2 successor instead.
+        live = json.loads((ROOT / "reports/runtime/baseline-v7-declaration.json").read_text(encoding="utf-8"))
+        lanes = {e["ref"] for e in live["acceptance_evidence_required"] if e["kind"] == "lane"}
+        self.assertNotIn(self.new["lane_id"], lanes)
+        self.assertNotIn(self.old["lane_id"], lanes)
+        self.assertIn("amb-precisionmembench-retrieval-v7-scope-distinct-v2", lanes)
 
     def test_candidate_lane_preserves_mesa_v5_exact_package_tree(self):
         self.assertTrue(NEW_PATH.is_file())
@@ -101,7 +106,11 @@ class AmbScopeDistinctLaneFreezeTests(unittest.TestCase):
             capture_output=True, text=True, check=True,
         ).stdout.strip()
         self.assertEqual(freeze["agent_memory"]["runtime_tree"], tree)
-        self.assertEqual(tree, "975b09412b096a9eac4a92478e7d3a39700ba5d9")
+        # v1 itself never touched agentmem_ref: the tree it preserved is the one every later
+        # refreeze of the unexecuted MESA-v5 freeze records as its starting point.
+        refreezes = freeze["refreeze"] if isinstance(freeze["refreeze"], list) else [freeze["refreeze"]]
+        self.assertIn("975b09412b096a9eac4a92478e7d3a39700ba5d9",
+                      [r["changed"]["agent_memory.runtime_tree"]["to"] for r in refreezes])
 
     def test_successor_bridge_only_changes_explicit_store_profile_and_version(self):
         old = (ROOT / OLD_BRIDGE).read_text(encoding="utf-8")

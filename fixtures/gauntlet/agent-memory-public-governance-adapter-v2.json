@@ -86,13 +86,18 @@
         "revision": "3b778a3ad05e2442a0e40d613f0c6cae3786798a",
         "superseded_at": "9eb723911baa5b5b05593a8bf7ecd01335969d30",
         "reason": "the protected runtime changed (#840 temporary staging, independent-review fixes RF1/RF2); the pin names the runtime under test"
+      },
+      {
+        "revision": "9eb723911baa5b5b05593a8bf7ecd01335969d30",
+        "superseded_at": "f3ad193d0a8d71d4d01445de723ca67595c4c1cb",
+        "reason": "the protected runtime changed (#786 erase fix in runtime/adapter.py: permanent deletion of a memory pruned before tombstones recorded state_version); the pin names the runtime under test"
       }
     ]
   },
   "system": {
     "id": "agent-memory-public-runtime",
     "kind": "agent_memory",
-    "revision": "public-contract-1.8.0@9eb723911baa5b5b05593a8bf7ecd01335969d30",
+    "revision": "public-contract-1.8.0@f3ad193d0a8d71d4d01445de723ca67595c4c1cb",
     "version": "1.8.0"
   },
   "transport": {

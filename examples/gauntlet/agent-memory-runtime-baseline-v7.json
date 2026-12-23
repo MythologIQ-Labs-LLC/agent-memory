@@ -1,7 +1,7 @@
 {
   "adapter": {
     "id": "agent-memory-runtime-baseline-v7-stdio",
-    "revision": "git-blob:23b682a0c45b373e82ddd080fbfdb757fbb9ec16",
+    "revision": "git-blob:8eed25b7b126a265a488f6b4a0b83a83aac9e299",
     "version": "0.1.0"
   },
   "authority_effect": "none",
@@ -40,10 +40,10 @@
     "runtime_profile": "rc1-local-sqlite-composition"
   },
   "system": {
-    "configuration_digest": "sha256:30794c3b624e9e0147f844845f57e3c7de9fd6e65bc496833719a2eb2b3697e1",
+    "configuration_digest": "sha256:9db47116e92d75373d42d65ac350d8d157a11def744b7f13e1c668eab6e9452c",
     "id": "agent-memory-runtime-baseline-v7",
     "kind": "agent_memory",
-    "revision": "git-commit:9eb723911baa5b5b05593a8bf7ecd01335969d30",
+    "revision": "git-commit:f3ad193d0a8d71d4d01445de723ca67595c4c1cb",
     "version": "0.2.0-rc1"
   },
   "transport": {
