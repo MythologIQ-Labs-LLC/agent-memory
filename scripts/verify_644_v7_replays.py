@@ -8,7 +8,10 @@ For every replay the v7 declaration requires, this checks that:
 - the manifest names the replay and binds the exact report bytes;
 - the fixture and runner bytes on disk equal the recorded hashes;
 - the recorded runtime tree equals the tree of the recorded source commit, that commit is
-  an ancestor of HEAD, and the working tree's runtime files equal that commit's (the
+  an ancestor of HEAD, or of an `evidence/*` tag or branch whose exact tree a first-parent
+  commit of HEAD carries (a squash merge on a linear-history main keeps that tree, not the
+  commits),
+  and the working tree's runtime files equal that commit's (the
   Runtime Baseline source boundary, which excludes `reference/agentmem_ref/evaluation/**`:
   lane records and evaluation machinery committed later do not make the evidence stale);
 - the report covers every fixture case exactly once, and each check corresponds to a
@@ -47,6 +50,29 @@ def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
 
 # The Runtime Baseline source boundary (reports/runtime/baseline-v1-source-boundary.json).
 RUNTIME_PATHSPECS = ("reference/agentmem_ref", ":(exclude)reference/agentmem_ref/evaluation/**")
+
+
+def merged_by_squash(commit: str) -> str | None:
+    """The `evidence/*` ref that carries ``commit`` into HEAD's first-parent history, or None.
+
+    A squash merge onto a linear-history main records the merged tree, not the merged
+    commits. The commit history is kept under an `evidence/*` tag or branch (for #836,
+    branch `evidence/836-v7-candidate` at its validated head 7d3ebec3); HEAD carries it when
+    a first-parent commit of HEAD has exactly that ref's tree and ``commit`` is an ancestor
+    of the ref. Nothing else qualifies.
+    """
+    tags = git("for-each-ref", "--format=%(refname)", "refs/tags/evidence/", "refs/heads/evidence/",
+               "refs/remotes/origin/evidence/", check=False)
+    if tags.returncode != 0 or not tags.stdout.strip():
+        return None
+    first_parent_trees = set(git("log", "--first-parent", "--format=%T", "HEAD").stdout.split())
+    for ref in tags.stdout.split():
+        tag_tree = git("rev-parse", f"{ref}^{{tree}}", check=False)
+        if tag_tree.returncode != 0 or tag_tree.stdout.strip() not in first_parent_trees:
+            continue
+        if git("merge-base", "--is-ancestor", commit, ref, check=False).returncode == 0:
+            return ref
+    return None
 
 
 def runtime_changed_since(commit: str) -> bool:
@@ -106,7 +132,7 @@ def verify_one(replay_id: str, evidence_root: Path, fixture_dir: Path, reexecute
     recorded_tree = git("rev-parse", f"{commit}:reference/agentmem_ref", check=False)
     if recorded_tree.returncode != 0 or recorded_tree.stdout.strip() != tree:
         problems.append("recorded source commit does not carry the recorded runtime tree")
-    if git("merge-base", "--is-ancestor", commit, "HEAD", check=False).returncode != 0:
+    if git("merge-base", "--is-ancestor", commit, "HEAD", check=False).returncode != 0 and merged_by_squash(commit) is None:
         problems.append("recorded source commit is not an ancestor of HEAD")
     stale = runtime_changed_since(commit)
     # Report internal consistency against the frozen fixture.
