@@ -2438,8 +2438,14 @@ class GovernedMemoryAdapter:
                 self._state_version[proposal.target_reference] = self._state_version.get(proposal.target_reference, 0) + 1
                 # the version this deletion produced, for the owner's reader-stable history view
                 self._tombstones[fact_uuid]["state_version"] = self._state_version[proposal.target_reference]
-            after_state = f"v{self._tombstones[fact_uuid]['state_version']}" if (head_deleted or escalation) \
-                else f"v{self._state_version[proposal.target_reference]}"
+            if head_deleted or escalation:
+                # a tombstone recorded before #786 carries no state_version; it reads as 0,
+                # as public_deleted_version reads it (Codex review on #836)
+                recorded = self._tombstones[fact_uuid].get("state_version")
+                deleted_version = recorded if isinstance(recorded, int) and not isinstance(recorded, bool) else 0
+                after_state = f"v{deleted_version}"
+            else:
+                after_state = f"v{self._state_version[proposal.target_reference]}"
             if head_deleted:
                 # #786 (P2 gate): a governed head deletion retires the counter; the deletion's
                 # own version is recorded in the tombstone and the next generation starts at 0

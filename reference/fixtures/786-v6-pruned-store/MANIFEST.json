@@ -1,0 +1,23 @@
+{
+ "note": "Consumers copy the store before opening it (a generation may be published).",
+ "owning_issue": 786,
+ "produced_by": {
+  "how": "python3 produce/produce.py <checkout>/reference <fixture dir>",
+  "python": "3.12.3",
+  "revision": "02204983b9889bdecde46cd4aead370b2e0712b9",
+  "sqlite": "3.45.1"
+ },
+ "scope": "project:786-v6",
+ "script_sha256": "694cc51fac95086ad9e8a21df896844cc8bd74cfe8aa278ff9c68bdb8fad45f9",
+ "status": "frozen",
+ "stores": {
+  "store": {
+   "files": {
+    "agent-memory.sqlite3": "f64511b30d35dc388bbb6b0b04e88e772bcc02fcbdcd3ee183382228cafb47c3",
+    "configuration-binding.json": "05cc41825b345052f0785a8957bc3c20cab1227ddb562b87e50be295016eb903",
+    "runtime-config.json": "a58850f0a62c2080ca17a333aff3db06e7382c650b62482e7c2bcbb928e87423"
+   }
+  }
+ },
+ "tenant": "tenant:786-v6"
+}
