@@ -1,0 +1,134 @@
+{
+  "acceptance": "not_granted",
+  "authority_effect": "none",
+  "declaration_binding": {
+    "hypothetical_lane_digests": {
+      "amb-precisionmembench-retrieval-v7-scope-distinct-v1": {
+        "frozen": "7ebbe01dbcaf79544c9482b8d408978d8845434f1a2b50d3404aa2b56b321820",
+        "hypothetical_rebound": "101318f0c75aae7585b5aa7349c1efbea2d89baa2383a52ee38af4fe1093806c"
+      },
+      "longmemeval-s-retrieval-parity-v7": {
+        "frozen": "4f1e186371b779b8fc0a63179e92ca834fd2fc5e6d86b2a65a889cf3d0ab0336",
+        "hypothetical_rebound": "ccfae79743cf282793aaee2ac4933d55186e3f1f36a943fec0adc3e4411054cd"
+      }
+    },
+    "hypothetical_rebinding_blob": "d1b3e051c40955b0eb4ee79fac4810272b4fcaa5",
+    "method": "in-memory only; unchanged checkout; uses existing canonical lane_digest",
+    "required_lane_ids": [
+      "amb-precisionmembench-retrieval-v7",
+      "longmemeval-s-retrieval-parity-v7"
+    ]
+  },
+  "declaration_blob": "981108866e45a46b9e96ab283517324d6349e586",
+  "executed_revision": "a3906c270e517fb2e777efc04163c0821d323d6a",
+  "reviewed_head": "cfa21db8f143826dbf8d078b92f756edbd73ebff",
+  "rows": [
+    {
+      "accepted_v6_raw_sha256": "37e9cf121294ac018305bdf6cf3041da06143e87ed2365f1f60185720117b8f7",
+      "archive_sha256": "3b6049a7354ca736d790024b83a85b26a54fa2c8ff2fae5693b431080555773c",
+      "artifact_id": 17322242729,
+      "artifact_identity_matches_evidence": true,
+      "backend": "agent-memory",
+      "candidate_source_pins_verified": {
+        "reference/amb_agent_memory_bridge_scope_distinct.py": "535da278990f1619934544d4e406d0c315233403",
+        "reference/amb_mem0_explicit_bridge.py": "ce41b1f5766b99cb968b798be3ad6d37c3283228",
+        "reference/run_amb_external_scope_distinct.py": "f2ff518eb3ea1e542ced1f4fcd939fabc6dd331f"
+      },
+      "committed_payloads_verified": 8,
+      "cross_fact_equal": 73,
+      "excluded_row_fields": [
+        "retrieve_time_ms"
+      ],
+      "inventory_payloads_verified": 13,
+      "lane_digest": "7ebbe01dbcaf79544c9482b8d408978d8845434f1a2b50d3404aa2b56b321820",
+      "lane_id": "amb-precisionmembench-retrieval-v7-scope-distinct-v1",
+      "mismatched_query_ids": [],
+      "non_timing_equal": 77,
+      "ordered_unique_ids_equal": true,
+      "query_count": 77,
+      "raw_report_exact": true,
+      "run": "50519626278"
+    },
+    {
+      "accepted_v6_raw_sha256": "9ba0f81a988baacf16a1c1666214888a8ceb5d1bcad21b9415a53d7b23d844db",
+      "archive_sha256": "2eebbe7989781c816739c6c3de2c0aea8a02bd751455006d2fdbfc4841d79acc",
+      "artifact_id": 17322438766,
+      "artifact_identity_matches_evidence": true,
+      "backend": "bm25",
+      "candidate_source_pins_verified": {
+        "reference/amb_agent_memory_bridge_scope_distinct.py": "535da278990f1619934544d4e406d0c315233403",
+        "reference/amb_mem0_explicit_bridge.py": "ce41b1f5766b99cb968b798be3ad6d37c3283228",
+        "reference/run_amb_external_scope_distinct.py": "f2ff518eb3ea1e542ced1f4fcd939fabc6dd331f"
+      },
+      "committed_payloads_verified": 7,
+      "excluded_row_fields": [
+        "retrieve_time_ms"
+      ],
+      "inventory_payloads_verified": 7,
+      "lane_digest": "7ebbe01dbcaf79544c9482b8d408978d8845434f1a2b50d3404aa2b56b321820",
+      "lane_id": "amb-precisionmembench-retrieval-v7-scope-distinct-v1",
+      "mismatched_query_ids": [],
+      "non_timing_equal": 77,
+      "ordered_unique_ids_equal": true,
+      "query_count": 77,
+      "raw_report_exact": true,
+      "run": "50519675929"
+    },
+    {
+      "accepted_v6_raw_sha256": "9453d7c1057516e29349e6676dfc22e1760ea91254201a73400f606c7816d2f8",
+      "archive_sha256": "5658a383227c3e728586eee3dbe25518f4e842bafd4a94f76a1d37e7a72cac96",
+      "artifact_id": 17322367480,
+      "artifact_identity_matches_evidence": true,
+      "backend": "mem0-explicit",
+      "candidate_source_pins_verified": {
+        "reference/amb_agent_memory_bridge_scope_distinct.py": "535da278990f1619934544d4e406d0c315233403",
+        "reference/amb_mem0_explicit_bridge.py": "ce41b1f5766b99cb968b798be3ad6d37c3283228",
+        "reference/run_amb_external_scope_distinct.py": "f2ff518eb3ea1e542ced1f4fcd939fabc6dd331f"
+      },
+      "committed_payloads_verified": 7,
+      "excluded_row_fields": [
+        "retrieve_time_ms"
+      ],
+      "inventory_payloads_verified": 10,
+      "lane_digest": "7ebbe01dbcaf79544c9482b8d408978d8845434f1a2b50d3404aa2b56b321820",
+      "lane_id": "amb-precisionmembench-retrieval-v7-scope-distinct-v1",
+      "mismatched_query_ids": [],
+      "non_timing_equal": 77,
+      "ordered_unique_ids_equal": true,
+      "query_count": 77,
+      "raw_report_exact": true,
+      "run": "50519711109"
+    },
+    {
+      "accepted_v6_report_sha256": "ad54923e92b7593d47261027b1eb571dc8fff1708136d8520433253e66dd0b33",
+      "accepted_v6_rows_sha256": "d33e9edd40c4035352fec6d03398e62e3389b6fb7874f94b39a5c3e6afbb4349",
+      "archive_sha256": "b997d4b8838c85a2ff25d41ffd1c89e803d4de2c4a08c954968814817d965b07",
+      "artifact_id": 17327829975,
+      "artifact_identity_matches_evidence": true,
+      "backend": "agent_memory-session",
+      "candidate_source_pins_verified": {
+        "reference/amb_mem0_explicit_bridge.py": "ce41b1f5766b99cb968b798be3ad6d37c3283228",
+        "reference/longmemeval_mem0_explicit_bridge.py": "08366b72ac0d76fdc0754a8182e3b6fd61cb1912",
+        "reference/run_longmemeval.py": "6b9c237380f1d527e564161c2dac7fe32ada0ef9"
+      },
+      "committed_payloads_verified": 6,
+      "excluded_row_fields": [
+        "ingest_seconds",
+        "recall_seconds"
+      ],
+      "inventory_payloads_verified": 4,
+      "lane_digest": "4f1e186371b779b8fc0a63179e92ca834fd2fc5e6d86b2a65a889cf3d0ab0336",
+      "lane_id": "longmemeval-s-retrieval-parity-v7",
+      "mismatched_query_ids": [],
+      "non_timing_equal": 500,
+      "ordered_unique_ids_equal": true,
+      "query_count": 500,
+      "raw_report_exact": true,
+      "raw_report_sha256": "18fadc08954e12c5cb066691a9b069339be07a749a2ed76e7ea2b7934a79f793",
+      "run": "50535406844",
+      "summary_equal_excluding_rows_and_timing": true
+    }
+  ],
+  "runtime_tree": "975b09412b096a9eac4a92478e7d3a39700ba5d9",
+  "scope": "independent hosted artifact and exact-source verification, not benchmark execution"
+}

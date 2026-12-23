@@ -1,0 +1,29 @@
+{
+ "attestation": "none: hashes bind contents for review; they are not signatures and confer no acceptance",
+ "command": "python reference/run_644_v7_replays_sd.py --replay governed-persisted-typed-slot-sufficiency-admission-recheck-v1",
+ "fixture": {
+  "path": "reference/fixtures/644-v7-replays/governed-persisted-typed-slot-sufficiency-admission-recheck-v1.json",
+  "sha256": "053af75ad93e6ea6ac0b2811d3c6fcbf605eac7cca1c0946bc4270448b3ccd6a"
+ },
+ "observations_sha256": "0cce1987d38d790a1f07404288efbb9ba7f2497a204a0acb3209d80b4046c2e8",
+ "replay_id": "governed-persisted-typed-slot-sufficiency-admission-recheck-v1",
+ "report": {
+  "path": "report.json",
+  "sha256": "4013aa60fe46e81c3de5472658c247d3c4ef0680422a024edae589e1195b5b8b"
+ },
+ "runner": {
+  "path": "reference/run_644_v7_replays_sd.py",
+  "sha256": "1b488183c7e446d9a12bebbe85a621fcbaf0ab38b5c2d2410318f357ace46e67",
+  "version": "644-v7-replay-runner/1+scope-distinct"
+ },
+ "runner_base": {
+  "path": "reference/run_644_v7_replays.py",
+  "sha256": "941a0dc6860e932531d77eb65c1f305f84feeab3366cacd39953dae160cf0def",
+  "version": "644-v7-replay-runner/1"
+ },
+ "runtime_tree": "2ca6d48ddc6c63ed784fcaa08314ee48a4400a80",
+ "schema": "644-v7-replay-manifest/1",
+ "source_commit": "0b41c6cdd122e97b9a42ff04178763c61ce73f85",
+ "store_profile": "scope_distinct_v1",
+ "verdict": "PASS"
+}

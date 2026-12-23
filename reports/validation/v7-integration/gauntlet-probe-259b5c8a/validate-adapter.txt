@@ -1,0 +1,6 @@
+Gauntlet adapter: valid
+System: agent-memory-runtime-baseline-v7 @ git-commit:f3ad193d0a8d71d4d01445de723ca67595c4c1cb
+Adapter: agent-memory-runtime-baseline-v7-stdio @ git-blob:8eed25b7b126a265a488f6b4a0b83a83aac9e299
+Transport: stdio
+Digest: a7b4e7365842b86435d766e85ddf24b57d37f2b733a91ebecbfd448850553212
+Authority effect: none

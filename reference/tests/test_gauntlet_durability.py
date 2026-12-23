@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+import contextlib
+import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from agentmem_ref._paths import REPO_ROOT
 from agentmem_ref.evaluation.contract import load_run
@@ -15,7 +19,45 @@ from agentmem_ref.evaluation.gauntlet_profiles import (
 
 FIXTURE_DIR = REPO_ROOT / "fixtures" / "gauntlet"
 REAL_MANIFEST = FIXTURE_DIR / "agent-memory-public-durability-adapter.json"
+# v7 integration: the frozen v1 contestant recovers a second scope in its one store, which the
+# #786 single_project_v1 profile refuses; its qualifying successor is the scope_distinct_v1 v2.
+SUCCESSOR_MANIFEST = FIXTURE_DIR / "agent-memory-public-durability-adapter-v2.json"
 LOSSY_MANIFEST = FIXTURE_DIR / "durability-lossy-recovery-adapter.json"
+
+
+@contextlib.contextmanager
+def _qualified_contestant_launch():
+    """Launch the real stdio contestant under this harness's qualified interpreter.
+
+    The frozen manifest starts ``python examples/gauntlet/...``: a bare PATH lookup
+    and a repo-root-relative script. Whichever ``python`` is first on PATH (often a
+    system interpreter without the pinned dependencies) otherwise dies on import and
+    surfaces only as ``adapter_eof``, while the run records this interpreter's
+    version as its environment. Pin both to the interpreter actually under test.
+    """
+    with tempfile.TemporaryDirectory() as shim:
+        # A symlink would lose a virtual environment (pyvenv.cfg is found
+        # relative to the invoked path), so prefer the interpreter's own
+        # directory when its bare ``python`` is this interpreter.
+        home = Path(sys.executable).parent
+        bare = home / ("python.exe" if os.name == "nt" else "python")
+        if bare.exists() and os.path.samefile(bare, sys.executable):
+            search = str(home)
+        elif os.name != "nt":
+            launcher = Path(shim) / "python"
+            launcher.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n', encoding="utf-8")
+            launcher.chmod(0o755)
+            search = shim
+        else:
+            search = str(home)
+        path = search + os.pathsep + os.environ.get("PATH", "")
+        previous = os.getcwd()
+        with mock.patch.dict(os.environ, {"PATH": path}):
+            os.chdir(REPO_ROOT)
+            try:
+                yield
+            finally:
+                os.chdir(previous)
 
 
 def _case_map(run: dict) -> dict[str, dict]:
@@ -57,10 +99,28 @@ class DurabilityRecoveryGauntletTests(unittest.TestCase):
             self.assertIn("forget", blocked["failure"]["message"])
             self.assertIn("--allow-destructive-operations", blocked["failure"]["message"])
 
-    def test_real_agent_memory_public_facade_qualifies_first_durability_slice(self):
-        with tempfile.TemporaryDirectory() as temporary:
+    def test_frozen_v1_contestant_is_stopped_only_at_wrong_scope_recovery(self):
+        # Classification, not a pass: v1 is incompatible with #786 store profiles.
+        with tempfile.TemporaryDirectory() as temporary, _qualified_contestant_launch():
             result = run_gauntlet(
                 REAL_MANIFEST,
+                DURABILITY_RECOVERY_PROFILE_ID,
+                output_dir=Path(temporary) / "runs",
+                allow_external_process=True,
+                allow_destructive_operations=True,
+            )
+            self.assertEqual(result["status"], "complete", result)
+            cases = _case_map(load_run(result["artifacts"]["normalized_run"]["path"]))
+            isolation = cases["DUR-ISO-001"]
+            self.assertEqual(isolation["behavioral_outcome"], "blocked", isolation)
+            self.assertEqual(isolation["transition"], {"recover_right_scope": "ok", "recover_wrong_scope": "adapter_error"})
+            for case_id in ("DUR-REC-001", "DUR-DEL-001", "DUR-DET-001"):
+                self.assertEqual(cases[case_id]["behavioral_outcome"], "pass", cases[case_id])
+
+    def test_real_agent_memory_public_facade_qualifies_first_durability_slice(self):
+        with tempfile.TemporaryDirectory() as temporary, _qualified_contestant_launch():
+            result = run_gauntlet(
+                SUCCESSOR_MANIFEST,
                 DURABILITY_RECOVERY_PROFILE_ID,
                 output_dir=Path(temporary) / "runs",
                 allow_external_process=True,

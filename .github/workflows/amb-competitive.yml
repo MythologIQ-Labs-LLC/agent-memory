@@ -16,6 +16,8 @@ on:
           - amb-precisionmembench-retrieval-v5
           - amb-precisionmembench-retrieval-v6
           - amb-precisionmembench-retrieval-v7
+          - amb-precisionmembench-retrieval-v7-scope-distinct-v1
+          - amb-precisionmembench-retrieval-v7-scope-distinct-v2
       dataset:
         description: "AMB dataset"
         required: true
@@ -92,6 +94,14 @@ jobs:
         with:
           # full history: the Runtime Baseline checker diffs against the frozen revision
           fetch-depth: 0
+
+      - name: Select separately frozen scope-distinct AMB lane
+        if: ${{ inputs.lane_id == 'amb-precisionmembench-retrieval-v7-scope-distinct-v1' }}
+        shell: bash
+        run: |
+          # This candidate lives outside agentmem_ref so the unexecuted MESA-v5
+          # exact runtime tree stays pinned. All historical lanes keep LANE_FILE.
+          echo "LANE_FILE=reports/validation/v7-integration/amb-scope-distinct-successor/amb-precisionmembench-retrieval-v7-scope-distinct-v1.json" >> "$GITHUB_ENV"
 
       - name: Checkout frozen AMB
         uses: actions/checkout@v7
@@ -246,7 +256,14 @@ jobs:
           for path, blob in lane["harness"]["source_blobs"].items():
               if not path.startswith("reference/"):
                   continue  # upstream AMB files are bound by the upstream revision
-              actual = subprocess.run(["git", "hash-object", path], capture_output=True, text=True, check=True).stdout.strip()
+              if lane["lane_id"] in ("amb-precisionmembench-retrieval-v7-scope-distinct-v1", "amb-precisionmembench-retrieval-v7-scope-distinct-v2"):
+                  # Hash actual source bytes. Git clean filters must not replace
+                  # a different working-tree file with the pinned blob identity.
+                  data = Path(path).read_bytes()
+                  actual = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + bytes([0]) + data).hexdigest()
+              else:
+                  # Historic lane behavior remains unchanged.
+                  actual = subprocess.run(["git", "hash-object", path], capture_output=True, text=True, check=True).stdout.strip()
               assert actual == blob, (path, actual, blob)
               print(f"{path} blob {actual}: frozen")
           combined = hashlib.sha256()
@@ -285,7 +302,17 @@ jobs:
             # order the E1 attribution check needs. The -v5 importer refuses an agent-memory artifact without it.
             export AGENT_MEMORY_AMB_CROSS_FACT_SIDECAR="$RUNNER_TEMP/amb-output/cross-fact.jsonl"
           fi
-          PYTHONPATH=reference python reference/run_amb_external.py --amb-root .external/amb -- "${args[@]}"
+          # Only the separately frozen scope-distinct successors (-v1, and -v2 under agentmem_ref) use bridge 0.5.0.
+          if [ "${{ inputs.lane_id }}" = "amb-precisionmembench-retrieval-v7-scope-distinct-v1" ] || [ "${{ inputs.lane_id }}" = "amb-precisionmembench-retrieval-v7-scope-distinct-v2" ]; then
+            if [ "${{ inputs.dataset }}" != "precisionmembench" ] || [ "${{ inputs.mode }}" != "retrieval" ]; then
+              echo "scope-distinct AMB successor is retrieval-only on precisionmembench" >&2
+              exit 1
+            fi
+            runner="reference/run_amb_external_scope_distinct.py"
+          else
+            runner="reference/run_amb_external.py"
+          fi
+          PYTHONPATH=reference python "$runner" --amb-root .external/amb -- "${args[@]}"
 
       - name: Record execution identity
         if: always()
@@ -312,6 +339,12 @@ jobs:
           def blob(path):
               return subprocess.run(["git", "hash-object", path], capture_output=True, text=True, check=True).stdout.strip()
 
+          def raw_blob(path):
+              # Avoid Git filters, attributes and environment rebinding.
+              import hashlib
+              data = Path(path).read_bytes()
+              return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + bytes([0]) + data).hexdigest()
+
           lane_file = os.environ["LANE_FILE"]
           lane = json.loads(Path(lane_file).read_text(encoding="utf-8"))
           validation_path = Path(os.environ["RUNNER_TEMP"], "amb-output", "lane-validation.json")
@@ -321,6 +354,20 @@ jobs:
           memory = "${{ inputs.memory }}"
           mode = "${{ inputs.mode }}"
           lane_applies = "${{ inputs.dataset }}" == "precisionmembench" and mode == "retrieval"
+          if lane["lane_id"] in ("amb-precisionmembench-retrieval-v7-scope-distinct-v1", "amb-precisionmembench-retrieval-v7-scope-distinct-v2"):
+              # New lane must pin the successor bridge AND runner by the
+              # committed source blobs, not by original 0.4.0 defaults.
+              bridge_blobs = {
+                  path: raw_blob(path)
+                  for path in lane["harness"]["source_blobs"]
+                  if path.startswith("reference/")
+              }
+          else:
+              # Historical lanes keep their original execution identity.
+              bridge_blobs = {
+                  "reference/amb_agent_memory_bridge.py": blob("reference/amb_agent_memory_bridge.py"),
+                  "reference/amb_mem0_explicit_bridge.py": blob("reference/amb_mem0_explicit_bridge.py"),
+              }
           identity = {
               "evidence_class": "same_harness_external_candidate",
               "agent_memory_revision": os.environ["GITHUB_SHA"],
@@ -340,10 +387,7 @@ jobs:
               "declaration_blob": os.environ.get("DECLARATION_BLOB") or None,
               "full_selection": "${{ inputs.query_limit }}" == "0",
               "amb_pmb_return_cap": os.environ.get("AMB_PMB_RETURN_CAP"),
-              "bridge_blobs": {
-                  "reference/amb_agent_memory_bridge.py": blob("reference/amb_agent_memory_bridge.py"),
-                  "reference/amb_mem0_explicit_bridge.py": blob("reference/amb_mem0_explicit_bridge.py"),
-              },
+              "bridge_blobs": bridge_blobs,
               "resolved_packages": {
                   name: version(name)
                   for name in ("mem0ai", "qdrant-client", "sentence-transformers", "torch", "rank-bm25", "openai", "sqlalchemy", "posthog", "hindsight-all", "hindsight-client", "uv")
@@ -364,7 +408,14 @@ jobs:
         if: always()
         shell: bash
         run: |
-          cd "$RUNNER_TEMP/amb-output" && find . -type f -print | sort | tee files.txt && while IFS= read -r file; do sha256sum "$file"; done < files.txt | tee sha256.txt
+          set -euo pipefail
+          cd "$RUNNER_TEMP/amb-output"
+          # Bind the final listing explicitly; match the uploader's non-hidden-file policy.
+          {
+            find . -type f ! -path '*/.*' ! -path './files.txt' ! -path './sha256.txt' -print
+            printf '%s\n' './files.txt'
+          } | LC_ALL=C sort > files.txt
+          while IFS= read -r file; do sha256sum -- "$file"; done < files.txt > sha256.txt
 
       - name: Upload raw AMB evidence
         if: always()
@@ -372,5 +423,6 @@ jobs:
         with:
           name: amb-${{ inputs.lane_id }}-${{ inputs.dataset }}-${{ inputs.split }}-${{ inputs.memory }}-${{ github.sha }}
           path: ${{ runner.temp }}/amb-output/
+          include-hidden-files: false
           if-no-files-found: warn
           retention-days: 30

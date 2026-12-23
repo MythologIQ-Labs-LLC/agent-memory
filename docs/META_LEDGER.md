@@ -5424,3 +5424,124 @@ SHA256(content_hash + previous_hash) = f4e71a5f9ae3393832ca336c4dec76ebe3ec2168a
 **Decision**: Record the five replay packages that the v7 declaration requires. The fixtures were frozen in `7530378`, before any runner existed. The runner, the independent verifier and the tests were added in `afff1b5`. Every replay PASSes on a clean tree, and the evidence is reproducible byte for byte. `scripts/verify_644_v7_replays.py --reexecute` verifies all five. The tamper challenge detects every mutation except a fully consistent static forgery, which re-execution catches. That limitation is recorded: the sha256 bindings are not signatures. One preregistered protected repair (Entry #126) was required. `scripts/check_644_v7_replay_inventory.py` remains BLOCKED by design. F6, F7 and F12 remain open. This entry is **not acceptance, a PASS of v7, publication, merge approval, or a benchmark claim**.
 
 **Evidence still required**: an independent reviewer's re-execution and acceptance decision recorded in this ledger, a v7 public-gauntlet contestant, and workflow-imported lane evidence at the v7 candidate.
+
+---
+
+---
+
+### Entry #128: GATE TRIBUNAL — PASS (#732 G3b amendment A3; independent review 4)
+
+**Timestamp**: 2026-10-28
+**Phase**: GATE
+**Author**: Integration recorder (citing independent Judge's review; not the reviewer)
+**Risk Grade**: L2
+**Verdict**: PASS, narrowly scoped
+**Session**: #786 store-boundary qualification
+**Target**: `reports/benchmarks/currentness-generalization/amendments/A3/review-4/REVIEW.md`; independently reviewed `a2014386abeed4b01e554eacf998dfe69688cae4`, checker blob `e2967b54bf0ad67bbce6f6c3ffb020e884d4ef5d`. Evidence on engineering candidate `5960429b335761eda1c47579ba8072e0d0077f88`.
+
+**Content Hash**:
+SHA256(reports/benchmarks/currentness-generalization/amendments/A3/review-4/REVIEW.md) = 180b28d4730efa6f3c5cdf031d56ad37fdae8a48760f17d38051193373c60133
+
+**Previous Hash**: `a15ad4f55519ad3ba187b646ea2d635715b1c3d4bdf51f2d197d08d6fcd6ccf7`
+**Chain Hash**:
+SHA256(content_hash + previous_hash) = a0f56ec03b5a47e96a3d6b60ee7d8d389ae9f921f3db76467ae22cf8b36c7dd2
+
+**Re-sequenced (integration, 2026-10-28)**: recorded on the security branch `engineering/786-procedural-revocation-host-binding-20261027-no-ci` (`f3acce3b`) as Entry #124 (previous `f4e71a5f9ae3…`, chain `f7381a88c01d…`), concurrently with the #644 lineage's own #124-#127 on the same predecessor #123. The integration keeps both histories: this entry is renumbered #128 and re-chained after #127; its content hash, evidence and decision are unchanged.
+
+**Decision**: Record the independent review 4 **PASS** of A3's exact audited checker; this entry transcribes the independent verdict rather than self-certifying a new review. Review 1 and review 2 were VETO; review 3 was PASS with remediated host-advisories; review 4 independently verified the corrected checker. The later A4-1 test gaps were closed without changing the checker. Candidate evidence reports 53/53 must-detect mutations killed, byte-identical historical replay, and retained original frozen input, corpus, K-rules and 0.5 threshold. The 32-bit prefix bypass is replaced with the full blob; source bytes bypass Git clean filters.
+
+**Limits**: This gate accepts **only the G3b amendment's template-source authentication and contamination-rule equivalence**. It does not declare cross-fact currentness generalization successful, authorize benchmark tuning, accept M2 judged recall, publish Runtime Baseline v7, or close #732/#786. External host code/import-state control is outside this checker; the release boundary remains governed separately.
+
+---
+
+### Entry #129: SUBSTANTIATION — mesa-formal-v4 prediction replay (not formal benchmark acceptance)
+
+**Timestamp**: 2026-10-28
+**Phase**: SUBSTANTIATE
+**Author**: Integration recorder (binding executor's replay evidence)
+**Risk Grade**: L2
+**Session**: #786 store-boundary qualification
+**Target**: `reports/benchmarks/agentmembench-mesa-formal/mesa-formal-v4-prediction-evaluation.json`, refrozen `mesa-formal-v4` candidate and replay at `1172a20031b439c84ce319c4a1637c756ac0046b`.
+
+**Content Hash**:
+SHA256(reports/benchmarks/agentmembench-mesa-formal/mesa-formal-v4-prediction-evaluation.json) = 5014efd0569b6a5de221ccf137cac6fa2ced30e8873455b285cd95f2d32ec8bd
+
+**Previous Hash**: `a0f56ec03b5a47e96a3d6b60ee7d8d389ae9f921f3db76467ae22cf8b36c7dd2`
+**Chain Hash**:
+SHA256(content_hash + previous_hash) = 64d832111cc9b3db2c160b14bc2056d9023d18ff0ed8f80db6e4f18a9cfc1473
+
+**Re-sequenced (integration, 2026-10-28)**: recorded on the security branch `engineering/786-procedural-revocation-host-binding-20261027-no-ci` (`f3acce3b`) as Entry #125 (previous `f7381a88c01d…`, chain `5407d25e62ad…`), concurrently with the #644 lineage's own #124-#127 on the same predecessor #123. The integration keeps both histories: this entry is renumbered #129 and re-chained after #128; its content hash, evidence and decision are unchanged.
+
+**Decision**: Admit the **executed v4 replay as version-bound regression/prediction evidence, not as an accepted formal score or benchmark publication**. The report records all six preregistered predictions holding, 0 C7 blockers and matching v6 C7 output, a pinned CPython 3.11.15 package environment, and pinned upstream revision/dataset digests. The clean-clone qualification at `5960429b335761eda1c47579ba8072e0d0077f88` reproduced the prediction evaluator as reported by the executing engineer.
+
+**Limits**: `M2` judged recall remains **BLOCKED** without an authorized, version-pinned judge. Timing and throughput are labelled non-comparable with the predecessor; no formal latency or comparative performance claim is accepted. The prediction-evaluation record and the v4 freeze status both state `not benchmark acceptance`, and the v4 formal report labels itself `candidate_only` with `accepted_frozen_score: false`; this ledger entry preserves that constraint. Runtime Baseline v7 still requires docs/67 B1/B2, actual v7 lane and publication evidence. No Actions, release, merge, or retrospective benchmark-score update is authorized.
+
+### Entry #130: SUBSTANTIATION — Runtime Baseline v7 integration candidate (#836 × #786), not qualified for publication
+
+**Timestamp**: 2026-10-28
+**Phase**: SUBSTANTIATE
+**Author**: Integration engineer (reconciliation and local qualification evidence)
+**Risk Grade**: L3
+**Session**: v7 integration of the #786 store-profile/revocation branch into the #836 cumulative runtime
+**Target**: `reports/validation/v7-integration/README.md` on `integration/v7-786-836-reconciliation-no-ci`. The integration merge is `3b778a3ad05e2442a0e40d613f0c6cae3786798a` (parents `f4386e2a`, `f3acce3b`), with runtime tree `e9dce74b` and declaration blob `06e33d93`.
+
+**Content Hash**:
+SHA256(reports/validation/v7-integration/README.md) = 6a213a855c0c4a7304a71c8f54839c4fa35836bf5b4703313354c09bf501b409
+
+**Previous Hash**: `64d832111cc9b3db2c160b14bc2056d9023d18ff0ed8f80db6e4f18a9cfc1473`
+**Chain Hash**:
+SHA256(content_hash + previous_hash) = 3ba2feab518e632b8a3edf969b4145aac4dd034472f64c08c99ff6c625a2b386
+
+**Decision**: Record one integrated v7 successor candidate. Its rules were preregistered in `reports/validation/v7-integration/PREREGISTRATION.md`:
+
+- Envelope contract 1.8.0, as #836 accepted it.
+- Store-open contract 1.0.0, versioned independently.
+- #836's retrieval scope gates, write-target authority and generations.
+- The security branch's store profiles and host-bound revocation.
+- Opt-in creator ownership.
+- Facade identity binding.
+
+The register is unchanged. No baseline identity is claimed or published.
+
+**Evidence**: The Runtime Baseline checker reports TRANSITION v6 to v7 with 27 declared blobs. Oracle v2 passes 18/18. The oracle sensitivity, store-open sensitivity and A3 sensitivity harnesses detect every must-detect regression (8/8, 7/7 and 53/53). A3 re-gate evidence holds at `59b76aa6`. A non-recording cross-check reproduces all ten frozen #786/#809/#644 replay digests. Both v2 Gauntlet successors are qualified locally at `f702bb2b`, and the v7 probe equals #836's probe. Full-suite results are in the record. One cross-branch harness defect was found and fixed: the oracle v2 canonical-gate probe was vacuous under #816.
+
+**Invalidated (fresh qualification required)**: the #786/#809/#835 security replay evidence and the #644 replay evidence at `2ad4cf23`, which are STALE for the runtime change alone; the two v7 lanes, now re-pinned; and mesa-formal-v4, which is pinned to 1.6.0. Historical evidence is unchanged.
+
+**Limits**: The following owner decisions are open. None is recorded here.
+
+- Adopting the integrated declaration content.
+- Facade W4 refusal under store-open 1.0.0.
+- The #809 multi-project legacy upgrade path.
+- Rebasing #839, #840 and #841, each with its own successor declaration.
+- Authorizing the replay successor generations, the lane re-execution and the mesa refreeze.
+
+No Actions, merge, release, tag, register update or benchmark-score change is authorized.
+
+### Entry #131: SUBSTANTIATION — v7 integration candidate, pass 2 (#840 repair, independent review, regenerated evidence, lanes), not qualified for publication
+
+**Timestamp**: 2026-10-28
+**Phase**: SUBSTANTIATE
+**Author**: Integration engineer (implementation and local qualification evidence)
+**Risk Grade**: L3
+**Session**: v7 integration pass 2 on `integration/v7-786-836-reconciliation-no-ci`
+**Target**: `reports/validation/v7-integration/PASS-2.md`. The runtime-final commit is `9eb72391`, the declaration blob is `98110886`, and the lanes were executed at `6b3c154d`.
+
+**Content Hash**:
+SHA256(reports/validation/v7-integration/PASS-2.md) = bcfe4d07549d6b7937b59626941451f6597515e40584a2b2c02dbe0e97a34485
+
+**Previous Hash**: `3ba2feab518e632b8a3edf969b4145aac4dd034472f64c08c99ff6c625a2b386`
+**Chain Hash**:
+SHA256(content_hash + previous_hash) = 3547e2093a90214c2f9d65d211a485cd1e22014f0688877bba8434db2e923b66
+
+**Decision**: Record pass 2 of the integrated v7 candidate.
+
+- **#840 temporary staging.** The repair is carried, with preregistered fail-first tests (26 RED → GREEN). The host-activation guard was assessed and is not carried.
+- **Independent review.** It found no critical merge defect. Two pre-existing security findings were fixed: read-only facade identity, and a scope-eligible ownership fence.
+- **Security replays.** A scope-distinct successor generation was reviewed before execution and executed. Its first-execution token defect was superseded with a recorded reason. All five families verify on re-execution.
+- **#644 replays.** All five families were re-recorded and verify on re-execution.
+- **mesa-formal-v5.** Frozen, not executed.
+- **Declaration.** Requalified, with every acceptance kind resolved by test.
+- **Gauntlet.** Re-pinned and qualified.
+- **Lanes.** 8 of 9 rows executed and imported, all equal to v6, with the known Mem0 turn reorder.
+
+**Limits**: The AMB agent-memory control row is BLOCKED. The frozen bridge writes several user scopes into one root, which the default `single_project_v1` profile refuses; resolving this needs a lane or bridge decision. mesa-formal-v5 is unexecuted. The owner decisions listed in `PASS-2.md` §6 are open, and none is recorded here. No Actions, merge, release, tag, register update or benchmark-score change is authorized.

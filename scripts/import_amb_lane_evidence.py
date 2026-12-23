@@ -24,12 +24,16 @@ The record carries ``authority_effect: none``. It never decides acceptance: that
 from __future__ import annotations
 
 import argparse
+import ctypes
+import errno
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -112,9 +116,9 @@ def check_lane_pins(identity: dict, lane: dict) -> None:
             )
 
 
-def read_inventory(path: Path) -> dict[str, str]:
+def read_inventory(payload: bytes) -> dict[str, str]:
     inventory: dict[str, str] = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in payload.decode("utf-8").splitlines():
         line = line.strip()
         if not line:
             continue
@@ -261,11 +265,11 @@ CROSS_FACT_RECORD_FIELDS = (
     "returned_document_ids",
     "returned_document_ids_mechanism_off",
 )
-_GENERATION_RE = re.compile(r"-v(\d+)$")
+_GENERATION_RE = re.compile(r"-v(\d+)(?:-|$)")
 
 
 def lane_generation(lane: dict) -> int:
-    """The lane generation its id names (``...-v5`` is 5; the unsuffixed v1 id is 1)."""
+    """The lane protocol generation (first -vN), not a successor suffix.\n\n    For example ...-retrieval-v7-scope-distinct-v1 is v7, not v1.\n    Older ...-vN lane identities retain the same generation.\n    """
 
     found = _GENERATION_RE.search(str(lane["lane_id"]))
     return int(found.group(1)) if found else 1
@@ -336,8 +340,46 @@ def find_artifact_dirs(runs_dir: Path) -> list[tuple[str, Path]]:
     return found
 
 
+def publish_directory_no_replace(source: Path, target: Path) -> None:
+    """Atomically publish a verified directory without replacing any target.
+
+    On Linux, plain Path.rename() silently replaces an existing *empty* target
+    directory, even after an existence check. That is not an immutable import.
+    The kernel's RENAME_NOREPLACE is mandatory here; unsupported hosts fail
+    closed instead of falling back to the racy check-then-rename sequence.
+    """
+    if sys.platform == "linux":
+        try:
+            renameat2 = ctypes.CDLL(None, use_errno=True).renameat2
+        except (AttributeError, OSError) as exc:
+            raise ImportError_("atomic no-replace directory publication is unavailable") from exc
+        renameat2.argtypes = (
+            ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint
+        )
+        renameat2.restype = ctypes.c_int
+        # AT_FDCWD=-100; RENAME_NOREPLACE=1 (Linux renameat2).
+        result = renameat2(-100, os.fsencode(source), -100, os.fsencode(target), 1)
+        if result != 0:
+            error = ctypes.get_errno()
+            if error == errno.EEXIST:
+                raise ImportError_(f"import destination already exists; evidence is immutable: {target}")
+            raise ImportError_(f"cannot atomically publish import {target}: errno {error}")
+        return
+    if os.name == "nt":
+        # Windows os.rename refuses any pre-existing destination.
+        try:
+            source.rename(target)
+        except FileExistsError as exc:
+            raise ImportError_(f"import destination already exists; evidence is immutable: {target}") from exc
+        except OSError as exc:
+            raise ImportError_(f"cannot atomically publish import {target}: {exc}") from exc
+        return
+    raise ImportError_("atomic no-replace directory publication is unsupported on this host")
+
+
 def import_artifact(run_id: str, artifact_dir: Path, *, repo_root: Path, output_root: Path, fetch: bool, lane_at_head: bool) -> Path:
-    identity = json.loads((artifact_dir / "execution-identity.json").read_text(encoding="utf-8"))
+    identity_bytes = (artifact_dir / "execution-identity.json").read_bytes()
+    identity = json.loads(identity_bytes.decode("utf-8"))
     if str(identity.get("workflow_run_id")) != str(run_id):
         raise ImportError_(f"identity workflow_run_id {identity.get('workflow_run_id')} != directory run id {run_id}")
     if not identity.get("lane_id"):
@@ -364,130 +406,166 @@ def import_artifact(run_id: str, artifact_dir: Path, *, repo_root: Path, output_
     check_lane_pins(identity, lane)
     runtime_baseline = runtime_baseline_binding(identity, lane)
 
-    inventory = read_inventory(artifact_dir / "sha256.txt")
+    inventory_bytes = (artifact_dir / "sha256.txt").read_bytes()
+    inventory = read_inventory(inventory_bytes)
     summaries = sorted(artifact_dir.glob("precisionmembench/*/retrieval/single-turn.json"))
     if len(summaries) != 1:
         raise ImportError_(f"expected exactly one EvalSummary in {artifact_dir}, found {len(summaries)}")
     summary_path = summaries[0]
 
-    destination = output_root / lane["lane_id"] / f"{identity['memory']}-{revision[:12]}"
-    destination.mkdir(parents=True, exist_ok=True)
-    files: dict[str, str] = {}
-    for name in COPIED_FILES:
-        source = artifact_dir / name
-        if not source.is_file():
-            raise ImportError_(f"artifact {artifact_dir} lacks {name}")
-        shutil.copyfile(source, destination / name)
-        files[name] = sha256_of(destination / name)
-    shutil.copyfile(summary_path, destination / "single-turn.json")
-    files["single-turn.json"] = sha256_of(destination / "single-turn.json")
+    final_destination = output_root / lane["lane_id"] / f"{identity['memory']}-{revision[:12]}"
+    parent = final_destination.parent
+    parent.mkdir(parents=True, exist_ok=True)
+    if final_destination.exists() or final_destination.is_symlink():
+        raise ImportError_(f"import destination already exists; evidence is immutable: {final_destination}")
 
-    # Re-verify every copied byte against the run's own inventory. sha256.txt lists
-    # itself only implicitly, so it is checked by presence and files.txt by digest.
-    summary_rel = str(summary_path.relative_to(artifact_dir))
-    expected = {name: inventory.get(name) for name in COPIED_FILES if name != "sha256.txt"}
-    expected["single-turn.json"] = inventory.get(summary_rel)
-    for name, digest in expected.items():
-        if digest is None:
-            raise ImportError_(f"run inventory does not list {name}")
-        if digest != files[name]:
-            raise ImportError_(f"{name}: copied digest {files[name]} != inventory {digest}")
+    # Atomic cross-process claim: only one importer can publish a row/revision.
+    # A stranded claim after interruption refuses future imports until examined.
+    claim = parent / f".{final_destination.name}.import-claim"
+    try:
+        claim.mkdir()
+    except FileExistsError as exc:
+        raise ImportError_(f"import destination already claimed: {final_destination}") from exc
+    try:
+        if final_destination.exists() or final_destination.is_symlink():
+            raise ImportError_(f"import destination already exists; evidence is immutable: {final_destination}")
+        stage = Path(tempfile.mkdtemp(prefix=f".{final_destination.name}.stage-", dir=parent))
+        try:
+            destination = stage
+            files: dict[str, str] = {}
+            for name in COPIED_FILES:
+                source = artifact_dir / name
+                if not source.is_file():
+                    raise ImportError_(f"artifact {artifact_dir} lacks {name}")
+                shutil.copyfile(source, destination / name)
+                files[name] = sha256_of(destination / name)
+            shutil.copyfile(summary_path, destination / "single-turn.json")
+            files["single-turn.json"] = sha256_of(destination / "single-turn.json")
 
-    summary = json.loads((destination / "single-turn.json").read_text(encoding="utf-8"))
-    sidecar_source = artifact_dir / SIDECAR_NAME
-    recall_control_sidecar = None
-    if row_recall_control(row) == "shadow":
-        if not sidecar_source.is_file():
-            raise ImportError_(f"shadow row {row['row_id']} artifact lacks {SIDECAR_NAME}")
-        shutil.copyfile(sidecar_source, destination / SIDECAR_NAME)
-        files[SIDECAR_NAME] = sha256_of(destination / SIDECAR_NAME)
-        if inventory.get(SIDECAR_NAME) != files[SIDECAR_NAME]:
-            raise ImportError_(f"{SIDECAR_NAME}: copied digest {files[SIDECAR_NAME]} != inventory {inventory.get(SIDECAR_NAME)}")
-        joined = join_recall_control_sidecar(
-            (destination / SIDECAR_NAME).read_text(encoding="utf-8").splitlines(), summary.get("results") or []
-        )
-        recall_control_sidecar = {"file": SIDECAR_NAME, "sha256": files[SIDECAR_NAME], **joined}
-    elif sidecar_source.exists():
-        raise ImportError_(f"row {row['row_id']} runs recall_control off but the artifact carries {SIDECAR_NAME}")
-    cross_fact_source = artifact_dir / CROSS_FACT_SIDECAR_NAME
-    cross_fact_sidecar = None
-    if requires_cross_fact_sidecar(lane, row):
-        if not cross_fact_source.is_file():
-            raise ImportError_(f"row {row['row_id']} of {lane['lane_id']} artifact lacks {CROSS_FACT_SIDECAR_NAME}")
-        shutil.copyfile(cross_fact_source, destination / CROSS_FACT_SIDECAR_NAME)
-        files[CROSS_FACT_SIDECAR_NAME] = sha256_of(destination / CROSS_FACT_SIDECAR_NAME)
-        if inventory.get(CROSS_FACT_SIDECAR_NAME) != files[CROSS_FACT_SIDECAR_NAME]:
-            raise ImportError_(
-                f"{CROSS_FACT_SIDECAR_NAME}: copied digest {files[CROSS_FACT_SIDECAR_NAME]} != inventory {inventory.get(CROSS_FACT_SIDECAR_NAME)}"
-            )
-        joined = join_cross_fact_sidecar(
-            (destination / CROSS_FACT_SIDECAR_NAME).read_text(encoding="utf-8").splitlines(), summary.get("results") or []
-        )
-        cross_fact_sidecar = {"file": CROSS_FACT_SIDECAR_NAME, "sha256": files[CROSS_FACT_SIDECAR_NAME], **joined}
-    elif cross_fact_source.exists():
-        raise ImportError_(f"row {row['row_id']} of {lane['lane_id']} does not declare {CROSS_FACT_SIDECAR_NAME} but the artifact carries it")
-    if summary.get("memory_provider") != identity["memory"] or summary.get("mode") != "retrieval":
-        raise ImportError_("EvalSummary provider/mode do not match the execution identity")
-    if summary.get("total_queries") != lane["dataset"]["query_count"]:
-        raise ImportError_(f"EvalSummary total_queries {summary.get('total_queries')} != lane query_count {lane['dataset']['query_count']}")
+            # The identity and inventory drive validation before copying. Bind those exact
+            # snapshots to the staged files so a changing artifact cannot publish a record
+            # describing different execution bytes or a different checksum inventory.
+            if files["execution-identity.json"] != hashlib.sha256(identity_bytes).hexdigest():
+                raise ImportError_("execution identity changed during import")
+            if files["sha256.txt"] != hashlib.sha256(inventory_bytes).hexdigest():
+                raise ImportError_("run inventory changed during import")
 
-    if row["source"]["kind"] == "repository_runtime":
-        system_revision = revision
-    else:
-        system_revision = row["source"]["revision"]
-    integration = get_integration(lane["benchmark_integration"])
-    corpus_classes = integration["input_contract"]["corpus_classes"]
-    if len(corpus_classes) != 1:
-        raise ImportError_(f"integration {lane['benchmark_integration']} declares {len(corpus_classes)} corpus classes; the evidence record needs exactly one")
-    fixture_digests = verify_fixtures(lane) if fetch else {f["name"]: f["sha256"] for f in lane["dataset"]["fixtures"]}
+            # Re-verify every copied byte against the same snapshotted inventory. sha256.txt
+            # does not list itself; the snapshot check above binds its exact staged bytes.
+            summary_rel = str(summary_path.relative_to(artifact_dir))
+            expected = {name: inventory.get(name) for name in COPIED_FILES if name != "sha256.txt"}
+            expected["single-turn.json"] = inventory.get(summary_rel)
+            for name, digest in expected.items():
+                if digest is None:
+                    raise ImportError_(f"run inventory does not list {name}")
+                if digest != files[name]:
+                    raise ImportError_(f"{name}: copied digest {files[name]} != inventory {digest}")
 
-    record = {
-        "contract_family": CONTRACT_FAMILY,
-        "contract_version": CONTRACT_VERSION,
-        "evidence_class": "same_harness_external_candidate",
-        "lane_id": lane["lane_id"],
-        "lane_file": lane_file,
-        "lane_digest_at_execution": lane_digest(lane),
-        "row": {
-            "row_id": row["row_id"],
-            "system_id": row["system_id"],
-            "display_name": row["display_name"],
-            "role": row["role"],
-            "provider_key": row["provider_key"],
-            "inference_posture": row.get("inference_posture"),
-        },
-        "system": {
-            "id": row["system_id"],
-            "revision": system_revision,
-            "revision_rule": row["source"]["revision_rule"],
-            "source_kind": row["source"]["kind"],
-            "resolved_packages": identity.get("resolved_packages"),
-            "mem0_optional_components": identity.get("mem0_optional_components"),
-            "runtime_baseline": runtime_baseline,
-        },
-        "input": {
-            "sha256": lane["dataset"]["input_sha256"],
-            "corpus_class": corpus_classes[0],
-            "dataset_revision": f"{lane['dataset']['upstream']['repository']}@{lane['dataset']['upstream']['revision']}",
-            "fixtures": fixture_digests,
-            "verified_by": "re-hashed from the pinned fixture URLs at import" if fetch else "lane record only (import ran with --no-fetch)",
-            "query_count": lane["dataset"]["query_count"],
-            "selection_id": lane["selection"]["selection_id"],
-        },
-        "execution": identity,
-        "workflow_run": {
-            "id": str(run_id),
-            "url": f"https://github.com/MythologIQ-Labs-LLC/agent-memory/actions/runs/{run_id}",
-            "artifact_directory": artifact_dir.name,
-        },
-        "native_summary": native_summary(summary),
-        "recall_control_sidecar": recall_control_sidecar,
-        "cross_fact_sidecar": cross_fact_sidecar,
-        "files": files,
-        "authority_effect": "none",
-    }
-    (destination / "evidence.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return destination
+            summary = json.loads((destination / "single-turn.json").read_text(encoding="utf-8"))
+            sidecar_source = artifact_dir / SIDECAR_NAME
+            recall_control_sidecar = None
+            if row_recall_control(row) == "shadow":
+                if not sidecar_source.is_file():
+                    raise ImportError_(f"shadow row {row['row_id']} artifact lacks {SIDECAR_NAME}")
+                shutil.copyfile(sidecar_source, destination / SIDECAR_NAME)
+                files[SIDECAR_NAME] = sha256_of(destination / SIDECAR_NAME)
+                if inventory.get(SIDECAR_NAME) != files[SIDECAR_NAME]:
+                    raise ImportError_(f"{SIDECAR_NAME}: copied digest {files[SIDECAR_NAME]} != inventory {inventory.get(SIDECAR_NAME)}")
+                joined = join_recall_control_sidecar(
+                    (destination / SIDECAR_NAME).read_text(encoding="utf-8").splitlines(), summary.get("results") or []
+                )
+                recall_control_sidecar = {"file": SIDECAR_NAME, "sha256": files[SIDECAR_NAME], **joined}
+            elif sidecar_source.exists():
+                raise ImportError_(f"row {row['row_id']} runs recall_control off but the artifact carries {SIDECAR_NAME}")
+            cross_fact_source = artifact_dir / CROSS_FACT_SIDECAR_NAME
+            cross_fact_sidecar = None
+            if requires_cross_fact_sidecar(lane, row):
+                if not cross_fact_source.is_file():
+                    raise ImportError_(f"row {row['row_id']} of {lane['lane_id']} artifact lacks {CROSS_FACT_SIDECAR_NAME}")
+                shutil.copyfile(cross_fact_source, destination / CROSS_FACT_SIDECAR_NAME)
+                files[CROSS_FACT_SIDECAR_NAME] = sha256_of(destination / CROSS_FACT_SIDECAR_NAME)
+                if inventory.get(CROSS_FACT_SIDECAR_NAME) != files[CROSS_FACT_SIDECAR_NAME]:
+                    raise ImportError_(
+                        f"{CROSS_FACT_SIDECAR_NAME}: copied digest {files[CROSS_FACT_SIDECAR_NAME]} != inventory {inventory.get(CROSS_FACT_SIDECAR_NAME)}"
+                    )
+                joined = join_cross_fact_sidecar(
+                    (destination / CROSS_FACT_SIDECAR_NAME).read_text(encoding="utf-8").splitlines(), summary.get("results") or []
+                )
+                cross_fact_sidecar = {"file": CROSS_FACT_SIDECAR_NAME, "sha256": files[CROSS_FACT_SIDECAR_NAME], **joined}
+            elif cross_fact_source.exists():
+                raise ImportError_(f"row {row['row_id']} of {lane['lane_id']} does not declare {CROSS_FACT_SIDECAR_NAME} but the artifact carries it")
+            if summary.get("memory_provider") != identity["memory"] or summary.get("mode") != "retrieval":
+                raise ImportError_("EvalSummary provider/mode do not match the execution identity")
+            if summary.get("total_queries") != lane["dataset"]["query_count"]:
+                raise ImportError_(f"EvalSummary total_queries {summary.get('total_queries')} != lane query_count {lane['dataset']['query_count']}")
+
+            if row["source"]["kind"] == "repository_runtime":
+                system_revision = revision
+            else:
+                system_revision = row["source"]["revision"]
+            integration = get_integration(lane["benchmark_integration"])
+            corpus_classes = integration["input_contract"]["corpus_classes"]
+            if len(corpus_classes) != 1:
+                raise ImportError_(f"integration {lane['benchmark_integration']} declares {len(corpus_classes)} corpus classes; the evidence record needs exactly one")
+            fixture_digests = verify_fixtures(lane) if fetch else {f["name"]: f["sha256"] for f in lane["dataset"]["fixtures"]}
+
+            record = {
+                "contract_family": CONTRACT_FAMILY,
+                "contract_version": CONTRACT_VERSION,
+                "evidence_class": "same_harness_external_candidate",
+                "lane_id": lane["lane_id"],
+                "lane_file": lane_file,
+                "lane_digest_at_execution": lane_digest(lane),
+                "row": {
+                    "row_id": row["row_id"],
+                    "system_id": row["system_id"],
+                    "display_name": row["display_name"],
+                    "role": row["role"],
+                    "provider_key": row["provider_key"],
+                    "inference_posture": row.get("inference_posture"),
+                },
+                "system": {
+                    "id": row["system_id"],
+                    "revision": system_revision,
+                    "revision_rule": row["source"]["revision_rule"],
+                    "source_kind": row["source"]["kind"],
+                    "resolved_packages": identity.get("resolved_packages"),
+                    "mem0_optional_components": identity.get("mem0_optional_components"),
+                    "runtime_baseline": runtime_baseline,
+                },
+                "input": {
+                    "sha256": lane["dataset"]["input_sha256"],
+                    "corpus_class": corpus_classes[0],
+                    "dataset_revision": f"{lane['dataset']['upstream']['repository']}@{lane['dataset']['upstream']['revision']}",
+                    "fixtures": fixture_digests,
+                    "verified_by": "re-hashed from the pinned fixture URLs at import" if fetch else "lane record only (import ran with --no-fetch)",
+                    "query_count": lane["dataset"]["query_count"],
+                    "selection_id": lane["selection"]["selection_id"],
+                },
+                "execution": identity,
+                "workflow_run": {
+                    "id": str(run_id),
+                    "url": f"https://github.com/MythologIQ-Labs-LLC/agent-memory/actions/runs/{run_id}",
+                    "artifact_directory": artifact_dir.name,
+                },
+                "native_summary": native_summary(summary),
+                "recall_control_sidecar": recall_control_sidecar,
+                "cross_fact_sidecar": cross_fact_sidecar,
+                "files": files,
+                "authority_effect": "none",
+            }
+            (destination / "evidence.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+            if final_destination.exists() or final_destination.is_symlink():
+                raise ImportError_(f"import destination already exists; evidence is immutable: {final_destination}")
+            # The publication primitive itself refuses replacement, including
+            # a target created between the last check and this operation.
+            publish_directory_no_replace(stage, final_destination)
+        finally:
+            shutil.rmtree(stage, ignore_errors=True)
+    finally:
+        claim.rmdir()
+    return final_destination
 
 
 def main(argv: list[str] | None = None) -> int:

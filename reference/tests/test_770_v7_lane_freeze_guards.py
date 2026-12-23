@@ -10,15 +10,18 @@ ROOT = Path(__file__).resolve().parents[2]
 LANES = ROOT / "reference/agentmem_ref/evaluation/lanes"
 DECL = ROOT / "reports/runtime/baseline-v7-declaration.json"
 IDS = ("amb-precisionmembench-retrieval", "longmemeval-s-retrieval-parity")
+# The original -v7 lanes were scored under this declaration blob and are superseded, never edited:
+# the declaration now names their successors (successor lanes: test_770_v7_successor_lanes).
+SCORED_V7_DECLARATION_BLOB = "981108866e45a46b9e96ab283517324d6349e586"
+SUCCESSORS = {"amb-precisionmembench-retrieval-v7-scope-distinct-v2", "longmemeval-s-retrieval-parity-v7-successor-v1"}
 
 
 class V7LaneFreezeGuards(unittest.TestCase):
     def test_candidate_has_new_identity_and_unaccepted_rows(self):
         declaration = json.loads(DECL.read_text(encoding="utf-8"))
         required = {e["ref"] for e in declaration["acceptance_evidence_required"] if e["kind"] == "lane"}
-        self.assertEqual(required, {name + "-v7" for name in IDS})
-        declaration_blob = subprocess.check_output(
-            ["git", "hash-object", str(DECL)], cwd=ROOT, text=True).strip()
+        self.assertEqual(required, SUCCESSORS)
+        declaration_blob = SCORED_V7_DECLARATION_BLOB
         for name in IDS:
             with self.subTest(lane=name):
                 old_path = LANES / (name + "-v6.json")

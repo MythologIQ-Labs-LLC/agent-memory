@@ -1,0 +1,179 @@
+{
+  "authority_effect": "none",
+  "benchmark_integration": "agent-memory-longmemeval-retrieval-currentness-v1",
+  "contract_family": "agent-memory-same-harness-lane-evidence",
+  "contract_version": "1.0.0",
+  "evidence_class": "same_harness_external_candidate",
+  "execution": {
+    "agent_memory_revision": "94cd17604a2936c1bed41f2ec8737054629b1a18",
+    "authority_effect": "none",
+    "backend": "agent_memory",
+    "declaration_blob": "ab83840e0063e0176d918e9ad6fb4c8fe590eca1",
+    "evidence_class": "same_harness_external_candidate",
+    "full_selection": true,
+    "granularity": "turn",
+    "input_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "lane_digest_sha256": "42dc73271473c0f506102967333c5226d5d85d9e8c7da24839788fa838ee71af",
+    "lane_file": "reference/agentmem_ref/evaluation/lanes/longmemeval-s-retrieval-parity-v7-successor-v1.json",
+    "lane_id": "longmemeval-s-retrieval-parity-v7-successor-v1",
+    "mem0_optional_components": {
+      "fastembed_installed": false,
+      "spacy_installed": false
+    },
+    "resolved_packages": {
+      "agent-memory-reference": "0.2.0",
+      "mem0ai": null,
+      "numpy": null,
+      "onnxruntime": null,
+      "openai": null,
+      "posthog": null,
+      "qdrant-client": null,
+      "sentence-transformers": null,
+      "tokenizers": null,
+      "torch": null
+    },
+    "runner": "ubuntu24",
+    "runner_backend": "agent_memory",
+    "runtime_baseline_line": "Runtime Baseline equivalence: TRANSITION; baseline=agent-memory-runtime-baseline-v6; declared_successor=agent-memory-runtime-baseline-v7 (issue #674); protected surface = frozen e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1 + 28 declared blobs; deltas=identity.public_contract_version 1.6.0->1.8.0; candidate=HEAD",
+    "runtime_baseline_state": "TRANSITION",
+    "source_blobs": {
+      "reference/amb_mem0_explicit_bridge.py": "ce41b1f5766b99cb968b798be3ad6d37c3283228",
+      "reference/longmemeval_mem0_explicit_bridge.py": "08366b72ac0d76fdc0754a8182e3b6fd61cb1912",
+      "reference/run_longmemeval.py": "6b9c237380f1d527e564161c2dac7fe32ada0ef9"
+    },
+    "subset_size": "0",
+    "upstream_revision": "9e0b455f4ef0e2ab8f2e582289761153549043fc",
+    "workflow_run_id": "51431809280"
+  },
+  "files": {
+    "execution-identity.json": "cf9d9e3f3e2b7d5d74e3f652baa3df1bb242d99dc7420fde661696d9e827ddb7",
+    "files.txt": "05c64937989261572f09a8225d6a54ed88fac239a058f8988a5dc5dabb9a172d",
+    "lane-validation.json": "387d73fbe9a4b5f4b2511e784c32180f4898c5a1dfd685ee512d105acd21daac",
+    "report.json": "a9440513d1b79202c0c4dc4ff6656cee41b9653a86e7d419cf06cdd1bae8bc8d",
+    "report.rows.json.gz": "6e52a2c345c80f52a05e1bb6c1bab2d52376cbc70f944e93d0bee7e126faf867",
+    "sha256.txt": "5b676c46b9c2110a201e5d1b2d3152d13330f36714dfdc89a711e78c37b41ee2"
+  },
+  "input": {
+    "corpus_class": "external_frozen",
+    "dataset_revision": "xiaowu0162/longmemeval-cleaned@98d7416c24c778c2fee6e6f3006e7a073259d48f",
+    "fixtures": {
+      "longmemeval_s_cleaned.json": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442"
+    },
+    "query_count": 500,
+    "question_ids_sha256": "7d738ae585fd4014c9d231088ff824864fded501adc07b0e08c2b97a28210c03",
+    "selection_id": "all-500:7d738ae585fd4014",
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "verified_by": "lane record only (import ran with --no-fetch)"
+  },
+  "lane_digest_at_execution": "42dc73271473c0f506102967333c5226d5d85d9e8c7da24839788fa838ee71af",
+  "lane_file": "reference/agentmem_ref/evaluation/lanes/longmemeval-s-retrieval-parity-v7-successor-v1.json",
+  "lane_id": "longmemeval-s-retrieval-parity-v7-successor-v1",
+  "native_summary": {
+    "backend": "agent_memory",
+    "evaluated_question_count": 419,
+    "failures": {
+      "ingestion_failure_count": 0,
+      "out_of_corpus_returned_count": 0,
+      "runtime_failure_count": 0
+    },
+    "governance": {
+      "admitted_count_total": 103356,
+      "candidate_count_total": 103356,
+      "refused_candidate_count_total": 0,
+      "return_budget_applied_total": 500,
+      "unmapped_admitted_count_total": 0
+    },
+    "headline": {
+      "ndcg_any@10": 0.68156,
+      "ndcg_any@5": 0.648611,
+      "ndcg_any@50": 0.711426,
+      "recall_all@10": 0.72315,
+      "recall_all@5": 0.601432,
+      "recall_all@50": 0.859189
+    },
+    "knowledge_update_headline": {
+      "ndcg_any@10": 0.790497,
+      "ndcg_any@5": 0.761275,
+      "ndcg_any@50": 0.797593,
+      "recall_all@10": 0.930556,
+      "recall_all@5": 0.791667,
+      "recall_all@50": 0.972222
+    },
+    "latest_gold_ranked_first": {
+      "applicable_question_count": 70,
+      "definition": "among scored knowledge-update questions with gold items on >=2 distinct dates, fraction where the most recently dated gold item is returned ahead of every older gold item",
+      "rate": 0.557143,
+      "upstream_metric": false
+    },
+    "plane": "turn",
+    "shape_note": "copied from the runner's own aggregate for this plane and backend; the full native report is report.json",
+    "timing": {
+      "ingest_seconds_total": 671.217,
+      "recall_seconds_max": 0.068198,
+      "recall_seconds_total": 20.956,
+      "wall_seconds": 712.656
+    }
+  },
+  "raw_report": {
+    "name": "turn-agent_memory.json",
+    "sha256": "7470a3487dc2fca8cc341de0b825c14e4845086cfea8dbf2e7182d4b74f1a41b",
+    "split_rule": "rows moved to report.rows.json.gz ({plane: {backend: rows}}); report.json is the remainder; recomposition verified byte for byte at import"
+  },
+  "row": {
+    "backend": "agent_memory",
+    "display_name": "Agent Memory (public facade, declared transition to Runtime Baseline v7)",
+    "inference_posture": "none",
+    "plane": "turn",
+    "provider_key": "agent_memory",
+    "role": "control",
+    "row_id": "agent-memory-public-facade",
+    "system_id": "agent-memory"
+  },
+  "system": {
+    "cross_fact_summary": {
+      "authority_effect": "none",
+      "limited_total": 0,
+      "questions_with_limited": 0,
+      "questions_with_record": 500,
+      "refusal_counts": {
+        "change_evidence_not_assertive:1": 2,
+        "relation_not_state_change": 55
+      }
+    },
+    "external_backend_identity": null,
+    "id": "agent-memory",
+    "mem0_optional_components": {
+      "fastembed_installed": false,
+      "spacy_installed": false
+    },
+    "recall_control_summary": null,
+    "resolved_packages": {
+      "agent-memory-reference": "0.2.0",
+      "mem0ai": null,
+      "numpy": null,
+      "onnxruntime": null,
+      "openai": null,
+      "posthog": null,
+      "qdrant-client": null,
+      "sentence-transformers": null,
+      "tokenizers": null,
+      "torch": null
+    },
+    "revision": "94cd17604a2936c1bed41f2ec8737054629b1a18",
+    "revision_rule": "git rev-parse HEAD of the executing checkout; the protected runtime surface is pinned by scripts/check_runtime_baseline_equivalence.py, which must print PASS or TRANSITION against the declaration blob this row pins (configuration.runtime_baseline_posture) for the run to be importable; the state, line and declaration blob are recorded in the execution identity",
+    "runtime_baseline": {
+      "declaration_blob": "ab83840e0063e0176d918e9ad6fb4c8fe590eca1",
+      "declared_successor": "agent-memory-runtime-baseline-v7",
+      "line": "Runtime Baseline equivalence: TRANSITION; baseline=agent-memory-runtime-baseline-v6; declared_successor=agent-memory-runtime-baseline-v7 (issue #674); protected surface = frozen e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1 + 28 declared blobs; deltas=identity.public_contract_version 1.6.0->1.8.0; candidate=HEAD",
+      "predecessor": "agent-memory-runtime-baseline-v6",
+      "state": "TRANSITION"
+    },
+    "semantic_route_posture": null,
+    "source_kind": "repository_runtime"
+  },
+  "workflow_run": {
+    "artifact_directory": "longmemeval-lane-longmemeval-s-retrieval-parity-v7-successor-v1-agent_memory-turn-94cd17604a2936c1bed41f2ec8737054629b1a18",
+    "id": "51431809280",
+    "url": "https://github.com/MythologIQ-Labs-LLC/agent-memory/actions/runs/51431809280"
+  }
+}

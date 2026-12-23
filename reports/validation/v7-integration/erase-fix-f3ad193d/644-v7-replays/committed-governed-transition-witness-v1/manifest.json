@@ -1,0 +1,23 @@
+{
+ "attestation": "none: hashes bind contents for review; they are not signatures and confer no acceptance",
+ "command": "python reference/run_644_v7_replays.py --replay committed-governed-transition-witness-v1",
+ "fixture": {
+  "path": "reference/fixtures/644-v7-replays/committed-governed-transition-witness-v1.json",
+  "sha256": "aa47fc50215ede864317c492cd72bb139c19bdb91947cf42cadab84bcaacd178"
+ },
+ "observations_sha256": "8ab1b53fb863d8bbc39f902736ac0f09b0dcc25bc157cb32d4767ce9eb169070",
+ "replay_id": "committed-governed-transition-witness-v1",
+ "report": {
+  "path": "report.json",
+  "sha256": "3a544a3fd377fad755845ab53f4a3934739002df5abc42f5f3da3d1467c4877a"
+ },
+ "runner": {
+  "path": "reference/run_644_v7_replays.py",
+  "sha256": "941a0dc6860e932531d77eb65c1f305f84feeab3366cacd39953dae160cf0def",
+  "version": "644-v7-replay-runner/1"
+ },
+ "runtime_tree": "2ca6d48ddc6c63ed784fcaa08314ee48a4400a80",
+ "schema": "644-v7-replay-manifest/1",
+ "source_commit": "0b41c6cdd122e97b9a42ff04178763c61ce73f85",
+ "verdict": "PASS"
+}

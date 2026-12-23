@@ -189,7 +189,7 @@
           "predecessor": "agent-memory-runtime-baseline-v6",
           "declared_successor": "agent-memory-runtime-baseline-v7",
           "declaration": "reports/runtime/baseline-v7-declaration.json",
-          "declaration_blob": "7de94f11d7d521f07d2fe22317662ac6f92f89fa",
+          "declaration_blob": "981108866e45a46b9e96ab283517324d6349e586",
           "checker_state_required": [
             "PASS",
             "TRANSITION"
@@ -243,7 +243,7 @@
           "predecessor": "agent-memory-runtime-baseline-v6",
           "declared_successor": "agent-memory-runtime-baseline-v7",
           "declaration": "reports/runtime/baseline-v7-declaration.json",
-          "declaration_blob": "7de94f11d7d521f07d2fe22317662ac6f92f89fa",
+          "declaration_blob": "981108866e45a46b9e96ab283517324d6349e586",
           "checker_state_required": [
             "PASS",
             "TRANSITION"

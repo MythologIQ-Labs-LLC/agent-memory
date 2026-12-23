@@ -233,11 +233,13 @@ class SameHarnessLaneTests(unittest.TestCase):
         self.assertEqual(ids, [
             LANE_ID, AMB_V2_LANE_ID, "amb-precisionmembench-retrieval-v3", "amb-precisionmembench-retrieval-v4",
             "amb-precisionmembench-retrieval-v5", "amb-precisionmembench-retrieval-v6", "amb-precisionmembench-retrieval-v7",
+            "amb-precisionmembench-retrieval-v7-scope-distinct-v2",
             LME_LANE_ID, LME_V2_LANE_ID, "longmemeval-s-retrieval-parity-v3", "longmemeval-s-retrieval-parity-v4",
             "longmemeval-s-retrieval-parity-v5", "longmemeval-s-retrieval-parity-v6", "longmemeval-s-retrieval-parity-v7",
+            "longmemeval-s-retrieval-parity-v7-successor-v1",
         ])
         for lane in report["lanes"]:
-            expected = {"frozen"} if lane["lane_id"].endswith("-v7") else {"accepted"}
+            expected = {"frozen"} if "-v7" in lane["lane_id"] else {"accepted"}
             self.assertIn(lane["status"], expected, lane["lane_id"])
 
         output = io.StringIO()

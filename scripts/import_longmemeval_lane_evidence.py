@@ -78,7 +78,7 @@ RUNTIME_BASELINE_STATES = ("PASS", "TRANSITION")
 CROSS_FACT_FIRST_GENERATION = 5
 CROSS_FACT_PROVIDER_KEY = "agent_memory"
 CROSS_FACT_RECORD_FIELDS = ("limited_count", "limited_item_ids", "refusal_counts", "ranked_top_mechanism_off")
-_GENERATION_RE = re.compile(r"-v(\d+)$")
+_GENERATION_RE = re.compile(r"-v(\d+)(?:-|$)")
 
 
 class ImportError_(RuntimeError):
@@ -215,7 +215,8 @@ def check_recall_control(native: dict, mode: str, row: dict) -> dict | None:
 
 
 def lane_generation(lane: dict) -> int:
-    """The lane generation its id names (``...-v5`` is 5; the unsuffixed v1 id is 1)."""
+    """The lane generation its id names (``...-v5`` is 5, a re-frozen ``...-v7-successor-v1`` is 7,
+    as the AMB importer reads it; the unsuffixed v1 id is 1)."""
 
     found = _GENERATION_RE.search(str(lane["lane_id"]))
     return int(found.group(1)) if found else 1

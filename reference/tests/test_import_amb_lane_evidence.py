@@ -7,6 +7,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -143,6 +144,148 @@ class ImportAmbLaneEvidenceTests(unittest.TestCase):
             for name in ("single-turn.json", "execution-identity.json", "sha256.txt", "files.txt"):
                 self.assertTrue((destination / name).is_file(), name)
             self.assertEqual(record["files"]["single-turn.json"], _sha((destination / "single-turn.json").read_bytes()))
+
+    def test_second_import_at_same_commit_refuses_and_preserves_all_evidence_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            runs = Path(temporary) / "runs"
+            out = Path(temporary) / "out"
+            _write_artifact(runs, "201", "bm25", "a" * 40, results=_results(4))
+            args = ["--runs-dir", str(runs), "--output-root", str(out), "--no-fetch", "--lane-at-head"]
+            self.module.main(args)
+            dest = out / "amb-precisionmembench-retrieval-v1" / f"bm25-{'a' * 12}"
+            original = {p.name: p.read_bytes() for p in dest.iterdir() if p.is_file()}
+            with self.assertRaisesRegex(self.module.ImportError_, "already exists"):
+                self.module.main(args)
+            self.assertEqual({p.name: p.read_bytes() for p in dest.iterdir() if p.is_file()}, original)
+            self.assertEqual([p.name for p in dest.parent.iterdir()], [dest.name])
+
+    def test_preexisting_empty_destination_is_never_replaced(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            runs = Path(temporary) / "runs"
+            out = Path(temporary) / "out"
+            _write_artifact(runs, "202", "bm25", "a" * 40, results=_results(4))
+            dest = out / "amb-precisionmembench-retrieval-v1" / f"bm25-{'a' * 12}"
+            dest.mkdir(parents=True)
+            with self.assertRaisesRegex(self.module.ImportError_, "already exists"):
+                self.module.main(["--runs-dir", str(runs), "--output-root", str(out), "--no-fetch", "--lane-at-head"])
+            self.assertTrue(dest.is_dir())
+            self.assertEqual(list(dest.iterdir()), [])
+            self.assertEqual([p.name for p in dest.parent.iterdir()], [dest.name])
+
+    def test_atomic_publisher_refuses_raced_empty_destination(self):
+        # Linux Path.rename replaces an empty directory. The no-replace
+        # primitive must refuse even after a successful preflight check.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            stage, target = root / "stage", root / "imported"
+            stage.mkdir()
+            (stage / "evidence.json").write_text("verified", encoding="utf-8")
+            self.assertFalse(target.exists())
+            target.mkdir()  # Uncooperative writer wins the final-check race.
+            with self.assertRaisesRegex(self.module.ImportError_, "already exists"):
+                self.module.publish_directory_no_replace(stage, target)
+            self.assertEqual(list(target.iterdir()), [], "racer-owned directory replaced")
+            self.assertEqual((stage / "evidence.json").read_text(encoding="utf-8"), "verified")
+
+    def test_atomic_publisher_succeeds_on_absent_destination(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            stage, target = root / "stage", root / "imported"
+            stage.mkdir()
+            (stage / "evidence.json").write_text("verified", encoding="utf-8")
+            self.module.publish_directory_no_replace(stage, target)
+            self.assertFalse(stage.exists())
+            self.assertEqual((target / "evidence.json").read_text(encoding="utf-8"), "verified")
+
+    def test_atomic_publisher_refuses_raced_symlink_target(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            stage, target, victim = root / "stage", root / "imported", root / "victim"
+            stage.mkdir()
+            victim.mkdir()
+            (victim / "sentinel").write_text("do not touch", encoding="utf-8")
+            (stage / "evidence.json").write_text("verified", encoding="utf-8")
+            target.symlink_to(victim, target_is_directory=True)
+            with self.assertRaisesRegex(self.module.ImportError_, "already exists"):
+                self.module.publish_directory_no_replace(stage, target)
+            self.assertEqual((victim / "sentinel").read_text(encoding="utf-8"), "do not touch")
+            self.assertTrue(stage.exists())
+
+    def test_unresolved_claim_refuses_instead_of_racing_or_replacing_evidence(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            runs = Path(temporary) / "runs"
+            out = Path(temporary) / "out"
+            _write_artifact(runs, "204", "bm25", "a" * 40, results=_results(4))
+            dest = out / "amb-precisionmembench-retrieval-v1" / f"bm25-{'a' * 12}"
+            dest.parent.mkdir(parents=True)
+            claim = dest.parent / f".{dest.name}.import-claim"
+            claim.mkdir()
+            with self.assertRaisesRegex(self.module.ImportError_, "already claimed"):
+                self.module.main(["--runs-dir", str(runs), "--output-root", str(out), "--no-fetch", "--lane-at-head"])
+            self.assertFalse(dest.exists())
+            self.assertTrue(claim.is_dir(), "a foreign claim must not be deleted by a refused importer")
+            self.assertEqual([p.name for p in dest.parent.iterdir()], [claim.name])
+
+    def test_late_inventory_failure_cleans_stage_without_publishing_partial_evidence(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            runs = Path(temporary) / "runs"
+            out = Path(temporary) / "out"
+            artifact = _write_artifact(runs, "203", "bm25", "a" * 40, results=_results(4))
+            summary = next(artifact.glob("precisionmembench/*/retrieval/single-turn.json"))
+            summary.write_bytes(summary.read_bytes() + b" ")
+            dest = out / "amb-precisionmembench-retrieval-v1" / f"bm25-{'a' * 12}"
+            with self.assertRaisesRegex(self.module.ImportError_, "copied digest"):
+                self.module.main(["--runs-dir", str(runs), "--output-root", str(out), "--no-fetch", "--lane-at-head"])
+            self.assertFalse(dest.exists())
+            self.assertEqual(list(dest.parent.iterdir()), [])
+
+    def test_identity_changed_after_validation_refuses_even_if_inventory_matches_new_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            runs = Path(temporary) / "runs"
+            out = Path(temporary) / "out"
+            artifact = _write_artifact(runs, "205", "bm25", "a" * 40, results=_results(4))
+            identity_path = artifact / "execution-identity.json"
+            inventory_path = artifact / "sha256.txt"
+            original = self.module.lane_at_revision
+
+            def change_identity(*args, **kwargs):
+                lane = original(*args, **kwargs)
+                prior = identity_path.read_bytes()
+                identity = json.loads(prior)
+                identity["workflow_run_id"] = "999"
+                changed = json.dumps(identity, sort_keys=True).encode()
+                identity_path.write_bytes(changed)
+                inventory_path.write_text(inventory_path.read_text().replace(_sha(prior), _sha(changed)))
+                return lane
+
+            with mock.patch.object(self.module, "lane_at_revision", side_effect=change_identity):
+                with self.assertRaisesRegex(self.module.ImportError_, "execution identity changed"):
+                    self.module.main(["--runs-dir", str(runs), "--output-root", str(out), "--no-fetch", "--lane-at-head"])
+            self.assertFalse(list(out.rglob("evidence.json")))
+            self.assertFalse(list(out.rglob("*.import-claim")))
+            self.assertFalse(list(out.rglob("*.stage-*")))
+
+    def test_inventory_changed_after_validation_refuses_even_when_staged_payload_matches_original(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            runs = Path(temporary) / "runs"
+            out = Path(temporary) / "out"
+            artifact = _write_artifact(runs, "206", "bm25", "a" * 40, results=_results(4))
+            inventory_path = artifact / "sha256.txt"
+            identity_path = artifact / "execution-identity.json"
+            original = self.module.shutil.copyfile
+
+            def change_inventory(source, destination, *args, **kwargs):
+                if Path(source) == inventory_path:
+                    digest = _sha(identity_path.read_bytes())
+                    inventory_path.write_text(inventory_path.read_text().replace(digest, "0" * 64))
+                return original(source, destination, *args, **kwargs)
+
+            with mock.patch.object(self.module.shutil, "copyfile", side_effect=change_inventory):
+                with self.assertRaisesRegex(self.module.ImportError_, "inventory changed"):
+                    self.module.main(["--runs-dir", str(runs), "--output-root", str(out), "--no-fetch", "--lane-at-head"])
+            self.assertFalse(list(out.rglob("evidence.json")))
+            self.assertFalse(list(out.rglob("*.import-claim")))
+            self.assertFalse(list(out.rglob("*.stage-*")))
 
     def test_agent_memory_row_binds_the_executing_repository_revision(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -27,7 +27,7 @@ from agentmem_ref import AgentMemory
 CONTRACT_FAMILY = "agent-memory-gauntlet-operation"
 CONTRACT_VERSION = "0.1.0"
 PUBLIC_CONTRACT_VERSION = "1.8.0"
-FROZEN_RUNTIME_REVISION = "2ad4cf23d366fc784a486b0245550230e64bfa25"
+FROZEN_RUNTIME_REVISION = "f3ad193d0a8d71d4d01445de723ca67595c4c1cb"
 TENANT = "tenant:gauntlet-runtime-baseline-v7"
 ACTOR = "agent:gauntlet-runtime-baseline-v7"
 SCOPE = "scope:gauntlet-runtime-baseline-v7"
