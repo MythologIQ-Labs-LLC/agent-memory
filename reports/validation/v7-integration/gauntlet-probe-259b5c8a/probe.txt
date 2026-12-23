@@ -1,0 +1,7 @@
+Gauntlet run: gauntlet-gauntlet-orchestration-retrieval-probe-v1-agent-memory-runtime-baseline-v7-b5fd44f9d721
+Profile: gauntlet-orchestration-retrieval-probe-v1
+System: agent-memory-runtime-baseline-v7 @ git-commit:f3ad193d0a8d71d4d01445de723ca67595c4c1cb
+Negotiation: eligible
+Execution: complete
+Normalized evidence: <scratch>/probe/gauntlet-gauntlet-orchestration-retrieval-probe-v1-agent-memory-runtime-baseline-v7-b5fd44f9d721/normalized-run.json
+Authority effect: none
