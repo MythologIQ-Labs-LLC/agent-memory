@@ -17,6 +17,7 @@ on:
           - amb-precisionmembench-retrieval-v6
           - amb-precisionmembench-retrieval-v7
           - amb-precisionmembench-retrieval-v7-scope-distinct-v1
+          - amb-precisionmembench-retrieval-v7-scope-distinct-v2
       dataset:
         description: "AMB dataset"
         required: true
@@ -255,7 +256,7 @@ jobs:
           for path, blob in lane["harness"]["source_blobs"].items():
               if not path.startswith("reference/"):
                   continue  # upstream AMB files are bound by the upstream revision
-              if lane["lane_id"] == "amb-precisionmembench-retrieval-v7-scope-distinct-v1":
+              if lane["lane_id"] in ("amb-precisionmembench-retrieval-v7-scope-distinct-v1", "amb-precisionmembench-retrieval-v7-scope-distinct-v2"):
                   # Hash actual source bytes. Git clean filters must not replace
                   # a different working-tree file with the pinned blob identity.
                   data = Path(path).read_bytes()
@@ -301,8 +302,8 @@ jobs:
             # order the E1 attribution check needs. The -v5 importer refuses an agent-memory artifact without it.
             export AGENT_MEMORY_AMB_CROSS_FACT_SIDECAR="$RUNNER_TEMP/amb-output/cross-fact.jsonl"
           fi
-          # Only the separately frozen successor uses bridge 0.5.0.
-          if [ "${{ inputs.lane_id }}" = "amb-precisionmembench-retrieval-v7-scope-distinct-v1" ]; then
+          # Only the separately frozen scope-distinct successors (-v1, and -v2 under agentmem_ref) use bridge 0.5.0.
+          if [ "${{ inputs.lane_id }}" = "amb-precisionmembench-retrieval-v7-scope-distinct-v1" ] || [ "${{ inputs.lane_id }}" = "amb-precisionmembench-retrieval-v7-scope-distinct-v2" ]; then
             if [ "${{ inputs.dataset }}" != "precisionmembench" ] || [ "${{ inputs.mode }}" != "retrieval" ]; then
               echo "scope-distinct AMB successor is retrieval-only on precisionmembench" >&2
               exit 1
@@ -353,7 +354,7 @@ jobs:
           memory = "${{ inputs.memory }}"
           mode = "${{ inputs.mode }}"
           lane_applies = "${{ inputs.dataset }}" == "precisionmembench" and mode == "retrieval"
-          if lane["lane_id"] == "amb-precisionmembench-retrieval-v7-scope-distinct-v1":
+          if lane["lane_id"] in ("amb-precisionmembench-retrieval-v7-scope-distinct-v1", "amb-precisionmembench-retrieval-v7-scope-distinct-v2"):
               # New lane must pin the successor bridge AND runner by the
               # committed source blobs, not by original 0.4.0 defaults.
               bridge_blobs = {
