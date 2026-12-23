@@ -106,5 +106,17 @@ class V7SuccessorLanes(unittest.TestCase):
                 importer.runtime_baseline_binding({**identity, "declaration_blob": SCORED_DECLARATION_BLOB}, lane)
 
 
+    def test_importers_read_a_successor_as_its_predecessors_generation(self):
+        # the LongMemEval importer requires the agent_memory row's cross_fact records from
+        # generation 5 on; a successor id must not read as generation 1 and drop that rule
+        for importer_name, lane_id, generation in (
+                ("import_amb_lane_evidence", "amb-precisionmembench-retrieval-v7-scope-distinct-v2", 7),
+                ("import_longmemeval_lane_evidence", "longmemeval-s-retrieval-parity-v7-successor-v1", 7),
+                ("import_longmemeval_lane_evidence", "longmemeval-s-retrieval-parity-v7", 7),
+                ("import_longmemeval_lane_evidence", "longmemeval-s-retrieval-parity-v6", 6),
+                ("import_longmemeval_lane_evidence", "longmemeval-s-retrieval-parity", 1)):
+            with self.subTest(lane=lane_id):
+                self.assertEqual(_importer(importer_name).lane_generation({"lane_id": lane_id}), generation)
+
 if __name__ == "__main__":
     unittest.main()
