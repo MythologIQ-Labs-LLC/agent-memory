@@ -1,0 +1,122 @@
+{
+ "amb": {
+  "agent-memory": {
+   "vs_accepted_v6": {
+    "cases": 77,
+    "cases_equal": 77,
+    "correct": 15,
+    "cross_fact_equal": 73,
+    "cross_fact_records": 73,
+    "limited_total": 0,
+    "precision": 0.1806,
+    "recall": 0.9535,
+    "summary_fields_differing": [
+     "run_name"
+    ]
+   },
+   "vs_dec19_hosted": {
+    "cases": 77,
+    "cases_equal": 77,
+    "correct": 15,
+    "cross_fact_equal": 73,
+    "cross_fact_records": 73,
+    "limited_total": 0,
+    "precision": 0.1806,
+    "recall": 0.9535,
+    "summary_fields_differing": [
+     "run_name"
+    ]
+   }
+  },
+  "bm25": {
+   "vs_accepted_v6": {
+    "cases": 77,
+    "cases_equal": 77,
+    "correct": 8,
+    "precision": 0.0536,
+    "recall": 0.9651,
+    "summary_fields_differing": [
+     "run_name"
+    ]
+   },
+   "vs_dec19_hosted": {
+    "cases": 77,
+    "cases_equal": 77,
+    "correct": 8,
+    "precision": 0.0536,
+    "recall": 0.9651,
+    "summary_fields_differing": [
+     "run_name"
+    ]
+   }
+  },
+  "mem0-explicit": {
+   "vs_accepted_v6": {
+    "cases": 77,
+    "cases_equal": 77,
+    "correct": 10,
+    "precision": 0.1049,
+    "recall": 1.0,
+    "summary_fields_differing": [
+     "run_name"
+    ]
+   },
+   "vs_dec19_hosted": {
+    "cases": 77,
+    "cases_equal": 77,
+    "correct": 10,
+    "precision": 0.1049,
+    "recall": 1.0,
+    "summary_fields_differing": [
+     "run_name"
+    ]
+   }
+  }
+ },
+ "longmemeval": {
+  "session": {
+   "vs_accepted_v6": {
+    "cross_fact_equal": 500,
+    "headline": null,
+    "headline_numeric_differing": [],
+    "metrics_equal": 500,
+    "questions": 500,
+    "ranked_top_equal": 500,
+    "row_fields_equal": 500,
+    "summary": null
+   },
+   "vs_dec19_hosted": {
+    "cross_fact_equal": 500,
+    "headline": null,
+    "headline_numeric_differing": [],
+    "metrics_equal": 500,
+    "questions": 500,
+    "ranked_top_equal": 500,
+    "row_fields_equal": 500,
+    "summary": null
+   }
+  },
+  "turn": {
+   "vs_accepted_v6": {
+    "cross_fact_equal": 500,
+    "headline": null,
+    "headline_numeric_differing": [],
+    "metrics_equal": 500,
+    "questions": 500,
+    "ranked_top_equal": 500,
+    "row_fields_equal": 500,
+    "summary": null
+   },
+   "vs_dec19_hosted": {
+    "cross_fact_equal": 500,
+    "headline": null,
+    "headline_numeric_differing": [],
+    "metrics_equal": 500,
+    "questions": 500,
+    "ranked_top_equal": 500,
+    "row_fields_equal": 500,
+    "summary": null
+   }
+  }
+ }
+}
