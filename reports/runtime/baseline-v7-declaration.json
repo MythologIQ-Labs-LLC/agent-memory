@@ -46,7 +46,7 @@
     },
     {
       "path": "reference/agentmem_ref/runtime/adapter.py",
-      "blob": "0b552296fd3203c3d25d2c9420f69a6191a4171b"
+      "blob": "cfcd47115b809a6a80b233c40f88edd98cd7ab09"
     },
     {
       "path": "reference/agentmem_ref/runtime/checkpoint_transactions.py",
@@ -132,11 +132,11 @@
     },
     {
       "kind": "lane",
-      "ref": "amb-precisionmembench-retrieval-v7"
+      "ref": "amb-precisionmembench-retrieval-v7-scope-distinct-v2"
     },
     {
       "kind": "lane",
-      "ref": "longmemeval-s-retrieval-parity-v7"
+      "ref": "longmemeval-s-retrieval-parity-v7-successor-v1"
     },
     {
       "kind": "replay",
