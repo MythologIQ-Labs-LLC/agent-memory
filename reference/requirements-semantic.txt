@@ -5,4 +5,4 @@ tokenizers==0.23.2
 numpy==2.4.6
 protobuf==7.36.2
 flatbuffers==25.12.19
-packaging==26.3
+packaging==26.4
